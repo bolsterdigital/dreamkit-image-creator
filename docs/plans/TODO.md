@@ -4,8 +4,6 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- DKI-5 voorbereiding, mbp, 15 december 2026.
-
 ## Open werk
 
 ### 3. Richt projecttoegang en de Portal-ingang in [flagship-review]
@@ -18,11 +16,12 @@ Start met het Mycel-uploadpad en een lichte WordPress-koppeling. Bewijs projects
 
 ### 5. Bereid staging en livegang voor [workhorse]
 
-Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. Voer de [afzonderlijke hostbrief](briefs/dki-5-host.md) uit en registreer de live metingen uit het [draaiboek](../reference/staging-probe.md) vóór de Auth-voorproef. De publieke vrijgave volgt na werkende login- en exportproeven.
+Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. De [hostbrief](briefs/dki-5-host.md) heeft tier `flagship-review`. De hostbouw wacht op Auths bevestiging van de listenerrespons bij DKA-87. Leg de live metingen uit het [draaiboek](../reference/staging-probe.md) vast vóór registratie. De publieke vrijgave volgt na werkende login- en exportproeven.
 
 ## Recently done
 
-- 2026-12-15, [PR #3](https://github.com/bolsterdigital/dreamkit-image-creator/pull/3). Stagingroutes en beheer vastgelegd. De Portal-bevestiging blijft open.
+- 2026-12-15, [PR #4](https://github.com/bolsterdigital/dreamkit-image-creator/pull/4). DKI-5 voorbereiding afgerond met stagingprobe en draaiboek.
+- 2026-12-15, [PR #3](https://github.com/bolsterdigital/dreamkit-image-creator/pull/3). DKI-6 stagingroutes en beheer vastgelegd. DKP-49 bevestigde daarna beide projectsleutels.
 - 2026-12-15, [PR #2](https://github.com/bolsterdigital/dreamkit-image-creator/pull/2). DKI-2 beproeft vier huisstijlbronnen en beschrijft de vertaling naar Mycel, Slides en Videostudio.
 - 2026-12-15, [PR #1](https://github.com/bolsterdigital/dreamkit-image-creator/pull/1). DKI-1 levert een vierkante socialkaart met twee huisstijlen en PNG-export.
 - Scaffold met GitHub CI, lokale SvelteKit-app, handoff en twee conceptprofielen.
