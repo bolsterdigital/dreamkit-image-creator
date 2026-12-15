@@ -9,13 +9,13 @@ export default defineConfig({
     sveltekit({
       adapter: adapter(),
       compilerOptions: { runes: true },
+      // hooks.server.ts adds form-action, which depends on the runtime issuer.
       csp: {
         mode: 'auto',
         directives: {
           'default-src': ['self'],
           'frame-ancestors': ['none'],
           'base-uri': ['self'],
-          'form-action': ['self'],
         },
       },
     }),

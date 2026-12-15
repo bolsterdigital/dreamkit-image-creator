@@ -1,8 +1,8 @@
 {
   "schema": "dreamkit.brand-profile/draft-1",
-  "profileId": "studio-social",
+  "profileId": "pilot-collectie",
   "revision": 3,
-  "name": "Voorbeeldstudio",
+  "name": "Proefcollectie",
   "colors": {
     "primary": { "background": "#191933", "foreground": "#FFFFFF" },
     "secondary": { "background": "#E7E1F7", "foreground": "#191933" }

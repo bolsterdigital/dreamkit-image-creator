@@ -1,9 +1,9 @@
 {
   "schema": "dreamkit.brand-profile/draft-1",
-  "profileId": "site-social",
+  "profileId": "pilot-atelier-campagne",
   "revision": 1,
-  "name": "Voorbeeldvereniging",
-  "colors": { "primary": { "background": "#123547", "foreground": "#FFFFFF" } },
+  "name": "Proefatelier campagne",
+  "colors": { "primary": { "background": "#7A1F3D", "foreground": "#FFFFFF" } },
   "typography": {
     "heading": { "family": "Inter", "weight": 700, "face": { "kind": "catalog", "key": "inter" } },
     "body": { "family": "Inter", "weight": 400, "face": { "kind": "catalog", "key": "inter" } }

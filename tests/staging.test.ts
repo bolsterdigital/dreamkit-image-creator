@@ -1,34 +1,43 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { probe } from '../scripts/staging.ts';
+import { probe, type Answer } from '../scripts/staging.ts';
 
+const sha = 'a'.repeat(40);
 const denied = { status: 401, challenge: 'Basic realm="staging"' };
 const ips = ['192.0.2.1', '2001:db8::1'];
+const signIn = (changes = {}, address = 'https://auth.dreamkit.eu/oauth/v2/authorize') => ({
+  status: 303,
+  location: `${address}?${new URLSearchParams({
+    client_id: '404122828779028483',
+    redirect_uri: 'https://beeldmaker-staging.dreamkit.eu/auth/callback',
+    ...changes,
+  })}`,
+});
+const app: Record<string, Answer> = {
+  '/health': { status: 200, body: JSON.stringify({ ok: true, version: sha }) },
+  '/': { status: 200 },
+  '/auth/callback': { status: 400 },
+  '/projects/pilot-atelier': signIn(),
+  '/projects/pilot-collectie': signIn(),
+};
+
 test('alle adressen en routes zijn afgeschermd voor de deelnemersproef', async () => {
   const calls: string[] = [];
+  const all = ips.flatMap((ip) => Object.keys(app).map((path) => ip + path));
   await probe(
     ips,
+    sha,
     () => {
-      assert.deepEqual(
-        calls,
-        ips.flatMap((ip) =>
-          ['/', '/auth/callback', '/projects/pilot-atelier', '/projects/pilot-collectie'].map(
-            (path) => ip + path,
-          ),
-        ),
-      );
+      assert.deepEqual(calls, all);
       return 'test:test';
     },
     async (ip, path, auth) => {
       calls.push(ip + path);
-      return auth ? { status: path === '/' ? 200 : 400, marker: 'preflight-v1' } : denied;
+      return auth ? app[path]! : denied;
     },
   );
-  assert.deepEqual(
-    calls.slice(8),
-    ips.flatMap((ip) => [ip + '/', ip + '/auth/callback']),
-  );
+  assert.deepEqual(calls.slice(all.length), all);
 });
 
 test('lege DNS, TLS-fout, redirect of verkeerde challenge stoppen voor toegang', async () => {
@@ -42,6 +51,7 @@ test('lege DNS, TLS-fout, redirect of verkeerde challenge stoppen voor toegang',
     await assert.rejects(
       probe(
         ips,
+        sha,
         () => assert.fail(),
         async (ip, path) => {
           if (ip !== ips[1] || !path.endsWith('collectie')) return denied;
@@ -53,21 +63,32 @@ test('lege DNS, TLS-fout, redirect of verkeerde challenge stoppen voor toegang',
     );
   }
   await assert.rejects(
-    probe([], () => assert.fail()),
+    probe([], sha, () => assert.fail()),
     /DNS/,
   );
 });
 
-test('generieke foutpagina of redirect bewijst geen listener', async () => {
-  for (const response of [{ status: 400 }, { status: 302, marker: 'preflight-v1' }]) {
+test('een andere versie, client of generieke pagina bewijst de app niet', async () => {
+  for (const [path, answer] of [
+    ['/health', { status: 200, body: JSON.stringify({ ok: true, version: 'b'.repeat(40) }) }],
+    ['/health', { status: 200, body: 'OK' }],
+    ['/', { status: 503 }],
+    ['/auth/callback', { status: 503 }],
+    ['/projects/pilot-atelier', { status: 503 }],
+    ['/projects/pilot-atelier', { status: 303, location: '/' }],
+    ['/projects/pilot-collectie', signIn({ client_id: '1' })],
+    ['/projects/pilot-collectie', signIn({ redirect_uri: 'https://elders.example/' })],
+    ['/projects/pilot-collectie', signIn({}, 'https://elders.example/oauth/v2/authorize')],
+  ] as const) {
     await assert.rejects(
       probe(
         ips,
+        sha,
         () => 'test:test',
-        async (_, path, auth) =>
-          !auth ? denied : path === '/' ? { status: 200, marker: 'preflight-v1' } : response,
+        async (_, route, auth) => (!auth ? denied : route === path ? answer : app[route]!),
       ),
-      /Listener/,
+      /App niet bevestigd/,
+      JSON.stringify(answer),
     );
   }
 });
@@ -78,4 +99,5 @@ test('Compose-labels staan als lijst zodat Coolify er eigen labels aan kan toevo
   const labels = block.trimEnd().split('\n');
   assert.equal(labels.length, 14);
   for (const label of labels) assert.match(label, /^ {6}- '[^=']+=[^']+'$/);
+  assert.match(compose, /^ {6}IMAGE_CREATOR_OIDC_CLIENT_SECRET:$/m);
 });

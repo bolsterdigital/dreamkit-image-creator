@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { draftBrandProfile } from '../src/lib/brand/profile.ts';
 
-const examples = ['site-demo', 'directus-demo'].map((name) =>
+const examples = ['pilot-atelier', 'pilot-atelier-campagne', 'pilot-collectie'].map((name) =>
   JSON.parse(readFileSync(new URL(`../fixtures/brands/${name}.json`, import.meta.url), 'utf8')),
 );
 
