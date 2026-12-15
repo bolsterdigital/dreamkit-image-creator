@@ -1,31 +1,36 @@
 **Rol:** uitvoer
 
-# Besloten stagingstart en gezamenlijke proef DKI-3, tier flagship-review
+# Gezamenlijke proef DKI-3 afronden, tier flagship-review
+
+Wacht op: DKA-95
 
 ## Stand bij vertrek
 
-15 december 2026. [PR #7](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7) is gemerged als `583ea38`. De [flagship-review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#pullrequestreview-6361548354) keurt `5c316fd31c1eb1de7a996d7551058805dc177e10` goed voor staging, inclusief Compose. Er draait nog niets. De Coolify-app `dreamkit-image-creator-staging` staat gestopt op de oude SHA en heeft geen clientgeheim. Er zijn geen proefaccounts en niemand heeft de beeldmakerrol.
+15 december 2026. De beeldmaker draait besloten op `https://beeldmaker-staging.dreamkit.eu`, op de goedgekeurde SHA `5c316fd31c1eb1de7a996d7551058805dc177e10`. De [uitkomsten van de start](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7752524120) staan in PR #7. De probe slaagde voor deelnemer A, B en C. Er heeft nog niemand met een echt account ingelogd.
 
-Modelkeuze: geen signalen. De code is al door het flagship goedgekeurd. Deze sessie past alleen die SHA toe. Vraagt de proef een wijziging in `src/`, `deploy/`, `Dockerfile` of de lockfile, dan volgt een nieuwe PR met flagship-review.
+Auth doet de aanmelding in DKA-95, in één run met aanmaken en opruimen. De [proefregel](https://github.com/bolsterdigital/Dreamkit-Auth/blob/main/docs/reference/proefaccounts.md#de-proefregel) laat niet toe dat een wachtwoord of tweede factor bewaard wordt, dus deze repo kan de accounts niet overnemen. De host blijft tot die tijd open achter Basic Auth. De toegang per deelnemer staat alleen op de MacBook in `~/.local/state/dki-3-staging/`.
+
+Modelkeuze: geen signalen. Deze sessie verwerkt bewijs en beheert de host. Vraagt de uitkomst een wijziging in `src/`, `deploy/`, `Dockerfile` of de lockfile, dan volgt een nieuwe PR met flagship-review.
 
 ## Opdracht
 
-Jaap moet erbij zijn voor Touch-ID bij het clientgeheim en voor de Coolify-instellingen.
-
-1. Claim DKI-3 op het claimbord. Volg [§ 2 van het draaiboek](../reference/staging-app.md#2-voorbereiden): host leeg, wachtwoordbestand, exacte SHA en clientgeheim als runtimevariabele.
-2. Start vóór DNS en controleer de weigering. Publiceer daarna het A-record en draai per deelnemer `node scripts/staging.ts 5c316fd31c1eb1de7a996d7551058805dc177e10`.
-3. Vraag Dreamkit Auth met een briefing om de proefaccounts A, B en C zodra de probe slaagt.
-4. Meet de vier gevallen uit [§ 4](../reference/staging-app.md#4-gezamenlijke-proef) vanuit Portal. Leg SHA, tijd en uitkomst vast in PR #7, zonder persoonsgegevens, tokens of cookies.
-5. Sluit DKI-3 als de matrix in de [bouwbrief](briefs/dki-3-projecttoegang.md) klopt. Leg vast of staging blijft draaien voor DKI-4 of volgens § 5 wordt opgeruimd.
-6. Overschrijf deze handoff.
+1. Controleer `~/.claude/bin/briefing-status DKA-95` en lees het bewijs. Claim daarna DKI-3 op het claimbord.
+2. Leg de vijf gevallen naast [§ 4 van het draaiboek](../reference/staging-app.md#4-gezamenlijke-proef) en de matrix in de [bouwbrief](briefs/dki-3-projecttoegang.md). Controleer in de containerlog dat er geen `unexpected audience` of `grant lookup failed` staat. Zet tijd, SHA en uitkomst in PR #7, zonder persoonsgegevens, tokens of cookies.
+3. Klopt de matrix, sluit DKI-3 dan af in `TODO.md` en `done/`. Storing en sessieverval zijn met de synthetische issuer bewezen in `e2e/access.spec.ts`. Verwijs daarnaar.
+4. Beslis of staging blijft draaien voor DKI-4. Zo niet, ruim op volgens [§ 5](../reference/staging-app.md#5-stoppen-en-terugdraaien), inclusief A-record, wachtwoordbestand en de toegangsbestanden op de MacBook. Blijft de host open, vervang dan de toegang van de deelnemers die klaar zijn.
+5. Overschrijf deze handoff. Daarna is DKI-4 (export naar CMS'en) het volgende item.
 
 ## Doorgeefblok
 
-### DKI-3 bij de eerste aanmelding
+### Als de aanmelding in DKA-95 mislukt
 
-- Bevestig de audience-set. Wijkt die af, dan weigert de app en noemt de log de gevonden ID's. Pas de set alleen aan na afstemming met Auth en een nieuwe flagship-review.
+- Wijkt de audience-set af, dan weigert de app en noemt de log de gevonden ID's. Pas de set alleen aan na afstemming met Auth en een nieuwe flagship-review.
 - Meldt de browser te veel omleidingen, dan geeft de grantlookup waarschijnlijk 401. De app logt dat geval niet. Controleer dan met Auth de scope en audience van het toegangstoken.
-- Direct na de start kan Traefik kort 404 geven. Wacht op 401 en tel 404 niet als weigering.
+
+### Beheer van de host
+
+- Lezen en deployen in Coolify kan zonder Touch-ID met de agenttoken, zie `bolster-admin/scripts/coolify/README.md`. Een instelling wijzigen vraagt het beheertoken en Touch-ID.
+- DK-780 werkt het sleutelregister in de hub bij. Daar hoeft hier niets voor te gebeuren.
 
 ### DKI-5
 

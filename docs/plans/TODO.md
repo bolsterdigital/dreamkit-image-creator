@@ -4,13 +4,13 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- DKI-3, besloten stagingstart en gezamenlijke proef. Lane mbp, 15 december 2026.
+Geen claims.
 
 ## Open werk
 
 ### 3. Richt projecttoegang en de Portal-ingang in [flagship-review]
 
-Zie [bouwbrief](briefs/dki-3-projecttoegang.md). DKA-87 (Auth-client en grants), DKP-47 (Portal-contract) en DKP-48 (Portal-ingang) zijn geleverd. De bouw is [gemerged](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7) en [goedgekeurd](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#pullrequestreview-6361548354) voor staging op `5c316fd31c1eb1de7a996d7551058805dc177e10`. Open staan de besloten start volgens het [draaiboek](../reference/staging-app.md) en de gezamenlijke proef. Klaar bij bewezen toegang, weigering, projectscheiding en intrekking op staging, ook voor een project zonder website of CMS.
+Zie [bouwbrief](briefs/dki-3-projecttoegang.md). DKA-87 (Auth-client en grants), DKP-47 (Portal-contract) en DKP-48 (Portal-ingang) zijn geleverd. De bouw is [gemerged](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7) en [goedgekeurd](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#pullrequestreview-6361548354) voor staging op `5c316fd31c1eb1de7a996d7551058805dc177e10`. De app [draait besloten](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7752524120) op die SHA, volgens het [draaiboek](../reference/staging-app.md). Open staat de gezamenlijke proef met echte accounts. Die wacht op DKA-95 bij Auth. Klaar bij bewezen toegang, weigering, projectscheiding en intrekking op staging, ook voor een project zonder website of CMS.
 
 ### 4. Proef export naar CMS’en en schrijf de handleiding [flagship-review]
 
@@ -24,6 +24,7 @@ Voorwaarde vóór de publieke vrijgave, uit de [review van PR #7](https://github
 
 ## Recently done
 
+- 2026-12-15, DKI-3 besloten stagingstart geslaagd op `5c316fd`. Probe groen voor drie deelnemers. De proef met accounts staat open.
 - 2026-12-15, [PR #7](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7). DKI-3 eigen sessie en toegang per project goedgekeurd. De stagingproef staat open.
 - 2026-12-15, DKI-5 hostproef geslaagd op `ad8987d`. Daarna opgeruimd. Bewijs staat in het [draaiboek](../reference/staging-host.md#6-opruiming-op-15-december-2026) en bij DKA-87.
 - 2026-12-15, [PR #6](https://github.com/bolsterdigital/dreamkit-image-creator/pull/6). DKI-5 staginglabels als lijst, zodat Coolify de Compose kan starten. Toepassing en live bewijs staan open.
