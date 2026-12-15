@@ -1,20 +1,19 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# DKI-5 Voorbereiding besloten staginghost [workhorse]
+# Review-en-merge PR #4, tier workhorse
 
 ## Stand bij vertrek
 
-[PR #3](https://github.com/bolsterdigital/dreamkit-image-creator/pull/3) is na onafhankelijke review van 736c09f met twee groene checks gemerged als 952a268. Op 15 december gaven A en AAAA NXDOMAIN en bevatte de lijst van 20 Bolster Coolify-apps geen beeldmaker. DKI-5 kan parallel aan DKP-49 starten.
+[PR #4](https://github.com/bolsterdigital/dreamkit-image-creator/pull/4) levert de voorbereiding van DKI-5 op `b13ecd404631d6062f1dae78ba242f130756a679`. Lokaal npm run verify groen, 9 tests. Op 15 december geen deSEC-record, A en AAAA NXDOMAIN, nul matches op 20 Bolster Coolify-apps. De probe stopt met ENOTFOUND. Geen infrastructuur gewijzigd. DKP-49 bevestigd, DKI-6 geleverd met bewijs in _meta 3c362808, terugmelding bij DKA-87 in d6770375.
 
 ## Opdracht
 
-1. Claim het voorbereidingsdeel van DKI-5. Lees het [routecontract](../reference/staging-auth-routes.md) en controleer de actuele DNS- en Coolify-situatie en de beschikbare beheerroute.
-2. Lever in één PR een uitvoerbaar draaiboek en een controle zonder clientgeheim voor DNS, TLS, weigering zonder proxytoegang op alle afgesproken routes en bereikbaarheid van de tijdelijke listener voor deelnemers. Leg opruiming, terugweg en resterende live controles vóór registratie vast. Houd wijzigingen aan de toegangsgrens, credentials en Auth-listener in een aparte briefing met onafhankelijke flagship-review. Geen publieke vrijgave.
-3. Draag de exacte PR-SHA over voor onafhankelijke review. Overschrijf deze handoff en behoud de open afhankelijkheden.
+1. Review onafhankelijk de exacte SHA tegen het routecontract. Controleer TLS, alle vier paden op alle adressen, de verwerking van proxytoegang, de listenerproef, opruiming en terugweg. Herhaal npm run verify en de DNS-stop zolang de host ontbreekt.
+2. Leg het oordeel met SHA vast bij de PR. Merge bij akkoord en groene verplichte checks alleen die SHA en voer merge-housekeeping uit. Sluit uitsluitend het voorbereidingsdeel van DKI-5.
+3. Draag de aparte hostbrief over. Stem eerst de voorgestelde listenerrespons af met Auth via DKA-87. Inrichting en listener vereisen onafhankelijke flagship-review. Registratie wacht op live controles en review van de Auth-specificatie. Geen publieke vrijgave.
+4. Overschrijf deze handoff en behoud de open afhankelijkheden.
 
 ## Doorgeefblok
-
-Wacht op: DKP-49 (dreamkit-portal--from--dreamkit-image-creator--2026-12-15--3.md) voor sluiting DKI-6. DKA-87 heeft al een tussenbericht. Vergelijk het Portal-bewijs met pilot-atelier zonder site of CMS en pilot-collectie via Directus. Herstel afwijkingen eerst. Voeg de bevestiging met [contractlink](https://github.com/bolsterdigital/dreamkit-image-creator/blob/952a2681f4a6d9f7a9258113ffd404c915dbf53d/docs/reference/staging-auth-routes.md) toe bij DKA-87 en sluit DKI-6 met evidence en outcome delivered. Auth registreert pas na hostcontrole en onafhankelijke flagship-review van de specificatie.
 
 Wacht op: DKA-87 voor DKI-3.
 
