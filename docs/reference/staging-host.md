@@ -1,5 +1,7 @@
 # Besloten staginghost voor DKI-5
 
+**Afgerond.** De voorproef is geslaagd en de host is op 15 december 2026 opgeruimd, zie [§ 6](#6-opruiming-op-15-december-2026). Dit draaiboek beschrijft de tijdelijke listener van Auth.
+
 Dit draaiboek hoort bij [de hostconfiguratie](../../deploy/staging/compose.yaml). De beheerder past de exacte onafhankelijk goedgekeurde SHA toe. De proef is voor de afgesproken synthetische deelnemers. Houd Portal en de OIDC-registratie uit tot de afgesproken controles zijn afgerond.
 
 ## 1. Uitgangssituatie en toegang
@@ -56,4 +58,17 @@ Jaap gaf de agent opdracht voor alle beheerstappen. De proef liep van 20:21 tot 
 | Notificaties                                   | Alle kanalen in Coolify uit, ook via de instance-instelling. Direct vóór de start uitgelezen.                                                                                                                                |
 | Andere sites achter dezelfde proxy, steekproef | Vijf sites antwoorden normaal.                                                                                                                                                                                               |
 
-Open staan de herhaalcontrole door Auth onder DKA-87, de intrekking van de toegang en de opruiming volgens § 4.
+## 6. Opruiming op 15 december 2026
+
+Auth heeft de controle herhaald en meldde in DKI-10 dat de listener weg kan. De opruiming liep van 22:13 tot 22:22 UTC.
+
+| Onderdeel                                | Uitkomst                                                                                                                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Coolify-app                              | Gestopt. Geen container en geen router meer. Alle vier paden gaven `503` van de proxy.                                                                                                           |
+| Deelnemerstoegang                        | Wachtwoordbestand op de host en beide toegangsbestanden op de beheer-Mac verwijderd. De oude toegang gaf vooraf via DNS en daarna rechtstreeks op `178.105.3.131` `503`, zonder listenerkenmerk. |
+| Listenerbestand van Auth                 | Hash vóór verwijdering gecontroleerd (`46f78700`). Bestand en map verwijderd, met toestemming van Auth in DKI-10.                                                                                |
+| Netwerken                                | Proxy ontkoppeld en `dki-5-preflight` verwijderd. Coolify ruimde het netwerk met de app-UUID bij het stoppen zelf op.                                                                            |
+| DNS                                      | Alleen het A-record voor `beeldmaker-staging` verwijderd, de overige 74 RRsets zijn gelijk. Beide deSEC-servers geven NXDOMAIN.                                                                  |
+| Andere sites achter de proxy, steekproef | Vier sites antwoorden normaal.                                                                                                                                                                   |
+
+De gestopte app `dreamkit-image-creator-staging` en haar leestoegang tot de repo blijven staan voor DKI-3.

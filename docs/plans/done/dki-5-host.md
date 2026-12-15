@@ -6,4 +6,4 @@ Werk vanuit het [routecontract](../../reference/staging-auth-routes.md). DKA-87 
 2. Lever de configuratie voor de aparte Coolify-app met interne poort, afscherming over de hele origin, tijdelijke deelnemerstoegang, DNS en TLS ter onafhankelijke flagship-review. Beperk logging zodat callbackparameters en credentials buiten de logs blijven. Laat de reviewer de exacte SHA vastleggen vóór toepassing.
 3. Pas na akkoord toe met de beheerder. Activeer eerst de afscherming, daarna de DNS-route en TLS. Controleer met het draaiboek alle adressen en deelnemers. Geef bewijs door aan Auth en controleer de opruiming na de proef. Geen publieke vrijgave.
 
-**Stand 15 december 2026.** Stap 1 en 2 zijn klaar. Van stap 3 zijn toepassing en metingen geslaagd, zie het [proefverslag](../../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026). De opruiming na de Auth-voorproef staat open.
+**Stand 15 december 2026.** Stap 1 en 2 zijn klaar. Van stap 3 zijn toepassing en metingen geslaagd, zie het [proefverslag](../../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026). De host is [opgeruimd](../../reference/staging-host.md#6-opruiming-op-15-december-2026).
