@@ -18,7 +18,7 @@ Start met het Mycel-uploadpad en een lichte WordPress-koppeling. Bewijs projects
 
 ### 5. Bereid staging en livegang voor [workhorse]
 
-Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. De [hostbrief](briefs/dki-5-host.md) heeft tier `flagship-review`. Auth heeft de listenerrespons bevestigd bij DKA-87. De beheerder past de [goedgekeurde configuratie](../reference/staging-host.md) toe op SHA `b682c4447c73a08906f01556f052e86868ee8aa7`. Leg de live metingen uit het [draaiboek](../reference/staging-probe.md) vast vóór registratie. De publieke vrijgave volgt na werkende login- en exportproeven.
+Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. De [hostbrief](briefs/dki-5-host.md) heeft tier `flagship-review`. De besloten Coolify-app staat gestopt op de [goedgekeurde configuratie](../reference/staging-host.md) op SHA `b682c4447c73a08906f01556f052e86868ee8aa7`. BA-148 verwerkt de repo-eigen deploy key in het register. Vervolg de [hostproef](../reference/staging-probe.md) zodra Auth de listener via DKA-89 heeft geplaatst. Leg de live metingen vast vóór registratie. De publieke vrijgave volgt na werkende login- en exportproeven.
 
 ## Recently done
 
