@@ -8,7 +8,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ### 3. Richt projecttoegang en de Portal-ingang in [flagship-review]
 
-Stem af met Portal en Dreamkit Auth. Klaar als een bevoegde en een onbevoegde gebruiker op staging zijn beproefd, inclusief een project zonder website en intrekking.
+Zie [bouwbrief](briefs/dki-3-projecttoegang.md). Uitvoer wacht op DKP-47 (Portal-contract) en DKA-87 (Auth-stagingclient en grants). DKP-48 levert parallel de Portal-ingang op staging. Klaar bij bewezen toegang, weigering, projectscheiding en intrekking op staging, ook voor een project zonder website of CMS.
 
 ### 4. Proef export naar CMS’en en schrijf de handleiding [flagship-review]
 

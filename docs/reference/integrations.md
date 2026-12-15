@@ -17,4 +17,5 @@ Lees het Portal-referentiedocument `dreamkit-portal/docs/reference/LAUNCHPAD.md`
 1. Bouw de lokale renderproef met fixtures en een echte download.
 2. Stem project- en grantkoppeling af met Portal en Dreamkit Auth, en de invoer- en exportvelden met Mycel. Leg per repo de eigenaar en een af te nemen contractproef vast.
 3. Proef de werkende sessie en CMS-overdracht op staging met twee voorbeeldorganisaties, waaronder een organisatie zonder site. Voeg Docs toe vanuit die doorlopen taak. WordPress krijgt een eigen kleine proef.
-4. Maak pas bij de livegang DNS, OIDC-client, Plausible en Coolify gereed. Begin met het bestaande sleutelregister en regel beheerde backups voor Postgres en objectopslag. Stem een staging- en productiehost af vóór registratie van callbacks. Registreer geen consument op een oude pilotsleutel.
+4. Leg voor DKI-3 eerst de afgeschermde staginghost en exacte callback vast. Dreamkit Auth levert de aparte stagingclient via DKA-87.
+5. Richt voor de livegang de productiehost, productieclient, Plausible, Coolify en beheerde backups voor Postgres en objectopslag in. Inventariseer bestaande registraties en het sleutelregister en bevestig de productiehost vóór registratie van callbacks.
