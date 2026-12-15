@@ -1,0 +1,42 @@
+services:
+  preflight:
+    image: python:3.13-alpine@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d
+    command: ['python', '-B', '/app/preflight.py']
+    user: '65534:65534'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    restart: unless-stopped
+    logging:
+      driver: 'none'
+    environment:
+      PREFLIGHT_BIND: '0.0.0.0'
+      PORT: '8080'
+    volumes:
+      - type: bind
+        source: /data/dki-5-preflight/preflight.py
+        target: /app/preflight.py
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - preflight
+    labels:
+      traefik.enable: 'true'
+      traefik.docker.network: dki-5-preflight
+      traefik.http.routers.dki-5-preflight.rule: Host(`beeldmaker-staging.dreamkit.eu`)
+      traefik.http.routers.dki-5-preflight.entrypoints: https
+      traefik.http.routers.dki-5-preflight.tls: 'true'
+      traefik.http.routers.dki-5-preflight.tls.certresolver: letsencrypt
+      traefik.http.routers.dki-5-preflight.service: dki-5-preflight
+      traefik.http.routers.dki-5-preflight.middlewares: dki-5-participants@docker
+      traefik.http.routers.dki-5-preflight.observability.accesslogs: 'false'
+      traefik.http.routers.dki-5-preflight.observability.tracing: 'false'
+      traefik.http.middlewares.dki-5-participants.basicauth.realm: Dreamkit staging
+      traefik.http.middlewares.dki-5-participants.basicauth.usersfile: /traefik/dki-5-preflight.htpasswd
+      traefik.http.middlewares.dki-5-participants.basicauth.removeheader: 'true'
+      traefik.http.services.dki-5-preflight.loadbalancer.server.port: '8080'
+networks:
+  preflight:
+    name: dki-5-preflight
+    external: true

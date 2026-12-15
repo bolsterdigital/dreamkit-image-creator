@@ -1,6 +1,6 @@
 # DKI-5 Besloten host inrichten [flagship-review]
 
-Werk vanuit het [routecontract](../../reference/staging-auth-routes.md). Stem vóór bouw met DKA-87 de listenerrespons uit het [draaiboek](../../reference/staging-probe.md) af. Auth levert de tijdelijke listener in eigen beheer met onafhankelijke flagship-review. Houd registratie uitgeschakeld.
+Werk vanuit het [routecontract](../../reference/staging-auth-routes.md). DKA-87 heeft de listenerrespons uit het [probedraaiboek](../../reference/staging-probe.md) bevestigd. De [hostconfiguratie en toepassing](../../reference/staging-host.md) volgen dat contract. Auth levert de tijdelijke listener in eigen beheer met onafhankelijke flagship-review. Houd registratie uitgeschakeld.
 
 1. Inventariseer bestaande toegang en sleutelgebruik met de skill sleutels. Leg de bestaande zone, proxyconfiguratie en herstelstappen vast zonder waarden van credentials.
 2. Lever de configuratie voor de aparte Coolify-app met interne poort, afscherming over de hele origin, tijdelijke deelnemerstoegang, DNS en TLS ter onafhankelijke flagship-review. Beperk logging zodat callbackparameters en credentials buiten de logs blijven. Laat de reviewer de exacte SHA vastleggen vóór toepassing.
