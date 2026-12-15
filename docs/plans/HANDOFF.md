@@ -1,20 +1,16 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Review-en-merge PR #1, tier workhorse
+# Beproef het huisstijlcontract met de andere editors, tier workhorse
 
 ## Stand bij vertrek
 
-[PR #1](https://github.com/bolsterdigital/dreamkit-image-creator/pull/1) levert [DKI-1](briefs/first-render.md) op `dki-1-render`. Lokaal groen met `npm run verify` en drie Chromium-proeven. De screenshot staat in [kaart-320.png](../reports/kaart-320.png).
+[PR #1](https://github.com/bolsterdigital/dreamkit-image-creator/pull/1) staat op `main` als `c2c9568`. De beeldmaker produceert met een gedeelde canvasrenderer een vierkante PNG voor beide synthetische profielen. Het [conceptcontract](../reference/brand-profile.md) staat in `src/lib/brand/profile.ts`.
 
 ## Opdracht
 
-1. Review onafhankelijk de actuele PR tegen de brief. Controleer titelpassing, beide profielen, PNG en de UI-gate inclusief toetsenbord, linkstijl en 320 CSS px als effectieve breedte bij 200% zoom. Herhaal `npm run verify` en `npx playwright test`.
-2. Leg het oordeel met de beoordeelde SHA vast in de PR. Merge bij akkoord en groene verplichte checks alleen die SHA. Doe merge-housekeeping inclusief claimbord en register.
-3. Overschrijf deze handoff bij overdracht met de concrete volgende opdracht, bij afkeuring met de gevraagde correcties.
-
-## Doorgeefblok
-
-Daarna item 2 van [TODO](TODO.md) over profielcompatibiliteit met andere editors. Portal, Docs en CMS-integraties volgen later.
+1. Claim item 2 in [TODO.md](TODO.md). Vergelijk de gedeelde rollen met Mycel, Dreamkit Slides en de beoogde video-editor. Lees de broncontracten van die projecten om vast te stellen welke velden de editors kunnen gebruiken.
+2. Leg in deze repo de veldherkomst voor WordPress, Mycel, Directus en handmatige invoer vast. Toon met synthetische voorbeelden per bron hoe profielrevisies, assetrechten en ontbrekende waarden worden verwerkt. Verifieer het resultaat met `npm run verify`.
+3. Open één PR voor item 2 en overschrijf deze handoff met de onafhankelijke reviewopdracht voor die PR.
 
 ## Terugkeer-check
 

@@ -4,13 +4,9 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-DKI-1 · mbp · dki-1-render
+Geen open claims.
 
 ## Open werk
-
-### 1. Bouw de eerste vierkante renderproef [workhorse]
-
-Zie [bouwbrief](briefs/first-render.md). Klaar als hetzelfde ontwerp met twee synthetische profielen via de normale app-ingang een PNG produceert.
 
 ### 2. Beproef het huisstijlcontract met de andere editors [workhorse]
 
@@ -30,4 +26,5 @@ Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integ
 
 ## Recently done
 
+- 2026-12-15, [PR #1](https://github.com/bolsterdigital/dreamkit-image-creator/pull/1). DKI-1 levert een vierkante socialkaart met twee huisstijlen en PNG-export.
 - Scaffold met GitHub CI, lokale SvelteKit-app, handoff en twee conceptprofielen.

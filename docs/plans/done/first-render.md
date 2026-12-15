@@ -1,6 +1,6 @@
 # DKI-1 Vierkante renderproef
 
-Status 2026-12-15 · startbaar · workhorse
+Afgerond 2026-12-15 · [PR #1](https://github.com/bolsterdigital/dreamkit-image-creator/pull/1)
 
 ## Opdracht
 
