@@ -4,11 +4,9 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
+- DKI-5 voorbereiding, mbp, 15 december 2026.
+
 ## Open werk
-
-### 6. Bevestig de stagingprojecten bij Auth [workhorse]
-
-Het routecontract is gemerged. Wacht op DKP-49, vergelijk het bewijs met beide projectbronnen, meld de bevestiging bij DKA-87 en sluit DKI-6 met bewijs.
 
 ### 3. Richt projecttoegang en de Portal-ingang in [flagship-review]
 
@@ -20,7 +18,7 @@ Start met het Mycel-uploadpad en een lichte WordPress-koppeling. Bewijs projects
 
 ### 5. Bereid staging en livegang voor [workhorse]
 
-Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. Bereid de besloten host voor de Auth-voorproef parallel aan de afstemming onder DKI-6 voor, volgens het [stagingroutecontract](../reference/staging-auth-routes.md). De publieke vrijgave volgt na werkende login- en exportproeven.
+Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. Voer de [afzonderlijke hostbrief](briefs/dki-5-host.md) uit en registreer de live metingen uit het [draaiboek](../reference/staging-probe.md) vóór de Auth-voorproef. De publieke vrijgave volgt na werkende login- en exportproeven.
 
 ## Recently done
 

@@ -2,6 +2,7 @@
 
 - [Huisstijlcontract](reference/brand-profile.md) beschrijft bron, opslag en versies.
 - [Integraties](reference/integrations.md) benoemt eigenaarschap en aflevercriteria per dienst.
+- [Besloten stagingproef](reference/staging-probe.md) beschrijft de controle vóór Auth-registratie.
 - [Werklijst](plans/TODO.md), [briefs](plans/briefs/) en [handoff](plans/HANDOFF.md) vormen de startpunten voor uitvoering.
 
 Het voorafgaande [productplan staat in Dash](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creation-kit).
