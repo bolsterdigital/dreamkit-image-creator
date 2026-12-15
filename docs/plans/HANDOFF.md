@@ -26,6 +26,6 @@ DKP-47 is geleverd en gemerged. DKI-3 wacht op DKA-87 (`dreamkit-auth--from--dre
 ## Terugkeer-check
 
 - [x] **DKI-7** Jaap heeft de beheerproef bevestigd en het beheeraccount gebruikt voor de repo-leestoegang en de gestopte app. De tijdelijke deelnemerstoegang volgt na DKA-89.
-- [ ] **DKI-8** Geef aan wanneer je als beheerder beschikbaar bent voor de besloten hostproef. De Auth-listener staat klaar en de Coolify-app staat gestopt. Tijdens de proef maken we een apart tijdelijk wachtwoord per synthetische deelnemer aan met verborgen invoer. Jij bedient het beheeraccount en de agent controleert vanaf het toegewezen IP eerst vier weigeringen zonder toegang. Daarna kunnen DNS, TLS en de deelnemersprobe volgen.
+- [ ] **DKI-8** Wanneer ben je als beheerder beschikbaar voor de besloten hostproef? De Auth-listener staat klaar en de Coolify-app staat gestopt. Tijdens de proef maken we een apart tijdelijk wachtwoord per synthetische deelnemer aan met verborgen invoer. Jij bedient het beheeraccount en de agent controleert vanaf het toegewezen IP eerst vier weigeringen zonder toegang. Daarna kunnen DNS, TLS en de deelnemersprobe volgen.
 
 ## Extra van Jaap
