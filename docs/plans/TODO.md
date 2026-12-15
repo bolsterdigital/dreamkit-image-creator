@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen open claims.
+DKI-2 | mbp | dki-2/huisstijlbronnen | in uitvoering
 
 ## Open werk
 
