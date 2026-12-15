@@ -4,13 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-DKI-2 | mbp | dki-2/huisstijlbronnen | herstel na onafhankelijke review van PR #2
-
 ## Open werk
-
-### 2. Beproef het huisstijlcontract met de andere editors [workhorse]
-
-Vergelijk het concept met Mycel, Dreamkit Slides en de beoogde video-editor. Leg voor WordPress, Mycel, Directus en handmatige invoer vast hoe velden herleid worden. Klaar als revisie, assetrechten en ontbrekende waarden aantoonbaar per bron werken in synthetische voorbeelden.
 
 ### 3. Richt projecttoegang en de Portal-ingang in [flagship-review]
 
@@ -26,5 +20,6 @@ Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integ
 
 ## Recently done
 
+- 2026-12-15, [PR #2](https://github.com/bolsterdigital/dreamkit-image-creator/pull/2). DKI-2 beproeft vier huisstijlbronnen en beschrijft de vertaling naar Mycel, Slides en Videostudio.
 - 2026-12-15, [PR #1](https://github.com/bolsterdigital/dreamkit-image-creator/pull/1). DKI-1 levert een vierkante socialkaart met twee huisstijlen en PNG-export.
 - Scaffold met GitHub CI, lokale SvelteKit-app, handoff en twee conceptprofielen.
