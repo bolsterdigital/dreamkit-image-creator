@@ -4,9 +4,11 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- DKI-6 [workhorse] · stagingroutecontract · `docs/dki-6-stagingcontract`.
-
 ## Open werk
+
+### 6. Bevestig de stagingprojecten bij Auth [workhorse]
+
+Het routecontract is gemerged. Wacht op DKP-49, vergelijk het bewijs met beide projectbronnen, meld de bevestiging bij DKA-87 en sluit DKI-6 met bewijs.
 
 ### 3. Richt projecttoegang en de Portal-ingang in [flagship-review]
 
@@ -22,6 +24,7 @@ Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integ
 
 ## Recently done
 
+- 2026-12-15, [PR #3](https://github.com/bolsterdigital/dreamkit-image-creator/pull/3). Stagingroutes en beheer vastgelegd. De Portal-bevestiging blijft open.
 - 2026-12-15, [PR #2](https://github.com/bolsterdigital/dreamkit-image-creator/pull/2). DKI-2 beproeft vier huisstijlbronnen en beschrijft de vertaling naar Mycel, Slides en Videostudio.
 - 2026-12-15, [PR #1](https://github.com/bolsterdigital/dreamkit-image-creator/pull/1). DKI-1 levert een vierkante socialkaart met twee huisstijlen en PNG-export.
 - Scaffold met GitHub CI, lokale SvelteKit-app, handoff en twee conceptprofielen.
