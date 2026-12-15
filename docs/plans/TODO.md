@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- DKI-5 hostinrichting [flagship-review] · Codex · `dki-5-staging-host` · 2026-12-15.
+- DKI-5 hostinrichting [flagship-review] · `dki-5-staging-host` · wacht op onafhankelijke flagship-review.
 
 ## Open werk
 
@@ -18,7 +18,7 @@ Start met het Mycel-uploadpad en een lichte WordPress-koppeling. Bewijs projects
 
 ### 5. Bereid staging en livegang voor [workhorse]
 
-Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. De [hostbrief](briefs/dki-5-host.md) heeft tier `flagship-review`. De hostbouw wacht op Auths bevestiging van de listenerrespons bij DKA-87. Leg de live metingen uit het [draaiboek](../reference/staging-probe.md) vast vóór registratie. De publieke vrijgave volgt na werkende login- en exportproeven.
+Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. De [hostbrief](briefs/dki-5-host.md) heeft tier `flagship-review`. Auth heeft de listenerrespons bevestigd bij DKA-87. De hostconfiguratie wacht op review. De beheerder past die toe na akkoord op de exacte SHA. Leg de live metingen uit het [draaiboek](../reference/staging-probe.md) vast vóór registratie. De publieke vrijgave volgt na werkende login- en exportproeven.
 
 ## Recently done
 

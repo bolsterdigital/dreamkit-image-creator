@@ -1,6 +1,6 @@
 # Besloten staginghost controleren
 
-Jaap Stronks beheert de host. Gebruik het [routecontract](staging-auth-routes.md) en voer wijzigingen alleen uit via de [aparte hostbrief](../plans/briefs/dki-5-host.md). Laat de Portal-link uit. De controle gebruikt geen OIDC-client, tokens of callbackparameters.
+Jaap Stronks beheert de host. Gebruik het [routecontract](staging-auth-routes.md) en voer de hostwijzigingen uit via het [hostdraaiboek](staging-host.md) na onafhankelijke review. Laat de Portal-link uit. De controle gebruikt geen OIDC-client, tokens of callbackparameters.
 
 ## 1. Controleer het doel
 
@@ -32,7 +32,7 @@ node scripts/staging.ts
 
 De probe controleert per gevonden IP de certificaatketen, geldigheid en hostnaam via HTTPS met de afgesproken servernaam. Elke GET op `/`, `/auth/callback`, `/projects/pilot-atelier` en `/projects/pilot-collectie` moet zonder toegang 401 met Basic-challenge geven. Redirects worden niet gevolgd. Pas daarna vraagt de terminal verborgen om de tijdelijke proxycombinatie in de vorm `naam:wachtwoord`. Gebruik uitsluitend de deelnemerstoegang.
 
-Voorstel voor de tijdelijke listener, af te stemmen met Auth vóór inrichting: de startpagina geeft 200 en de kale callback geeft 400 wegens ontbrekende parameters. Beide dragen `X-DKI-Listener: preflight-v1` vanuit de listener zelf. Een generieke proxypagina voldoet niet. Controleer ook in een schoon browserprofiel dat de deelnemer eerst de origin kan openen en daarna de kale callback achter dezelfde afscherming bereikt. Wis het profiel.
+Listenercontract bevestigd door Auth in DKA-87: de startpagina geeft 200 en de kale callback geeft 400 wegens ontbrekende parameters. Beide dragen `X-DKI-Listener: preflight-v1` vanuit de listener zelf. Een generieke proxypagina voldoet niet. Controleer ook in een schoon browserprofiel dat de deelnemer eerst de origin kan openen en daarna de kale callback achter dezelfde afscherming bereikt. Wis het profiel.
 
 ## 3. Beslis over registratie en ruim op
 
