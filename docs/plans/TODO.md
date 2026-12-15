@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen actieve claims.
+- DKI-5 hostproef, sessie mbp, 15 december 2026. Jaap heeft de start van vanavond en het openhouden voor Auth bevestigd.
 
 ## Open werk
 
