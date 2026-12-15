@@ -4,6 +4,8 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
+- DKI-5 hostinrichting [flagship-review] · Codex · `dki-5-staging-host` · 2026-12-15.
+
 ## Open werk
 
 ### 3. Richt projecttoegang en de Portal-ingang in [flagship-review]
