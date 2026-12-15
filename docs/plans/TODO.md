@@ -18,7 +18,7 @@ Start met het Mycel-uploadpad en een lichte WordPress-koppeling. Bewijs projects
 
 ### 5. Bereid staging en livegang voor [workhorse]
 
-Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. De [hostbrief](briefs/dki-5-host.md) heeft tier `flagship-review`. De besloten Coolify-app staat gestopt op de [goedgekeurde configuratie](../reference/staging-host.md) op SHA `b682c4447c73a08906f01556f052e86868ee8aa7`. BA-148 verwerkt de repo-eigen deploy key in het register. Auth heeft de listener via DKA-89 geplaatst. De hash en bestandsmodus zijn op de host gecontroleerd. De [hostproef](../reference/staging-probe.md) wacht op de beheerstap in [DKI-8](HANDOFF.md). Leg de live metingen vast vóór registratie. De publieke vrijgave volgt na werkende login- en exportproeven.
+Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. De [hostbrief](briefs/dki-5-host.md) heeft tier `flagship-review`. De besloten Coolify-app staat gestopt op de [goedgekeurde configuratie](../reference/staging-host.md) op SHA `b682c4447c73a08906f01556f052e86868ee8aa7`. BA-148 verwerkt de repo-eigen deploy key in het register. Auth heeft de listener via DKA-89 geplaatst. De hash en bestandsmodus zijn op de host gecontroleerd. De eerste appstart mislukte op 15 december op de labelvorm en is teruggedraaid. De [hostproef](../reference/staging-probe.md) wacht op flagship-review van [PR #6](https://github.com/bolsterdigital/dreamkit-image-creator/pull/6). Leg de live metingen vast vóór registratie. De publieke vrijgave volgt na werkende login- en exportproeven.
 
 ## Recently done
 
