@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { probe } from '../scripts/staging.ts';
 
 const denied = { status: 401, challenge: 'Basic realm="staging"' };
@@ -69,4 +70,12 @@ test('generieke foutpagina of redirect bewijst geen listener', async () => {
       /Listener/,
     );
   }
+});
+
+test('Compose-labels staan als lijst zodat Coolify er eigen labels aan kan toevoegen', () => {
+  const compose = readFileSync(new URL('../deploy/staging/compose.yaml', import.meta.url), 'utf8');
+  const block = compose.match(/^ {4}labels:\n((?: {6}.*\n)+)/m)?.[1] ?? '';
+  const labels = block.trimEnd().split('\n');
+  assert.equal(labels.length, 14);
+  for (const label of labels) assert.match(label, /^ {6}- '[^=']+=[^']+'$/);
 });
