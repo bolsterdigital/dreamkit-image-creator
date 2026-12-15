@@ -8,7 +8,9 @@ npm run verify
 npm run dev
 ```
 
-Open de lokale app, wijzig de tekst, kies een huisstijl en download de PNG. De tekst blijft in de browser. De voorlopige, uitvoerbare huisstijlvalidatie staat in `src/lib/brand/profile.ts`, met fictieve fixtures voor een site en een Directus-project.
+`npm run dev` start ook een synthetische Dreamkit ID met een eigen certificaat. Open <http://localhost:5173/projects/pilot-atelier>, accepteer dat certificaat en kies account a (Proefatelier), b (Proefcollectie) of c (geen rol). Wijzig de tekst, kies een huisstijl en download de PNG. De tekst blijft in de browser. De voorlopige, uitvoerbare huisstijlvalidatie staat in `src/lib/brand/profile.ts`, met fictieve fixtures voor beide projecten.
+
+Elke projectaanvraag controleert de toegang opnieuw op de server. Een nieuwe route krijgt projectgegevens via `requireProject` en hoort onder `/projects/[projectKey]`. Importeer fixtures alleen in `src/lib/server`, want de bundel voor de browser is openbaar. Zie het [draaiboek voor staging](docs/reference/staging-app.md).
 
 - [Architectuur en planning](docs/README.md)
 - [Handoff](docs/plans/HANDOFF.md)
@@ -19,4 +21,4 @@ De browser tekent rechtstreeks op een canvas van 1080 × 1080 pixels. Het voorbe
 
 De titel volgt het meetprincipe van Dreamkit `infra/og-service/src/fit.js`. Na het laden van de fonts meet Canvas de regels op woordgrenzen, steeds twee pixels kleiner. Onder 64 px voor de titel of 40 px voor de bijtekst stopt de export met een melding. Witruimte en regeleinden worden samengevoegd. Mycel schaalt in `packages/media-sharp/src/share-card.ts` een foto beeldvullend en begrenst de uitsnede rond het focuspunt. Die stap is pas relevant bij foto's. Deze tekstkaart heeft geen serverrenderer nodig.
 
-Draai na `npx playwright install chromium` de browserproeven met `npx playwright test`. Zie de [smalle weergave](docs/reports/kaart-320.png). De editor bevat geen tekstlinks of navigatierijen. Onderstreep toekomstige links in lopende tekst. Geef navigatierijen een zichtbaar pijltje en een klikbare hele rij met een ononderstreepte titel.
+Draai na `npx playwright install chromium` de browserproeven met `npx playwright test`. Zie de [smalle weergave](docs/reports/kaart-320.png). De proeven draaien op de productiebuild. De enige tekstlink is **Probeer opnieuw** bij een storing, onderstreept in rust. Er zijn geen navigatierijen. Onderstreep toekomstige links in lopende tekst. Geef navigatierijen een zichtbaar pijltje en een klikbare hele rij met een ononderstreepte titel.

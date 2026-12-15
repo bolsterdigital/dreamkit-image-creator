@@ -120,7 +120,7 @@ export function createSessions({ issuer, origin, clientId, clientSecret }: Setti
       const state = oidc.randomState();
       const nonce = oidc.randomNonce();
       // Tabs share the browser cookie and each keep their own state.
-      const browser = cookies.get(loginCookie) ?? oidc.randomState();
+      const browser = cookies.get(loginCookie) || oidc.randomState();
       const expiresAt = Date.now() + loginLifetime * 1000;
       makeRoom(logins);
       logins.set(state, { browser, nonce, verifier, destination, expiresAt });

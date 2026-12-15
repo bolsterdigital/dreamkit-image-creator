@@ -12,6 +12,8 @@ DKI-6 legt de routes en het beheer voor de besloten Auth-voorproef en de latere 
 
 ## Besloten HTTPS-voorproef
 
+Afgerond op 15 december 2026. Uitkomst en opruiming staan in het [hostdraaiboek](staging-host.md#5-uitgevoerde-proef-op-15-december-2026). De app volgt het [draaiboek voor staging](staging-app.md).
+
 Reserveer dezelfde callback voor de tijdelijke Auth-listener. De platformbeheerder stelt in de stagingapp afscherming op de HTTPS-proxy in voor de hele origin, inclusief de callback en de afmeldbestemming. Gebruik de [HTTP Basic Authentication van Coolify](https://coolify.io/docs/core/networking/proxy/traefik/basic-auth) voor de besloten browserproef. Houd de applicatiepoort uitsluitend achter de proxy. De deelnemers openen de origin in hun geïsoleerde browsercontext voordat ze naar Dreamkit ID gaan. De app wisselt codes server-side bij de issuer in met haar eigen clientcredential.
 
 De stagingbeheerder kan DNS, TLS, afscherming en een tijdelijke listener vóór de registratie en buiten de editorbouw inrichten. Op 15 december 2026 gaven de A- en AAAA-opvraag voor de gekozen host `NXDOMAIN`. Controleer vóór registratie een geldig TLS-certificaat, weigering zonder proxytoegang op `/`, `/auth/callback` en de projectroutes, en bereikbaarheid van de listener voor de deelnemers. Gebruik daarvoor een probe zonder clientgeheim. Registreer pas nadat Auth deze controles en de eigen review heeft afgenomen.
@@ -22,14 +24,14 @@ Jaap stopt de tijdelijke listener en trekt de tijdelijke proxytoegang in zodra d
 
 Jaap Stronks is de aangewezen lezer en injector. Het Dreamkit-sleutelregister documenteert zijn bestaande toegang tot `Dreamkit-Infra` als [platformbeheerder voor Dreamkit Docs](https://github.com/bolsterdigital/dreamkit/blob/main/docs/reference/sleutels.md#dreamkit-docs-productie-oidc-webclient). Het Bolster-register documenteert zijn [Coolify-beheeraccount](https://github.com/bolsterdigital/bolster-admin/blob/main/docs/reference/sleutels.md#coolify-bolster-coolifybureaubolsternl).
 
-Auth schrijft de velden rechtstreeks naar `Dreamkit-Infra / Dreamkit ID - dreamkit-image-creator staging` bij registratie. Jaap leest ze via zijn bestaande 1Password-toegang en zet ze als applicatievariabelen met **Runtime aan** en **Build time uit** in `dreamkit-image-creator-staging`. Dezelfde serverruntime-instellingen gelden voor de tijdelijke listener en de beeldmaker. Gebruik [Coolify runtimevariabelen](https://coolify.io/docs/applications/configuration/environment-variables#build-and-runtime-scope) en vergelijk bij de overdracht uitsluitend de publieke client-ID. Houd geheimen buiten evidence en loguitvoer.
+Auth schrijft de velden rechtstreeks naar `Dreamkit-Infra / Dreamkit ID - dreamkit-image-creator staging` bij registratie. Jaap leest het geheim via zijn bestaande 1Password-toegang en zet het als applicatievariabele met **Runtime aan** en **Build time uit** in `dreamkit-image-creator-staging`. De drie openbare waarden staan in [Compose](../../deploy/staging/compose.yaml), zodat de review ze meeneemt. Gebruik [Coolify runtimevariabelen](https://coolify.io/docs/applications/configuration/environment-variables#build-and-runtime-scope) en vergelijk bij de overdracht de publieke client-ID uit de kluis met Compose. Houd geheimen buiten evidence en loguitvoer.
 
 | Runtimevariabele                   | Bron                                                                             |
 | ---------------------------------- | -------------------------------------------------------------------------------- |
-| `IMAGE_CREATOR_OIDC_CLIENT_ID`     | `op://Dreamkit-Infra/Dreamkit ID - dreamkit-image-creator staging/client id`     |
+| `IMAGE_CREATOR_OIDC_CLIENT_ID`     | Compose, `404122828779028483`                                                    |
 | `IMAGE_CREATOR_OIDC_CLIENT_SECRET` | `op://Dreamkit-Infra/Dreamkit ID - dreamkit-image-creator staging/client secret` |
-| `IMAGE_CREATOR_OIDC_ISSUER`        | `https://auth.dreamkit.eu`                                                       |
-| `ORIGIN`                           | `https://beeldmaker-staging.dreamkit.eu`                                         |
+| `IMAGE_CREATOR_OIDC_ISSUER`        | Compose, `https://auth.dreamkit.eu`                                              |
+| `ORIGIN`                           | Compose, `https://beeldmaker-staging.dreamkit.eu`                                |
 
 ## Synthetische projecten
 
@@ -39,3 +41,12 @@ Neem de sleutels over uit het [geleverde Portal-contract DKP-47](https://github.
 | ----------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | `pilot-atelier`   | Proefatelier, zelfstandig zonder website en CMS                       | `https://beeldmaker-staging.dreamkit.eu/projects/pilot-atelier`   |
 | `pilot-collectie` | Proefcollectie, synthetisch Directus-project in de tweede organisatie | `https://beeldmaker-staging.dreamkit.eu/projects/pilot-collectie` |
+
+Dreamkit Auth registreerde en las deze openbare waarden terug in [DKA-87](https://github.com/bolsterdigital/Dreamkit-Auth/blob/main/docs/reference/dreamkit-image-creator-staging.md#live-registratie-op-15-december-2026). De app bewaart ze in `src/lib/server/projects.ts`.
+
+| Projectsleutel    | `orgId` van de toekenning | ZITADEL-project      | Rol                             |
+| ----------------- | ------------------------- | -------------------- | ------------------------------- |
+| `pilot-atelier`   | `404122824265957379`      | `404122826379886595` | `image-creator:pilot-atelier`   |
+| `pilot-collectie` | `404122824534392835`      | `404122826379886595` | `image-creator:pilot-collectie` |
+
+Toegestane audiences zijn de client-ID, het ZITADEL-project hierboven en `373957623235608579` (ZITADEL). De app weigert elke andere. Auth mat deze set in het lab en bij Docs. Bevestig haar bij de eerste echte aanmelding. De toegangscheck vergelijkt het ID van de projectgrant niet, want dat verandert als Auth de grant opnieuw aanmaakt.
