@@ -1,20 +1,20 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Bouw DKI-1
+# Review-en-merge PR #1, tier workhorse
 
 ## Stand bij vertrek
 
-De zelfstandige SvelteKit-app start lokaal. De huisstijlvalidatie heeft twee synthetische profielen. De toepassingskeuzes en routes voor Portal, Docs, WordPress, Mycel en Directus staan in het integratieoverzicht. De eerste opdracht heeft geen externe afhankelijkheid.
+[PR #1](https://github.com/bolsterdigital/dreamkit-image-creator/pull/1) levert [DKI-1](briefs/first-render.md) op `dki-1-render`. Lokaal groen met `npm run verify` en drie Chromium-proeven. De screenshot staat in [kaart-320.png](../reports/kaart-320.png).
 
 ## Opdracht
 
-1. Lees [DKI-1](briefs/first-render.md), het [huisstijlcontract](../reference/brand-profile.md) en het [integratieoverzicht](../reference/integrations.md).
-2. Bouw en verifieer één lokale renderproef volgens de brief. Open één PR met het bewijs.
-3. Overschrijf deze handoff bij overdracht met de concrete onafhankelijke reviewopdracht voor die PR. Zet vervolgwerk uit het claimbord in het doorgeefblok.
+1. Review onafhankelijk de actuele PR tegen de brief. Controleer titelpassing, beide profielen, PNG en de UI-gate inclusief toetsenbord, linkstijl en 320 CSS px als effectieve breedte bij 200% zoom. Herhaal `npm run verify` en `npx playwright test`.
+2. Leg het oordeel met de beoordeelde SHA vast in de PR. Merge bij akkoord en groene verplichte checks alleen die SHA. Doe merge-housekeeping inclusief claimbord en register.
+3. Overschrijf deze handoff bij overdracht met de concrete volgende opdracht, bij afkeuring met de gevraagde correcties.
 
 ## Doorgeefblok
 
-Daarna compatibiliteit van huisstijlprofielen en de afstemming voor Portal, Docs en CMS-integraties. Zie [TODO](TODO.md).
+Daarna item 2 van [TODO](TODO.md) over profielcompatibiliteit met andere editors. Portal, Docs en CMS-integraties volgen later.
 
 ## Terugkeer-check
 
