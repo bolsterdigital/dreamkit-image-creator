@@ -27,3 +27,7 @@ Geen open signalen. Claim vrij, contract geregistreerd en resterende Portal-beve
 ### 2026-12-15 - Merge-housekeeping PR #4 (DKI-5 voorbereiding)
 
 Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-creator/pull/4) staat in het register, de voorbereidingsclaim is vrij en de hostbrief houdt de live controles open. De volgende actie staat bij DKA-87.
+
+### 2026-12-15 - Merge-housekeeping PR #5 (DKI-5 hostconfiguratie)
+
+[PR #5](https://github.com/bolsterdigital/dreamkit-image-creator/pull/5) is geregistreerd. Geen open signalen of conflict. Van vier naar vijf merges, onder de auditdrempel. De hostbrief blijft open voor toepassing.

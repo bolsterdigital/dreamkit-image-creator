@@ -1,16 +1,17 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Review en merge de besloten hostconfiguratie voor DKI-5
+# Pas de besloten hostconfiguratie voor DKI-5 toe met de beheerder [workhorse]
 
 ## Stand bij vertrek
 
-Auth heeft de listenerrespons bevestigd bij [DKA-87](https://github.com/CIIICnl/_meta/blob/main/briefings/open/dreamkit-auth--from--dreamkit-image-creator--2026-12-15.md). [Auth PR #67](https://github.com/bolsterdigital/Dreamkit-Auth/pull/67) is gemerged. De Image Creator-PR op branch [dki-5-staging-host](https://github.com/bolsterdigital/dreamkit-image-creator/pulls?q=is%3Apr+head%3Adki-5-staging-host) wacht op onafhankelijke flagship-review. Publieke A en AAAA geven NXDOMAIN. De host is nog niet ingericht.
+[PR #5](https://github.com/bolsterdigital/dreamkit-image-creator/pull/5) is gemerged als e194bc2. Gebruik uitsluitend de [goedgekeurde SHA](https://github.com/bolsterdigital/dreamkit-image-creator/pull/5#issuecomment-7735387923) `b682c4447c73a08906f01556f052e86868ee8aa7`. [Auth PR #67](https://github.com/bolsterdigital/Dreamkit-Auth/pull/67) is goedgekeurd en gemerged. De listenerhash klopt. A en AAAA gaven op 15 december nog NXDOMAIN. De host is niet ingericht. Houd registratie en Portal uit.
 
 ## Opdracht
 
-1. Review de exacte PR-SHA tegen de [hostbrief](briefs/dki-5-host.md), het [hostdraaiboek](../reference/staging-host.md) en de [probe](../reference/staging-probe.md). Beoordeel de effectieve proxygrens, poort, TLS-volgorde, logging, deelnemerstoegang en terugweg. Lees ook de reviewstatus van de Auth-listener terug.
-2. Leg het oordeel met de exacte SHA vast in de PR. Merge na akkoord op die SHA en groene CI. Houd registratie en Portal uit.
-3. Overschrijf deze handoff met de toepassing door de beheerder volgens het hostdraaiboek. Bewaar de beoordeelde SHA. Leg de live probe, browsercontrole, registerwijzigingen indien van toepassing en opruiming vast. Draag het live bewijs over aan Auth via DKA-87.
+1. Werk met Jaap als beheerder volgens de [hostbrief](briefs/dki-5-host.md) en het [hostdraaiboek](../reference/staging-host.md). Laad sleutels en livegang. Herhaal de inventarisatie, controleer brontoegang en herstelpad en stem plaatsing van de listener af met Auth via [DKA-87](https://github.com/CIIICnl/_meta/blob/main/briefings/open/dreamkit-auth--from--dreamkit-image-creator--2026-12-15.md). Laat wijzigingen aan de beveiligingsgrens afzonderlijk reviewen.
+2. Controleer de effectieve afscherming vóór DNS. Publiceer pas na de vier weigeringen en controleer geldige TLS vóór gebruik van deelnemerstoegang. Voer de [probe en browsercontrole](../reference/staging-probe.md) per deelnemer uit. Herstel bij afwijkingen onmiddellijk de uitgangssituatie.
+3. Draag het live bewijs zonder geheimen over aan Auth via DKA-87. Leg notificaties, eventuele sleutelregisterbriefings en gecontroleerde intrekking en opruiming na de proef vast. Houd DKI-5 open tot de controles zijn afgerond.
+4. Overschrijf deze handoff met de bereikte stand en het concrete vervolg. Bewaar het doorgeefblok zolang de afhankelijkheden openstaan.
 
 ## Doorgeefblok
 
