@@ -4,11 +4,13 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
+- DKI-6 [workhorse] · stagingroutecontract · `docs/dki-6-stagingcontract`.
+
 ## Open werk
 
 ### 3. Richt projecttoegang en de Portal-ingang in [flagship-review]
 
-Zie [bouwbrief](briefs/dki-3-projecttoegang.md). Uitvoer wacht op DKP-47 (Portal-contract) en DKA-87 (Auth-stagingclient en grants). DKP-48 levert parallel de Portal-ingang op staging. Klaar bij bewezen toegang, weigering, projectscheiding en intrekking op staging, ook voor een project zonder website of CMS.
+Zie [bouwbrief](briefs/dki-3-projecttoegang.md). DKP-47 heeft het Portal-contract geleverd. Uitvoer wacht op DKA-87 (Auth-stagingclient en grants). DKP-48 levert parallel de Portal-ingang op staging. Klaar bij bewezen toegang, weigering, projectscheiding en intrekking op staging, ook voor een project zonder website of CMS.
 
 ### 4. Proef export naar CMS’en en schrijf de handleiding [flagship-review]
 
@@ -16,7 +18,7 @@ Start met het Mycel-uploadpad en een lichte WordPress-koppeling. Bewijs projects
 
 ### 5. Bereid staging en livegang voor [workhorse]
 
-Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. Publiceer pas na werkende login- en exportproeven.
+Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. Bereid de besloten host voor de Auth-voorproef parallel aan de afstemming onder DKI-6 voor, volgens het [stagingroutecontract](../reference/staging-auth-routes.md). De publieke vrijgave volgt na werkende login- en exportproeven.
 
 ## Recently done
 
