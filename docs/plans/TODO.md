@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen actieve claims.
+- DKI-5 opruiming en DKI-3 projecttoegang. Claude Code, lane mbp, 15 december 2026. Branch `dki-3-projecttoegang`.
 
 ## Open werk
 
