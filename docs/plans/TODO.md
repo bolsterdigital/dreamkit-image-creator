@@ -4,13 +4,13 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- DKI-3 projecttoegang. Claude Code, lane mbp, 15 december 2026. Branch `dki-3-projecttoegang`.
+- DKI-3 projecttoegang. [PR #7](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7) wacht op onafhankelijke flagship-review.
 
 ## Open werk
 
 ### 3. Richt projecttoegang en de Portal-ingang in [flagship-review]
 
-Zie [bouwbrief](briefs/dki-3-projecttoegang.md). DKP-47 heeft het Portal-contract geleverd. Uitvoer wacht op DKA-87 (Auth-stagingclient en grants). DKP-48 levert parallel de Portal-ingang op staging. Klaar bij bewezen toegang, weigering, projectscheiding en intrekking op staging, ook voor een project zonder website of CMS.
+Zie [bouwbrief](briefs/dki-3-projecttoegang.md). DKA-87 (Auth-client en grants), DKP-47 (Portal-contract) en DKP-48 (Portal-ingang) zijn geleverd. De bouw staat in [PR #7](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7). Na de review volgen de besloten start op staging en de gezamenlijke proef. Klaar bij bewezen toegang, weigering, projectscheiding en intrekking op staging, ook voor een project zonder website of CMS.
 
 ### 4. Proef export naar CMS’en en schrijf de handleiding [flagship-review]
 
