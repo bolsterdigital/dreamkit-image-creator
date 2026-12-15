@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-DKI-2 | mbp | dki-2/huisstijlbronnen | wacht op onafhankelijke review van PR #2
+DKI-2 | mbp | dki-2/huisstijlbronnen | herstel na onafhankelijke review van PR #2
 
 ## Open werk
 

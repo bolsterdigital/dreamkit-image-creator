@@ -1,16 +1,16 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Review-en-merge PR #2, tier workhorse
+# Uitvoer herstel PR #2, tier workhorse
 
 ## Stand bij vertrek
 
-Op 15 december 2026 staat de claim voor item 2 op main (62564e7). [PR #2](https://github.com/bolsterdigital/dreamkit-image-creator/pull/2) staat open met bed94de. Lokaal slaagde `npm run verify` met zes tests.
+[PR #2](https://github.com/bolsterdigital/dreamkit-image-creator/pull/2) houdt de claim voor DKI-2. De onafhankelijke review van `bed94defc460ca5ef72ef5b430dc8e3cea258a54` heeft herstel gevraagd. `npm run verify` slaagde met zes tests. Videostudio keurt de omgezette voorbeeldrevisie goed, maar weigert een geldig huisstijlprofiel met een licht accent op een wit vlak.
 
 ## Opdracht
 
-1. Review onafhankelijk de actuele PR tegen [item 2](TODO.md). Controleer de veldherkomst en de beperkingen van de editorvertalingen in de bronrepo’s. Videostudio dient als referentie voor video. Controleer bij de vier proeven ook het behoud van de vorige revisie na een mislukte import en de rechten per medium.
-2. Draai `npm run verify`, leg oordeel en volledige beoordeelde SHA in de PR vast en merge bij akkoord en groene verplichte checks alleen die SHA. Doe daarna merge-housekeeping inclusief claim en register.
-3. Overschrijf deze handoff met de volgende concrete opdracht volgens TODO en de geldende tier. Bij afkeur eerst de herstelopdracht voor PR #2.
+1. Werk de open reviewpunten af op de bestaande branch `dki-2/huisstijlbronnen`. Beschrijf bij de Videostudio-vertaling de contrastvoorwaarden van de volledige stijl en maak de geslaagde en geweigerde omzetting reproduceerbaar met de bestaande validator. Neem de verduidelijkingen voor Mycel en WordPress mee zoals beschreven in de PR-review.
+2. Draai `npm run verify`, voer de twee Videostudio-proeven uit en push de herziene commit naar PR #2. Leg het bewijs en de nieuwe SHA vast in de PR.
+3. Overschrijf deze handoff voor onafhankelijke review en merge van de herziene PR #2, tier `workhorse`. Laat de claim staan tot de merge.
 
 ## Terugkeer-check
 
