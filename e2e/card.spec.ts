@@ -1,12 +1,19 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { atelier, scenario, signIn } from './support.ts';
+
+test.beforeEach(async ({ page }) => {
+  await scenario(page, 'reset');
+  await signIn(page, 'a', atelier);
+});
 
 test('Kaart via toetsenbord en PNG per profiel', async ({ page }) => {
-  await page.goto('/');
-  const button = page.getByRole('button');
+  const button = page.getByRole('button', { name: 'Download PNG' });
   const title = page.getByLabel('Titel', { exact: true });
   const press = (key: string) => page.keyboard.press(key);
   await expect(button).toBeEnabled();
+  await press('Tab');
+  await expect(page.getByRole('button', { name: 'Afmelden' })).toBeFocused();
   await press('Tab');
   await expect(title).toBeFocused();
   await press('ControlOrMeta+a');
@@ -17,7 +24,10 @@ test('Kaart via toetsenbord en PNG per profiel', async ({ page }) => {
   await press('Tab');
   const choices = page.locator('.choice');
   const previews = [];
-  for (const [i, key] of ['ArrowLeft', 'ArrowRight'].entries()) {
+  for (const [i, key] of [
+    [1, 'ArrowRight'],
+    [0, 'ArrowLeft'],
+  ] as const) {
     await press(key);
     await expect(choices.nth(i).locator('input')).toBeChecked();
     await expect(choices.nth(i)).toHaveCSS('outline-style', 'solid');
@@ -43,9 +53,8 @@ test('Kaart via toetsenbord en PNG per profiel', async ({ page }) => {
 });
 
 test('Huisstijlkeuze op 320 CSS px (640 bij 200% zoom)', async ({ page }, info) => {
-  await page.goto('/');
   const choices = page.locator('.choice');
-  await expect(page.getByRole('button')).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Download PNG' })).toBeEnabled();
   const stacked = () =>
     choices.evaluateAll(
       (nodes) => nodes[0].getBoundingClientRect().bottom <= nodes[1].getBoundingClientRect().top,
@@ -53,7 +62,7 @@ test('Huisstijlkeuze op 320 CSS px (640 bij 200% zoom)', async ({ page }, info) 
   expect(await stacked()).toBe(false);
   await page.setViewportSize({ width: 320, height: 900 });
   expect(await stacked()).toBe(true);
-  await expect(choices).toHaveText(['Voorbeeldstudio', 'Voorbeeldvereniging']);
+  await expect(choices).toHaveText(['Proefatelier', 'Proefatelier campagne']);
   for (const control of await page.locator('.choice,button').all()) {
     expect(
       await control.evaluate(
@@ -72,8 +81,7 @@ test('Huisstijlkeuze op 320 CSS px (640 bij 200% zoom)', async ({ page }, info) 
 });
 
 test('Download reageert alleen bij geldige tekst', async ({ page }) => {
-  await page.goto('/');
-  const button = page.getByRole('button');
+  const button = page.getByRole('button', { name: 'Download PNG' });
   await expect(button).toBeEnabled();
   for (const enabled of [true, false]) {
     await page.mouse.move(0, 0);

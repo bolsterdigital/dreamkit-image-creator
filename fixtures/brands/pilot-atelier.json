@@ -1,0 +1,11 @@
+{
+  "schema": "dreamkit.brand-profile/draft-1",
+  "profileId": "pilot-atelier",
+  "revision": 1,
+  "name": "Proefatelier",
+  "colors": { "primary": { "background": "#123547", "foreground": "#FFFFFF" } },
+  "typography": {
+    "heading": { "family": "Inter", "weight": 700, "face": { "kind": "catalog", "key": "inter" } },
+    "body": { "family": "Inter", "weight": 400, "face": { "kind": "catalog", "key": "inter" } }
+  }
+}
