@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen claims.
+- DKI-3, besloten stagingstart en gezamenlijke proef. Lane mbp, 15 december 2026.
 
 ## Open werk
 
