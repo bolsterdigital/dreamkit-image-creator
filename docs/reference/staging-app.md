@@ -31,7 +31,7 @@ De probe controleert per IP eerst de weigering zonder toegang op alle vijf paden
 
 ## 4. Gezamenlijke proef
 
-Vraag Auth om de proefaccounts zodra de probe slaagt. De gezamenlijke doorloop wacht op de Portal-ingang (DKP-48). De synthetische issuer dekt dezelfde gevallen in `tests/access.test.ts` en `e2e/access.spec.ts`. Meet op staging alleen wat die niet kan bewijzen. Auth heeft intrekking en verval al gemeten.
+Vraag Auth om de proefaccounts zodra de probe slaagt. Portal heeft geen eigen staging. De link staat sinds DKP-48 in de [werkruimte op productie](https://portal.dreamkit.eu/), alleen voor wie de exacte rol heeft. De synthetische issuer dekt dezelfde gevallen in `tests/access.test.ts` en `e2e/access.spec.ts`. Meet op staging alleen wat die niet kan bewijzen. Auth heeft intrekking en verval al gemeten.
 
 | Proef                                                        | Verwacht                                                                                           |
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
@@ -44,7 +44,7 @@ Leg per proef SHA, tijd en uitkomst vast in de PR, zonder persoonsgegevens, toke
 
 ## 5. Stoppen en terugdraaien
 
-1. Portal schakelt de beeldmakerlink uit.
+1. Portal schakelt de beeldmakerlink uit door `IMAGE_CREATOR_CONFIG_PATH` weg te halen, zie het [Portal-contract](https://github.com/bolsterdigital/Dreamkit-Dashboard/blob/main/docs/reference/image-creator.md). De opstartlog toont dan `Beeldmaker: (off)`.
 2. Stop de Coolify-app. Dat sluit de ingang en beëindigt alle sessies. Controleer `503` op de projectroutes, ook met de oude toegang.
 3. Auth deactiveert de stagingclient als de proef stopt of het geheim mogelijk gelekt is. Verwijder dan ook de runtimevariabele.
 4. Verwijder na de proef het wachtwoordbestand en het A-record. Coolify ruimt het netwerk op. Wijzig de gedeelde certificaatopslag niet.

@@ -13,16 +13,3 @@
     <p><a href={page.url.pathname} data-sveltekit-reload>{nl.retry}</a></p>
   {/if}
 </Notice>
-
-<style>
-  a {
-    color: #4831ba;
-  }
-  a:hover {
-    color: #33218e;
-  }
-  a:focus-visible {
-    outline: 3px solid #11728d;
-    outline-offset: 3px;
-  }
-</style>

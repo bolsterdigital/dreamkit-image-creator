@@ -132,6 +132,11 @@ test('afmelden en een vervallen token sluiten de sessie', async ({ page, context
   await expect(page).toHaveURL('/');
   await expect(page.getByRole('heading')).toHaveText('Open de beeldmaker vanuit Portal');
   await expect(page.getByRole('button', { name: 'Afmelden' })).toHaveCount(0);
+  const portal = page.getByRole('link', { name: 'Naar Portal' });
+  await expect(portal).toHaveAttribute('href', 'https://portal.dreamkit.eu/');
+  await expect(portal).toHaveCSS('text-decoration-line', 'underline');
+  await portal.focus();
+  await expect(portal).toHaveCSS('outline-style', 'solid');
   await context.addCookies([session]);
   await second.reload();
   await expect(second).toHaveTitle('Dreamkit ID');

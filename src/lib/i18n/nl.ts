@@ -6,6 +6,7 @@ const failed = {
 export const nl = {
   title: 'Dreamkit Image Creator',
   signOut: 'Afmelden',
+  portal: 'Naar Portal',
   start: {
     title: 'Open de beeldmaker vanuit Portal',
     text: 'Kies in Portal je project en daarna Beeldmaker. Je komt dan meteen in de juiste huisstijl.',
