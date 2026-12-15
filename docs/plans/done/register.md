@@ -6,3 +6,4 @@
 - 2026-12-15 DKI-6 Routecontract en beheerafspraken. [PR #3](https://github.com/bolsterdigital/dreamkit-image-creator/pull/3) · `952a268`. DKP-49 bevestigt beide vrije sleutels. DKA-87 bijgewerkt, [DKI-6 geleverd](https://github.com/CIIICnl/_meta/blob/main/briefings/evidence/2026-12/dreamkit-image-creator--from--dreamkit-auth--2026-12-15.md).
 - 2026-12-15 DKI-5 Voorbereiding met stagingprobe en draaiboek. [PR #4](https://github.com/bolsterdigital/dreamkit-image-creator/pull/4) · `8e92fd8`. De [hostinrichting](../briefs/dki-5-host.md) staat open.
 - 2026-12-15 DKI-5 Besloten hostconfiguratie. [PR #5](https://github.com/bolsterdigital/dreamkit-image-creator/pull/5) · `e194bc2`. Toepassing blijft open.
+- 2026-12-15 DKI-5 Staginglabels als lijst voor Raw Compose. [PR #6](https://github.com/bolsterdigital/dreamkit-image-creator/pull/6) · `f35f209`. Toepassing blijft open.

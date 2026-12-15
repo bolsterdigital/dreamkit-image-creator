@@ -31,3 +31,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-15 - Merge-housekeeping PR #5 (DKI-5 hostconfiguratie)
 
 [PR #5](https://github.com/bolsterdigital/dreamkit-image-creator/pull/5) is geregistreerd. Geen open signalen of conflict. Van vier naar vijf merges, onder de auditdrempel. De hostbrief blijft open voor toepassing.
+
+### 2026-12-15 - Merge-housekeeping PR #6 (DKI-5 labelvorm)
+
+[PR #6](https://github.com/bolsterdigital/dreamkit-image-creator/pull/6) is geregistreerd. Geen open signalen of conflict. Van vijf naar zes merges, onder de auditdrempel. De hostbrief blijft open voor toepassing.
