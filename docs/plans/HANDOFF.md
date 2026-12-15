@@ -12,6 +12,8 @@ Coolify-app `dreamkit-image-creator-staging` staat gestopt. De API bevestigde de
 
 Het wachtwoordbestand en het proefnetwerk ontbreken. `htpasswd -B` is met fictieve invoer getest op macOS en ontbreekt op de server. Jaap maakt het bestand op de beheer-Mac met verborgen invoer en plaatst het volgens het draaiboek. Bij de Coolify-teaminstellingen staan SMTP en Resend uit. De vlag voor foutmail staat aan, die voor succesmail uit. Slack, Discord, Telegram, Pushover en webhook staan uit. Lees dit vlak vóór appstart opnieuw uit en leg de proefuitkomst vast bij DKA-87. Houd registratie en Portal uit.
 
+De gezamenlijke beheerproef staat woensdag 16 december 2026 van 10:00 tot 11:00 CET in Jaaps agenda. [Beheertaak in Dash](https://dash-links.jaapstronks.nl/open/todo/59a8164). Dagstartbijdrage `dreamkit-image-creator-dki-5-hostproef-2026-12-16`.
+
 ## Opdracht
 
 1. Begin samen met Jaap als beheerder. Lees het [leveringsbewijs van DKA-89](https://github.com/CIIICnl/_meta/blob/main/briefings/evidence/2026-12/dreamkit-auth--from--dreamkit-image-creator--2026-12-15--2.md), de [hostbrief](briefs/dki-5-host.md) en het [hostdraaiboek](../reference/staging-host.md). Laad sleutels en livegang. Actualiseer de nulmeting, controleer de bron, Compose en het herstelpad opnieuw en richt met Jaap het proefnetwerk en de tijdelijke toegang per deelnemer in. Laat wijzigingen aan de beveiligingsgrens afzonderlijk reviewen.
@@ -26,6 +28,6 @@ DKP-47 is geleverd en gemerged. DKI-3 wacht op DKA-87 (`dreamkit-auth--from--dre
 ## Terugkeer-check
 
 - [x] **DKI-7** Jaap heeft de beheerproef bevestigd en het beheeraccount gebruikt voor de repo-leestoegang en de gestopte app. De tijdelijke deelnemerstoegang volgt na DKA-89.
-- [ ] **DKI-8** Wanneer ben je als beheerder beschikbaar voor de besloten hostproef? De Auth-listener staat klaar en de Coolify-app staat gestopt. Tijdens de proef maken we een apart tijdelijk wachtwoord per synthetische deelnemer aan met verborgen invoer. Jij bedient het beheeraccount en de agent controleert vanaf het toegewezen IP eerst vier weigeringen zonder toegang. Daarna kunnen DNS, TLS en de deelnemersprobe volgen.
+- [x] **DKI-8** Jaap heeft de beheerproef naar woensdagochtend 16 december verplaatst. De tijdelijke deelnemerstoegang en de appstart volgen tijdens de afspraak.
 
 ## Extra van Jaap
