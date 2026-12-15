@@ -1,16 +1,16 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Beproef het huisstijlcontract met de andere editors, tier workhorse
+# Review-en-merge PR #2, tier workhorse
 
 ## Stand bij vertrek
 
-[PR #1](https://github.com/bolsterdigital/dreamkit-image-creator/pull/1) staat op `main` als `c2c9568`. De beeldmaker produceert met een gedeelde canvasrenderer een vierkante PNG voor beide synthetische profielen. Het [conceptcontract](../reference/brand-profile.md) staat in `src/lib/brand/profile.ts`.
+Op 15 december 2026 staat de claim voor item 2 op main (62564e7). [PR #2](https://github.com/bolsterdigital/dreamkit-image-creator/pull/2) staat open met bed94de. Lokaal slaagde `npm run verify` met zes tests.
 
 ## Opdracht
 
-1. Claim item 2 in [TODO.md](TODO.md). Vergelijk de gedeelde rollen met Mycel, Dreamkit Slides en de beoogde video-editor. Lees de broncontracten van die projecten om vast te stellen welke velden de editors kunnen gebruiken.
-2. Leg in deze repo de veldherkomst voor WordPress, Mycel, Directus en handmatige invoer vast. Toon met synthetische voorbeelden per bron hoe profielrevisies, assetrechten en ontbrekende waarden worden verwerkt. Verifieer het resultaat met `npm run verify`.
-3. Open één PR voor item 2 en overschrijf deze handoff met de onafhankelijke reviewopdracht voor die PR.
+1. Review onafhankelijk de actuele PR tegen [item 2](TODO.md). Controleer de veldherkomst en de beperkingen van de editorvertalingen in de bronrepo’s. Videostudio dient als referentie voor video. Controleer bij de vier proeven ook het behoud van de vorige revisie na een mislukte import en de rechten per medium.
+2. Draai `npm run verify`, leg oordeel en volledige beoordeelde SHA in de PR vast en merge bij akkoord en groene verplichte checks alleen die SHA. Doe daarna merge-housekeeping inclusief claim en register.
+3. Overschrijf deze handoff met de volgende concrete opdracht volgens TODO en de geldende tier. Bij afkeur eerst de herstelopdracht voor PR #2.
 
 ## Terugkeer-check
 
