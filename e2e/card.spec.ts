@@ -39,7 +39,9 @@ test('Kaart via toetsenbord en PNG per profiel', async ({ page }) => {
     const png = await readFile(await (await download).path());
     expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1080]);
-    const preview = await page.locator('canvas').evaluate((c) => c.toDataURL());
+    const preview = await page
+      .locator('canvas')
+      .evaluate((c) => (c as HTMLCanvasElement).toDataURL());
     expect(preview).toBe('data:image/png;base64,' + png.toString('base64'));
     previews.push(preview);
     await press('Shift+Tab');
@@ -57,7 +59,8 @@ test('Huisstijlkeuze op 320 CSS px (640 bij 200% zoom)', async ({ page }, info) 
   await expect(page.getByRole('button', { name: 'Download PNG' })).toBeEnabled();
   const stacked = () =>
     choices.evaluateAll(
-      (nodes) => nodes[0].getBoundingClientRect().bottom <= nodes[1].getBoundingClientRect().top,
+      ([first, second]) =>
+        first!.getBoundingClientRect().bottom <= second!.getBoundingClientRect().top,
     );
   expect(await stacked()).toBe(false);
   await page.setViewportSize({ width: 320, height: 900 });

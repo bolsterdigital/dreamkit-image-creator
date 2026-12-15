@@ -154,9 +154,9 @@ test('een verkeerde callback of een afmelding van elders wordt geweigerd', async
   }
   await signIn(page, 'a', atelier);
   await expect(page.locator('.project')).toBeVisible();
-  for (const headers of [{ origin: 'https://elders.example' }, {}]) {
+  for (const origin of ['https://elders.example', 'null']) {
     const response = await page.request.post('/auth/logout', {
-      headers,
+      headers: { origin },
       form: {},
       maxRedirects: 0,
     });
