@@ -21,21 +21,22 @@ services:
           create_host_path: false
     networks:
       - preflight
+    # Lijstvorm: Coolify voegt bij Raw Compose eigen labels als lijst-items toe.
     labels:
-      traefik.enable: 'true'
-      traefik.docker.network: dki-5-preflight
-      traefik.http.routers.dki-5-preflight.rule: Host(`beeldmaker-staging.dreamkit.eu`)
-      traefik.http.routers.dki-5-preflight.entrypoints: https
-      traefik.http.routers.dki-5-preflight.tls: 'true'
-      traefik.http.routers.dki-5-preflight.tls.certresolver: letsencrypt
-      traefik.http.routers.dki-5-preflight.service: dki-5-preflight
-      traefik.http.routers.dki-5-preflight.middlewares: dki-5-participants@docker
-      traefik.http.routers.dki-5-preflight.observability.accesslogs: 'false'
-      traefik.http.routers.dki-5-preflight.observability.tracing: 'false'
-      traefik.http.middlewares.dki-5-participants.basicauth.realm: Dreamkit staging
-      traefik.http.middlewares.dki-5-participants.basicauth.usersfile: /traefik/dki-5-preflight.htpasswd
-      traefik.http.middlewares.dki-5-participants.basicauth.removeheader: 'true'
-      traefik.http.services.dki-5-preflight.loadbalancer.server.port: '8080'
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=dki-5-preflight'
+      - 'traefik.http.routers.dki-5-preflight.rule=Host(`beeldmaker-staging.dreamkit.eu`)'
+      - 'traefik.http.routers.dki-5-preflight.entrypoints=https'
+      - 'traefik.http.routers.dki-5-preflight.tls=true'
+      - 'traefik.http.routers.dki-5-preflight.tls.certresolver=letsencrypt'
+      - 'traefik.http.routers.dki-5-preflight.service=dki-5-preflight'
+      - 'traefik.http.routers.dki-5-preflight.middlewares=dki-5-participants@docker'
+      - 'traefik.http.routers.dki-5-preflight.observability.accesslogs=false'
+      - 'traefik.http.routers.dki-5-preflight.observability.tracing=false'
+      - 'traefik.http.middlewares.dki-5-participants.basicauth.realm=Dreamkit staging'
+      - 'traefik.http.middlewares.dki-5-participants.basicauth.usersfile=/traefik/dki-5-preflight.htpasswd'
+      - 'traefik.http.middlewares.dki-5-participants.basicauth.removeheader=true'
+      - 'traefik.http.services.dki-5-preflight.loadbalancer.server.port=8080'
 networks:
   preflight:
     name: dki-5-preflight
