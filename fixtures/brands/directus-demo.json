@@ -1,0 +1,18 @@
+{
+  "schema": "dreamkit.brand-profile/draft-1",
+  "profileId": "studio-social",
+  "revision": 3,
+  "name": "Voorbeeldstudio",
+  "colors": {
+    "primary": { "background": "#191933", "foreground": "#FFFFFF" },
+    "secondary": { "background": "#E7E1F7", "foreground": "#191933" }
+  },
+  "typography": {
+    "heading": {
+      "family": "Raleway",
+      "weight": 700,
+      "face": { "kind": "catalog", "key": "raleway" }
+    },
+    "body": { "family": "Inter", "weight": 400, "face": { "kind": "catalog", "key": "inter" } }
+  }
+}
