@@ -2,6 +2,8 @@ import type { RequestEvent } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { projectAccess, type Access } from '#lib/server/access.ts';
 import { sessions, settings } from '#lib/server/auth.ts';
+// Loaded here so that invalid destinations stop the app at the start.
+import '#lib/server/destinations.ts';
 import { reason } from '#lib/server/session.ts';
 
 async function readAccess({ cookies }: RequestEvent, projectKey: string): Promise<Access> {
@@ -38,6 +40,9 @@ export const handle: Handle = async ({ event, resolve }) => {
   locals.signedIn = !!sessions?.current(cookies);
 
   const response = await resolve(event);
+  // Never add Cross-Origin-Opener-Policy, not even same-origin-allow-popups. A
+  // CMS page opens this app in a window of its own, and that header on any page
+  // along the way, errors and the callback included, cuts the two apart.
   response.headers.set('Cache-Control', 'private, no-store');
   response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   response.headers.set('X-Content-Type-Options', 'nosniff');
