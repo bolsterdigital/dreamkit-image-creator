@@ -14,7 +14,7 @@
   "token": "1:8771f8b96006859b",
   "created": "2026-12-16T21:26:09+00:00",
   "started": "2026-12-16T22:08:36+00:00",
-  "last_activity": "2026-12-16T22:08:36+00:00",
+  "last_activity": "2026-12-16T22:10:25+00:00",
   "scope": {
     "code_sha": "8a24c844ef49a96269e4ff2d1047a7bd0c5d1b8e",
     "planning_base": "8a24c844ef49a96269e4ff2d1047a7bd0c5d1b8e",
@@ -51,6 +51,14 @@
       "lane": "mbp",
       "session": "8d475ea1-6323-4216-8d86-7dcfd04e7a55",
       "generation": 1
+    },
+    {
+      "at": "2026-12-16T22:10:25+00:00",
+      "event": "published",
+      "generation": 1,
+      "planning_commit": "a88a6e6688f26b63d58092103f75c247650e400b",
+      "base": "8a24c844ef49a96269e4ff2d1047a7bd0c5d1b8e",
+      "branch": "main"
     }
   ]
 }
