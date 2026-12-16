@@ -1,6 +1,6 @@
 # Een beeld overdragen aan het CMS
 
-Contract voor DKI-4, vastgesteld op 16 december 2026 en nog niet gebouwd. Het geldt voor elke CMS-pagina die de beeldmaker opent. De bronnen zijn het [Mycel-contract](https://github.com/bolsterdigital/mycel-planning/blob/5bee4add2f93c18608b81358816e24fc5a61ad5a/reference/beeldmaker-contract.md) (MY-342) en het [WordPress-contract](https://github.com/bolsterdigital/dreamkit/blob/a452d8c2c0da4ee1abe8908e8db66046d166a348/docs/reference/image-creator-wordpress-media.md) (DK-765). Waar dit document afwijkt, staat de reden erbij.
+Contract voor DKI-4, vastgesteld op 16 december 2026. De kant van de beeldmaker is gebouwd in `src/lib/cms.ts`. De CMS-pagina's van Mycel en WordPress volgen nog. [`e2e/cms/media-page.js`](../../e2e/cms/media-page.js) is een werkend voorbeeld van zo'n pagina, zie [§ Voorbeeld](#voorbeeld). Het contract geldt voor elke CMS-pagina die de beeldmaker opent. De bronnen zijn het [Mycel-contract](https://github.com/bolsterdigital/mycel-planning/blob/5bee4add2f93c18608b81358816e24fc5a61ad5a/reference/beeldmaker-contract.md) (MY-342) en het [WordPress-contract](https://github.com/bolsterdigital/dreamkit/blob/a452d8c2c0da4ee1abe8908e8db66046d166a348/docs/reference/image-creator-wordpress-media.md) (DK-765). Waar dit document afwijkt, staat de reden erbij.
 
 ## Kern
 
@@ -19,7 +19,7 @@ Contract voor DKI-4, vastgesteld op 16 december 2026 en nog niet gebouwd. Het ge
 
 ## Berichten
 
-Elk bericht is een object met `schema: 'dreamkit.image-export/draft-1'`, een `kind` en `project`. Beide kanten negeren alles wat niet aan deze vorm voldoet.
+Elk bericht is een object met `schema: 'dreamkit.image-export/draft-1'`, een `kind` en `project`. Beide kanten negeren alles wat niet aan deze vorm voldoet. Een antwoord van het CMS met een onbekend veld of een te lange `message` valt daar ook onder.
 
 | `kind`      | Van        | Overige velden                                   | Betekenis                                                                                    |
 | ----------- | ---------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------- |
@@ -31,13 +31,15 @@ Elk bericht is een object met `schema: 'dreamkit.image-export/draft-1'`, een `ki
 
 `reason` is `signed-out`, `forbidden`, `too-large`, `rejected` of `unknown`. Gebruik `unknown` als het CMS zelf niet weet of het beeld is opgeslagen, bijvoorbeeld na een time-out.
 
+**Titel en alt-tekst.** Beide zijn één regel gewone tekst en nooit leeg. De titel heeft hooguit 240 tekens, de alt-tekst hooguit 500.
+
 **Exportsleutel.** De vorm is `<ontwerp>.<revisie>.<formaat>`, zoals in het WordPress-contract, bijvoorbeeld `7f3a….1.vierkant`. Het ontwerp is een willekeurig kenmerk per geopende editor. De revisie gaat omhoog zodra beeld, titel of alt-tekst sinds de vorige export is veranderd. Nog eens proberen zonder wijziging houdt dus dezelfde sleutel. De sleutel is een kenmerk en geeft geen toegang.
 
 ## Regels voor de beeldmaker
 
 1. Stuur altijd naar een geregistreerde origin, nooit naar `*`. De browser levert het bericht dan alleen af als het openende venster die origin heeft.
 2. Neem een bericht alleen aan als `event.source` het openende venster is, `event.origin` geregistreerd staat bij dit project, `project` klopt en `site` gelijk is aan de registratie.
-3. Begin elke export met een nieuwe `ready` en wacht hooguit drie seconden op `connected`. Blijft dat uit, dan is de CMS-pagina gesloten, herladen of verlaten. Stuur het bestand dan niet en bied de download aan.
+3. Begin elke export met een nieuwe `ready` en wacht hooguit drie seconden op `connected`. Alleen de bestemming die de redacteur op het scherm ziet, telt. Blijft dat uit, dan is de CMS-pagina gesloten, herladen of verlaten. Stuur het bestand dan niet en bied de download aan.
 4. Wacht na `export` hooguit 150 seconden. Mycel stopt zelf na 120 seconden. Daarna is de uitkomst onbekend.
 5. Stuur op geen enkele pagina `Cross-Origin-Opener-Policy`, ook niet op fouten en de callback. Ook `same-origin-allow-popups` verbreekt aan deze kant de koppeling.
 
@@ -45,9 +47,14 @@ Elk bericht is een object met `schema: 'dreamkit.image-export/draft-1'`, een `ki
 
 1. Open `<beeldmaker>/projects/<projectsleutel>` met `window.open` vanuit een klik, zonder `noopener`, en bewaar de verwijzing naar dat venster.
 2. Neem een bericht alleen aan als `event.source` dat venster is, `event.origin` de ingestelde beeldmaker is en `project` de eigen sleutel is. Antwoord naar die origin, nooit naar `*`.
-3. Controleer het bestand zoals bij elke andere upload en gebruik de bestaande uploadroute met haar eigen rechten- en CSRF-controle.
-4. Toon na opslaan een link naar het media-item. De redacteur komt daar terug als het venster van de beeldmaker sluit.
-5. Verstuur zelf geen `Cross-Origin-Opener-Policy: same-origin` op deze ene pagina. `same-origin-allow-popups` mag wel.
+3. Beantwoord elke `ready` meteen met `connected`, ook als het venster al verbonden is. Een `connected` die niet op een `ready` volgt, telt niet voor een export.
+4. Controleer het bestand zoals bij elke andere upload en gebruik de bestaande uploadroute met haar eigen rechten- en CSRF-controle.
+5. Toon na opslaan een link naar het media-item. De redacteur komt daar terug als het venster van de beeldmaker sluit.
+6. Verstuur zelf geen `Cross-Origin-Opener-Policy: same-origin` op deze ene pagina. `same-origin-allow-popups` mag wel.
+
+## Voorbeeld
+
+`npm run dev` start naast de beeldmaker een klein CMS met twee sites op één origin. Open <http://localhost:5175/sites/site-1/media/create> en kies **Maak een beeld**. Neem de controles uit `media-page.js` over, en vervang de upload door de eigen route met sessie en rechten. Het voorbeeld heeft geen aanmelding en bewaart beelden alleen in het geheugen.
 
 ## Waarom een venster, ook voor Mycel
 
@@ -67,6 +74,8 @@ Op 16 december 2026, met drie lokale origins (CMS, beeldmaker, login), een omlei
 | `same-origin-allow-popups` | beschikbaar                  | ja                |
 
 Met `same-origin-allow-popups` op de CMS-pagina en dezelfde header of `same-origin` op de beeldmaker was het openende venster in alle drie weg. Het venster sluiten met `window.close()` werkte overal, ook na de omleiding.
+
+De gebouwde beeldmaker geeft met aanmelding en export dezelfde drie uitkomsten in Chromium, Firefox en WebKit (proef 1 en 2 in `e2e/export.spec.ts`).
 
 **Afwijking van het WordPress-contract.** Dat geeft een eenmalige code mee achter het `#` van het adres. De beeldmaker stuurt een bezoeker zonder sessie al op de server door naar Dreamkit ID, dus de pagina kan die code niet eerst bewaren. Na aanmelden met een klik was het `#`-deel in alle drie de browsers weg. Alleen bij een aanmelding zonder tussenstap bleef het staan. De handdruk met `ready` en `connected` komt na het aanmelden en heeft dat probleem niet. De controle op venster, origin en project vervangt de code.
 

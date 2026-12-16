@@ -43,6 +43,7 @@ export function createIssuer(issuer: string, origin: string) {
         a: [grant('a', 'pilot-atelier')],
         b: [grant('b', 'pilot-collectie')],
         c: [],
+        d: [grant('d', 'pilot-atelier'), grant('d', 'pilot-collectie')],
       },
       lookup: undefined,
       offline: false,
@@ -95,7 +96,7 @@ export function createIssuer(issuer: string, origin: string) {
           keys: [{ ...keys.publicKey.export({ format: 'jwk' }), kid: 'test', use: 'sig' }],
         });
       case '/oauth/v2/authorize': {
-        const links = ['a', 'b', 'c'].map(
+        const links = ['a', 'b', 'c', 'd'].map(
           (sub) =>
             `<p><a href="${authorize(url.href, sub).replaceAll('&', '&amp;')}">Account ${sub}</a></p>`,
         );

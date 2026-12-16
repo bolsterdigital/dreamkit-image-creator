@@ -2,17 +2,61 @@
   import '@fontsource/raleway/latin-700.css';
   import { onMount, untrack } from 'svelte';
   import { render, side } from '#lib/card.ts';
+  import {
+    altText,
+    createExportKeys,
+    createLink,
+    fileName,
+    oneLine,
+    type Destination,
+    type Link,
+    type Outcome,
+  } from '#lib/cms.ts';
   import { nl } from '#lib/i18n/nl.ts';
 
-  let { data } = $props();
+  let { data, params } = $props();
   // The server sends only this project's profiles, and always at least one.
-  const { name, profiles } = untrack(() => data);
+  const { name, profiles, destinations } = untrack(() => data);
   let profile = $state.raw(profiles[0]);
   let title = $state('Geef de buurt meer groen');
   let caption = $state('Plant mee op zaterdag 12 juni');
   let canvas: HTMLCanvasElement;
   let ready = $state(false);
   let error = $state('');
+
+  let link: Link;
+  let exportKey: ReturnType<typeof createExportKeys>;
+  /** Only known while this window was opened by a CMS page of this project. */
+  let destination = $state.raw<Destination>();
+  let ownAlt = $state<string>();
+  let busy = $state(false);
+  let last = $state.raw<{ content: string; outcome: Outcome }>();
+
+  const alt = $derived(ownAlt ?? altText(title, caption));
+  const content = $derived(
+    JSON.stringify([profile.profileId, ...[title, caption, alt].map(oneLine)]),
+  );
+  // An outcome is about the version that was sent, so it goes once that changes.
+  const outcome = $derived(last?.content === content ? last.outcome : undefined);
+  const stored = $derived(outcome?.kind === 'stored');
+  const status = $derived.by(() => {
+    if (error || !destination) return error;
+    if (!oneLine(alt)) return nl.export.altMissing;
+    if (busy) return nl.export.busy;
+    if (!outcome) return '';
+    if (outcome.kind === 'stored') return nl.export.stored(destination.name);
+    if (outcome.kind === 'gone') return nl.export.gone;
+    const { reason, message } = outcome;
+    const explained = reason === 'too-large' || reason === 'rejected';
+    return (explained && message?.trim()) || nl.export.refused[reason];
+  });
+
+  onMount(() => {
+    if (!window.opener || !destinations.length) return;
+    exportKey = createExportKeys(crypto.randomUUID());
+    link = createLink(window, window.opener, params.projectKey, destinations);
+    return link.connect((found) => (destination = found));
+  });
 
   onMount(() => {
     const fonts = profiles.flatMap((p) => Object.values(p.typography));
@@ -35,6 +79,27 @@
     link.download = profile.profileId + '.png';
     link.click();
   }
+
+  async function send() {
+    // The button keeps the focus while it is busy, so it is not disabled.
+    if (busy || !destination) return;
+    busy = true;
+    const sent = content;
+    try {
+      const png = await new Promise<Blob>((resolve, reject) =>
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No PNG')))),
+      );
+      const outcome = await link.send(destination, {
+        exportKey: exportKey(sent),
+        file: new File([png], fileName(title), { type: 'image/png' }),
+        title: oneLine(title),
+        alt: oneLine(alt),
+      });
+      last = { content: sent, outcome };
+    } finally {
+      busy = false;
+    }
+  }
 </script>
 
 <svelte:head><title>{name} · {nl.title}</title></svelte:head>
@@ -42,8 +107,12 @@
   <section>
     <p class="project">{name}</p>
     <h1>Maak een socialkaart</h1>
-    <label>Titel<textarea rows="3" maxlength="240" bind:value={title}></textarea></label>
-    <label>Bijtekst (optioneel)<input maxlength="100" bind:value={caption} /></label>
+    <label>
+      Titel<textarea rows="3" maxlength="240" disabled={busy} bind:value={title}></textarea>
+    </label>
+    <label>
+      Bijtekst (optioneel)<input maxlength="100" disabled={busy} bind:value={caption} />
+    </label>
     {#if profiles.length > 1}
       <fieldset>
         <legend>Huisstijl</legend>
@@ -54,6 +123,7 @@
                 type="radio"
                 name="profile"
                 value={choice.profileId}
+                disabled={busy}
                 checked={profile.profileId === choice.profileId}
                 onchange={() => (profile = choice)}
               />
@@ -63,8 +133,33 @@
         </div>
       </fieldset>
     {/if}
-    <p role="status">{error}</p>
-    <button disabled={!ready || !!error} onclick={download}>Download PNG</button>
+    {#if destination}
+      <label class="alt">
+        {nl.export.alt}<textarea
+          rows="3"
+          maxlength="500"
+          disabled={busy}
+          bind:value={() => alt, (value) => (ownAlt = value)}></textarea>
+      </label>
+      <p id="public">{nl.export.public(destination.name)}</p>
+    {/if}
+    <p role="status" class:calm={!error && (busy || stored)}>{status}</p>
+    <div class="actions">
+      {#if destination}
+        <!-- One button, so the focus stays on it when the image is stored. -->
+        <button
+          disabled={!ready || !!error || !oneLine(alt)}
+          aria-disabled={busy}
+          aria-describedby={stored ? undefined : 'public'}
+          onclick={stored ? () => window.close() : send}
+        >
+          {stored ? nl.export.close : nl.export.send}
+        </button>
+      {/if}
+      <button class:second={destination} disabled={!ready || !!error} onclick={download}>
+        Download PNG
+      </button>
+    </div>
   </section>
   <figure>
     <canvas
@@ -133,13 +228,14 @@
     margin-top: 0.4rem;
   }
   .choice {
-    flex: 1 0 max-content;
+    flex: 1 1 max-content;
     display: flex;
     align-items: center;
     gap: 0.5rem;
     cursor: pointer;
   }
   input[type='radio'] {
+    flex: none;
     margin: 0;
     accent-color: #4831ba;
     width: 18px;
@@ -149,6 +245,18 @@
     background: #eeeaff;
     border-color: #4831ba;
   }
+  textarea:disabled,
+  input:disabled,
+  .choice:has(:disabled) {
+    background: #efeef2;
+    cursor: default;
+  }
+  .alt {
+    margin-top: 1.4rem;
+  }
+  .actions {
+    margin-top: 0;
+  }
   button {
     background: #4831ba;
     border: none;
@@ -157,21 +265,35 @@
     cursor: pointer;
     font-weight: 700;
   }
-  button:disabled {
+  /* Two buttons share a row, or each take a row of their own. */
+  button:not(:only-child) {
+    flex: 1 1 auto;
+  }
+  button:disabled,
+  button[aria-disabled='true'] {
     background: #646475;
     cursor: default;
   }
+  .second:enabled {
+    border: 1px solid #858594;
+    background: white;
+    color: inherit;
+  }
   @media (hover: hover) {
-    button:enabled:hover {
+    button:enabled:not(.second, [aria-disabled='true']):hover {
       background: #33218e;
     }
-    .choice:hover {
+    .second:enabled:hover {
+      border-color: #4831ba;
+      box-shadow: inset 0 0 0 1px #4831ba;
+    }
+    .choice:not(:has(:disabled)):hover {
       border-color: #4831ba;
       box-shadow: inset 0 0 0 1px #4831ba;
     }
   }
-  button:enabled:active,
-  .choice:active {
+  button:enabled:not([aria-disabled='true']):active,
+  .choice:not(:has(:disabled)):active {
     transform: translateY(2px);
   }
   :focus-visible,
@@ -187,6 +309,9 @@
   [role='status'] {
     color: #a12520;
     margin: 1.5rem 0 0.75rem;
+  }
+  [role='status'].calm {
+    color: inherit;
   }
   canvas {
     width: 100%;
