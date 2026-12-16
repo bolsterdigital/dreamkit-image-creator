@@ -335,10 +335,15 @@ test('proef 6: zonder antwoord blijft de uitkomst na 150 seconden onbekend', asy
 }) => {
   await context.clock.install();
   const editor = await openEditor(page, 'site-1', 'a');
-  const upload = new Promise<void>((resolve) => void page.route(media('site-1'), () => resolve()));
+  // A page that never hears back from its own server, and so never answers.
+  await page.evaluate(() => {
+    window.fetch = () => {
+      document.title = 'Bezig';
+      return new Promise(() => {});
+    };
+  });
   await send(editor).click();
-  await upload;
-  await page.close();
+  await expect(page).toHaveTitle('Bezig');
   await editor.clock.runFor(140_000);
   await expect(status(editor)).toHaveText('Bezig met opslaan…');
   await editor.clock.runFor(10_000);
