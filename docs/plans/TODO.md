@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen lopende claims.
+- **DKI-4 stap A**, de export in de editor. Sessie op `mbp` sinds 16 december 2026, branch `dki-4-export-in-editor`.
 
 ## Open werk
 
