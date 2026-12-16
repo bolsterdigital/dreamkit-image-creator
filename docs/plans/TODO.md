@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen claims.
+- 2026-12-16, lane `mbp`: item 4, DKI-4 stap D. De bestemmingen van Mycel (DKI-14) en WordPress (DKI-15) in Compose, branch `dki-4-bestemmingen-staging`.
 
 ## Open werk
 
