@@ -1,20 +1,20 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Bouw DKI-4 stap A, de export in de editor
+# Review-en-merge PR #9 (DKI-4 stap A, export in de editor), tier flagship-review
 
 ## Stand bij vertrek
 
-16 december 2026. MY-342 en DK-765 zijn geleverd en verwerkt. De [bouwbrief](briefs/dki-4-beeld-naar-cms.md) en het [berichtcontract](../reference/cms-export.md) liggen vast. Er is nog niets gebouwd. Staging draait besloten op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0`.
+16 december 2026. [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9) staat open op `75c4c301c8603d8d5dd3575d6aeb0b7f5f1a2c53`, gebouwd door de workhorse, CI groen. Een redacteur die de beeldmaker vanuit een CMS-pagina opent, kan het beeld met alt-tekst in Media van het eigen project zetten. De PR-tekst noemt de uitkomst per proef, de UI-gate, drie aanvullingen op het berichtcontract en één afwijking van de brief.
 
-Mycel en WordPress gebruiken dezelfde vensterroute. De koppeling is in Chromium, Firefox en WebKit gemeten met losse proefpagina's, nog niet met de beeldmaker zelf.
+Staging draait besloten op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0`. Compose heeft in deze PR nog geen bestemmingen, dus uitrollen hoeft pas bij stap D.
 
 ## Opdracht
 
-1. Claim DKI-4 stap A op het claimbord in [TODO.md](TODO.md) en werk op een branch.
-2. Bouw [stap A](briefs/dki-4-beeld-naar-cms.md#stap-a-wat-je-bouwt) uit de bouwbrief, met het [scherm](briefs/dki-4-beeld-naar-cms.md#scherm) en de [proeven](briefs/dki-4-beeld-naar-cms.md#proeven-bij-stap-a). Laad `ui-action-layout` voor het scherm. Compose blijft zonder bestemmingen.
-3. Wijkt de bouw af van het berichtcontract, pas het contract dan in dezelfde PR aan en noem de reden. Mycel en Dreamkit bouwen erop.
-4. Open één PR met de UI-gate en de uitkomst per proef. Merge haar niet.
-5. Overschrijf deze handoff met de review-en-mergesessie voor die PR, tier `flagship-review`. Neem daarin op dat die sessie na de merge stap B uitvoert: de twee briefings aan `mycel` en `dreamkit` volgens [§ Opdracht aan de ontvangers](briefs/dki-4-beeld-naar-cms.md#opdracht-aan-de-ontvangers). Neem het doorgeefblok over.
+1. Review PR #9 onafhankelijk op de exacte SHA, met de lens `security` en daarnaast `contract`. Lees de [bouwbrief](briefs/dki-4-beeld-naar-cms.md) en het [berichtcontract](../reference/cms-export.md), in de versie van de PR. Kijk vooral naar `src/lib/cms.ts`, `src/lib/server/destinations.ts` en de voorbeeldpagina `e2e/cms/media-page.js`, want Mycel en Dreamkit nemen die over.
+2. Controleer de UI-gate volgens `ui-action-layout`. Leg het oordeel met de beoordeelde SHA vast in de PR.
+3. Merge bij akkoord met groene checks alleen die SHA en doe `merge-housekeeping`. Haal de claim voor stap A van het claimbord. DKI-4 zelf blijft open voor stap C en D. Vraag bij bezwaar gericht herstel.
+4. Voer daarna stap B uit: twee briefings, aan `mycel` en aan `dreamkit`, volgens [§ Opdracht aan de ontvangers](briefs/dki-4-beeld-naar-cms.md#opdracht-aan-de-ontvangers). Noem de merge-SHA, het contract, de voorbeeldpagina en de drie aanvullingen uit de PR. Publiceer ze met `briefings.sh publish`.
+5. Overschrijf deze handoff en neem het doorgeefblok over. Stap D wacht op beide briefings. Zet dan `Wacht op:` met hun sleutels erin.
 
 ## Doorgeefblok
 

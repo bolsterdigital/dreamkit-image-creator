@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- **DKI-4 stap A**, de export in de editor. Sessie op `mbp` sinds 16 december 2026, branch `dki-4-export-in-editor`.
+- **DKI-4 stap A**, de export in de editor. [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9) wacht op flagship-review.
 
 ## Open werk
 
@@ -14,7 +14,7 @@ Tier: de export raakt rechten en projectscheiding.
 
 **Wat is er aan de hand:** een redacteur kan een beeld alleen downloaden en moet het zelf in de mediabibliotheek zetten. De alt-tekst gaat daarbij verloren.
 
-**Goed gedaan:** een redacteur opent de beeldmaker vanuit Media, kiest **Zet in Media** en vindt het beeld met alt-tekst terug in het CMS van het eigen project. Mycel en WordPress gebruiken hetzelfde [berichtcontract](../reference/cms-export.md). Stap A, de export in de editor, is startbaar. Daarna volgen de CMS-pagina's bij Mycel en Dreamkit en de stagingproef.
+**Goed gedaan:** een redacteur opent de beeldmaker vanuit Media, kiest **Zet in Media** en vindt het beeld met alt-tekst terug in het CMS van het eigen project. Mycel en WordPress gebruiken hetzelfde [berichtcontract](../reference/cms-export.md). Stap A, de export in de editor, ligt in PR #9 ter review. Daarna volgen de CMS-pagina's bij Mycel en Dreamkit en de stagingproef.
 
 **Klaar als:** projectscheiding, alt-tekst, terugweg en gedrag bij uitval zijn op staging bewezen voor beide CMS'en. Dreamkit Docs heeft de gebruikersroute als briefing (DKI-9).
 
