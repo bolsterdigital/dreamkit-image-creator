@@ -19,7 +19,7 @@ Een redacteur klikt in Media op de knop voor een nieuw beeld, maakt het in de be
 | C    | Mycel, Dreamkit | Ieder de eigen CMS-pagina, met de exacte origin en twee proefsites terug aan Image Creator.                   | bij de ontvanger  |
 | D    | Image Creator   | De bestemmingen in Compose, een stagingstart en de [stagingproef](#stagingproef), voor beide CMS'en tegelijk. | `flagship-review` |
 
-**Stand 16 december 2026:** A is gemerged als `529126b` ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9#pullrequestreview-6368405711)). B is gepubliceerd: MY-346 voor Mycel en DK-801 voor Dreamkit. Beide ontvangers hebben hun proefsites gemeld, Mycel in DKI-14 en Dreamkit in DKI-15. D loopt daarom voor beide CMS'en tegelijk. De bestemmingen staan in [PR #10](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10).
+**Stand 16 december 2026:** A is gemerged als `529126b` ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9#pullrequestreview-6368405711)). B is gepubliceerd: MY-346 voor Mycel en DK-801 voor Dreamkit. Beide ontvangers hebben hun proefsites gemeld, Mycel in DKI-14 en Dreamkit in DKI-15. D loopt daarom voor beide CMS'en tegelijk. De bestemmingen zijn gemerged in [PR #10](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10) ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10#pullrequestreview-6380690353)). De uitrol en de stagingproef staan open.
 
 ## Stap A: wat je bouwt
 
