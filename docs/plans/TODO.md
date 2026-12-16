@@ -32,7 +32,7 @@ Tier: de bestemmingen bepalen waar een beeld heen mag.
 
 ### 9. Dreamkit Docs kan de handleiding voor de beeldmaker nog niet schrijven [workhorse]
 
-Wacht op een geslaagde stagingproef van item 4. Briefing: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`.
+Wacht op een geslaagde stagingproef van item 4. Briefing DKI-9: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`.
 
 **Wat is er aan de hand:** Docs heeft twee helpadressen gereserveerd, een voor de redacteur en een voor de beheerder van de huisstijl. Zonder schermnamen en beelden van de werkende pilot blijven die pagina's leeg, en de beeldmaker linkt er nog niet heen.
 
