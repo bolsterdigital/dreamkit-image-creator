@@ -1,5 +1,7 @@
 # DKI-3 · Projecttoegang en Portal-ingang
 
+**Afgerond op 16 december 2026.** De [uitkomst per regel van de matrix](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7761946904) staat in PR #7.
+
 Tier `flagship-review`. Lever de eerste afgeschermde stagingversie van de beeldmaker. Gebruik twee synthetische projecten in verschillende organisaties, waarvan één zonder website én zonder CMS. Laat de bestaande renderproef binnen een bevoegd project werken. CMS-export, echte klantprofielen en productie-uitrol volgen in DKI-4 en DKI-5.
 
 ## Eigenaars en volgorde

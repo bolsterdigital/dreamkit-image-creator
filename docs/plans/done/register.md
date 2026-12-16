@@ -8,4 +8,4 @@
 - 2026-12-15 DKI-5 Besloten hostconfiguratie. [PR #5](https://github.com/bolsterdigital/dreamkit-image-creator/pull/5) · `e194bc2`. Toepassing blijft open.
 - 2026-12-15 DKI-5 Staginglabels als lijst voor Raw Compose. [PR #6](https://github.com/bolsterdigital/dreamkit-image-creator/pull/6) · `f35f209`. Toepassing blijft open.
 - 2026-12-15 DKI-5 Hostproef op `ad8987d` geslaagd en host [opgeruimd](../../reference/staging-host.md#6-opruiming-op-15-december-2026). [Hostbrief](dki-5-host.md) afgerond.
-- 2026-12-15 DKI-3 Eigen sessie en toegang per project. [PR #7](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7) · `583ea38`. De stagingproef blijft open.
+- 2026-12-15 DKI-3 Eigen sessie en toegang per project. [PR #7](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7) · `583ea38`. De gezamenlijke proef slaagde op 16 december, zie de [uitkomst](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7761946904) en de [bouwbrief](dki-3-projecttoegang.md).

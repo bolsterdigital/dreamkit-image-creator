@@ -49,4 +49,4 @@ Dreamkit Auth registreerde en las deze openbare waarden terug in [DKA-87](https:
 | `pilot-atelier`   | `404122824265957379`      | `404122826379886595` | `image-creator:pilot-atelier`   |
 | `pilot-collectie` | `404122824534392835`      | `404122826379886595` | `image-creator:pilot-collectie` |
 
-Toegestane audiences zijn de client-ID, het ZITADEL-project hierboven en `373957623235608579` (ZITADEL). De app weigert elke andere. Auth mat deze set in het lab en bij Docs. Bevestig haar bij de eerste echte aanmelding. De toegangscheck vergelijkt het ID van de projectgrant niet, want dat verandert als Auth de grant opnieuw aanmaakt.
+Toegestane audiences zijn de client-ID, het ZITADEL-project hierboven en `373957623235608579` (ZITADEL). De app weigert elke andere. Auth mat deze set in het lab en bij Docs. De eerste echte aanmeldingen op 16 december 2026 slaagden ermee, zonder afwijking in de log. De toegangscheck vergelijkt het ID van de projectgrant niet, want dat verandert als Auth de grant opnieuw aanmaakt.

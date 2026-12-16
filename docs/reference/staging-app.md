@@ -2,7 +2,7 @@
 
 Draaiboek voor de besloten stagingversie van DKI-3. De app staat in [Compose](../../deploy/staging/compose.yaml) en vervangt de tijdelijke listener uit de [afgeronde hostproef](staging-host.md). Origin, callback, client en projecten volgen het [routecontract](staging-auth-routes.md). Pas alleen een SHA toe die onafhankelijk door het flagship is goedgekeurd.
 
-De app draait sinds 15 december 2026, 22:48 UTC, besloten op `5c316fd31c1eb1de7a996d7551058805dc177e10`. De [uitkomsten van de start](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7752524120) staan in PR #7. De gezamenlijke proef uit § 4 ligt bij Auth als DKA-95.
+De app draait sinds 15 december 2026, 22:48 UTC, besloten op `5c316fd31c1eb1de7a996d7551058805dc177e10`. De [uitkomsten van de start](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7752524120) en van de [gezamenlijke proef](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7761946904) van 16 december staan in PR #7. De app blijft draaien voor de exportproef van DKI-4.
 
 ## 1. Hoe de toegang werkt
 
@@ -14,7 +14,7 @@ De app draait sinds 15 december 2026, 22:48 UTC, besloten op `5c316fd31c1eb1de7a
 ## 2. Voorbereiden
 
 1. Controleer dat de host nog leeg is: geen RRset voor `beeldmaker-staging`, geen router met deze hostnaam en de app `dreamkit-image-creator-staging` gestopt.
-2. Maak `/data/coolify/proxy/image-creator-staging.htpasswd`, root-eigen met modus `0600`, met een bcrypt-account per deelnemer. Houd wachtwoorden buiten argumenten, historie en uitvoer. Het patroon staat in [§ 2 van het hostdraaiboek](staging-host.md#2-beveilig-de-route-vóór-dns).
+2. Maak `/data/coolify/proxy/image-creator-staging.htpasswd`, root-eigen met modus `0600`, met een bcrypt-account per deelnemer. Houd wachtwoorden buiten argumenten, historie en uitvoer. Sinds 16 december staat er alleen het account `beheer` in, voor de probe. De toegang ligt op de beheer-Mac in `~/.local/state/dki-3-staging/beheer.toegang`. Maak voor een nieuwe proef weer een account per deelnemer. Traefik leest het bestand pas opnieuw na een stop en start van de appcontainer, met zes seconden ertussen. Dat beëindigt ook alle sessies. Controleer daarna dat de oude toegang `401` geeft. Het patroon staat in [§ 2 van het hostdraaiboek](staging-host.md#2-beveilig-de-route-vóór-dns).
 3. Zet in Coolify de goedgekeurde SHA. Houd Raw Compose aan en automatische deployments, previews en het vooraf ingestelde netwerk uit. Coolify leest de Compose bij elke deploy opnieuw uit de repo. Controleer daarom vooraf dat `deploy/` op `main` gelijk is aan de goedgekeurde SHA, en vergelijk na de start `docker-compose.yaml` in de appmap op de host.
 4. Zet **Include Source Commit in Build** aan. Coolify 4.7.10 maakt uit `${SOURCE_COMMIT:-unknown}` zelf een lege variabele aan, en die verdringt de eigen commitwaarde. Zonder deze instelling meldt `/health` de versie `unknown` en stopt de probe.
 5. Zet `IMAGE_CREATOR_OIDC_CLIENT_SECRET` uit de kluis als runtimevariabele, met Build time uit. Coolify maakt er een tweede variabele voor previews bij, met dezelfde waarde. Vergelijk de `client id` in de kluis met de waarde in Compose. De overige instellingen staan in Compose.
@@ -33,6 +33,8 @@ node scripts/staging.ts <goedgekeurde sha>
 De probe controleert per IP eerst de weigering zonder toegang op alle vijf paden. Met toegang moet `/health` exact deze SHA noemen, `/` `200` geven, de kale callback `400`, en beide projectroutes moeten naar Dreamkit ID gaan met de juiste client en callback. Exitcode 1 betekent stoppen en herstellen volgens § 5.
 
 ## 4. Gezamenlijke proef
+
+Geslaagd op 16 december 2026, uitgevoerd door Auth in [DKA-95](https://github.com/bolsterdigital/Dreamkit-Auth/blob/main/docs/reports/dka-95/README.md). Dat verslag bevat het script om de proef te herhalen. Het verwacht de toegang van de drie deelnemers in `~/.local/state/dki-3-staging/deelnemer-a.toegang`, `-b` en `-c`.
 
 Vraag Auth om de proefaccounts zodra de probe slaagt. Portal heeft geen eigen staging. De link staat sinds DKP-48 in de [werkruimte op productie](https://portal.dreamkit.eu/), alleen voor wie de exacte rol heeft. De synthetische issuer dekt dezelfde gevallen in `tests/access.test.ts` en `e2e/access.spec.ts`. Meet op staging alleen wat die niet kan bewijzen. Auth heeft intrekking en verval al gemeten.
 
