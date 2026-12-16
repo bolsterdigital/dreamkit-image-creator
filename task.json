@@ -3,14 +3,39 @@
   "id": "reorg-audit-fd62812fbd9e",
   "kind": "reorg-audit",
   "repo": "dreamkit-image-creator",
-  "status": "open",
-  "generation": 0,
-  "owner": null,
-  "token": null,
+  "status": "claimed",
+  "generation": 1,
+  "owner": {
+    "lane": "mbp",
+    "host": "MacBook-Pro-2",
+    "session": "8d475ea1-6323-4216-8d86-7dcfd04e7a55",
+    "request": "8d475ea1-6323-4216-8d86-7dcfd04e7a55:reorg-audit-fd62812fbd9e"
+  },
+  "token": "1:8771f8b96006859b",
   "created": "2026-12-16T21:26:09+00:00",
-  "started": null,
-  "last_activity": null,
-  "scope": null,
+  "started": "2026-12-16T22:08:36+00:00",
+  "last_activity": "2026-12-16T22:08:36+00:00",
+  "scope": {
+    "code_sha": "8a24c844ef49a96269e4ff2d1047a7bd0c5d1b8e",
+    "planning_base": "8a24c844ef49a96269e4ff2d1047a7bd0c5d1b8e",
+    "ledger": {
+      "signals": [],
+      "entries": [
+        "### 2026-12-15 - Merge-housekeeping PR #1 (DKI-1)",
+        "### 2026-12-15 - Merge-housekeeping PR #2 (DKI-2)",
+        "### 2026-12-15 - Merge-housekeeping PR #3 (DKI-6)",
+        "### 2026-12-15 - Merge-housekeeping PR #4 (DKI-5 voorbereiding)",
+        "### 2026-12-15 - Merge-housekeeping PR #5 (DKI-5 hostconfiguratie)",
+        "### 2026-12-15 - Merge-housekeeping PR #6 (DKI-5 labelvorm)",
+        "### 2026-12-15 - Merge-housekeeping PR #7 (DKI-3 projecttoegang)",
+        "### 2026-12-16 - Merge-housekeeping PR #8 (DKI-12)",
+        "### 2026-12-16 - Merge-housekeeping PR #9 (DKI-4 stap A)",
+        "### 2026-12-16 - Merge-housekeeping PR #10 (DKI-4 stap D, bestemmingen)"
+      ],
+      "anchor_entry": "### 2026-12-16 - Merge-housekeeping PR #10 (DKI-4 stap D, bestemmingen)"
+    },
+    "plans_dir": "docs/plans/"
+  },
   "result": null,
   "trigger": "PR #10, 10 entries sinds de audit",
   "history": [
@@ -19,6 +44,13 @@
       "event": "created",
       "trigger": "PR #10, 10 entries sinds de audit",
       "request": "MacBook-Pro-2.local:89526:c707bb62"
+    },
+    {
+      "at": "2026-12-16T22:08:36+00:00",
+      "event": "claimed",
+      "lane": "mbp",
+      "session": "8d475ea1-6323-4216-8d86-7dcfd04e7a55",
+      "generation": 1
     }
   ]
 }
