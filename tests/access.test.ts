@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
 import { beforeEach, test, type TestContext } from 'node:test';
+import { setFlagsFromString } from 'node:v8';
+import { runInNewContext } from 'node:vm';
 import { projectAccess, requireProject } from '../src/lib/server/access.ts';
 import { projects } from '../src/lib/server/projects.ts';
 import { createSessions, readSettings, type Cookies } from '../src/lib/server/session.ts';
@@ -11,6 +14,7 @@ const settings = { issuer, origin, clientId, clientSecret };
 const id = createIssuer(issuer, origin);
 const atelier = projects.get('pilot-atelier');
 const collection = projects.get('pilot-collectie');
+const loginCookie = '__Host-image-creator-login-';
 
 beforeEach((t) => {
   id.reset();
@@ -20,10 +24,19 @@ beforeEach((t) => {
   (t as TestContext).mock.method(console, 'warn', () => {});
 });
 
+setFlagsFromString('--expose-gc');
+const collectGarbage = runInNewContext('gc') as () => void;
+
+function heapUsed() {
+  collectGarbage();
+  return process.memoryUsage().heapUsed;
+}
+
 function browser() {
   const jar = new Map<string, { value: string; options: object }>();
   const cookies: Cookies = {
     get: (name) => jar.get(name)?.value,
+    getAll: () => [...jar].map(([name, { value }]) => ({ name, value })),
     set: (name, value, options) => void jar.set(name, { value, options }),
     delete: (name) => void jar.delete(name),
   };
@@ -51,7 +64,8 @@ test('sign-in asks for a code with S256, state, nonce and the agreed scope', asy
   assert.equal(query.scope, 'openid urn:zitadel:iam:org:project:id:zitadel:aud');
   assert.ok(query.state && query.nonce && query.code_challenge);
   assert.doesNotMatch(url.href, /pilot-atelier/);
-  assert.deepEqual(jar.get('__Host-image-creator-login')?.options, {
+  assert.deepEqual([...jar.keys()], [loginCookie + query.state]);
+  assert.deepEqual(jar.get(loginCookie + query.state)?.options, {
     path: '/',
     httpOnly: true,
     secure: true,
@@ -94,6 +108,97 @@ test('two tabs can sign in next to each other, each to its own project', async (
     sessions.callback(cookies, new URL(id.authorize(address, 'a')).search);
   assert.equal(await finish(first), '/projects/pilot-atelier');
   assert.equal(await finish(second), '/projects/pilot-collectie');
+});
+
+test('more than 10,000 anonymous attempts leave a running sign-in and the memory alone', async () => {
+  const sessions = createSessions(settings);
+  const { cookies } = browser();
+  const address = await sessions.signIn(cookies, '/projects/pilot-atelier');
+  const before = heapUsed();
+  for (let attempt = 0; attempt <= 10_000; attempt++)
+    await sessions.signIn(browser().cookies, '/projects/' + randomBytes(4000).toString('hex'));
+  const kept = heapUsed() - before;
+  const { search } = new URL(id.authorize(address, 'a'));
+  assert.equal(await sessions.callback(cookies, search), '/projects/pilot-atelier');
+  // Keeping these destinations would take 80 MB.
+  assert.ok(kept < 10_000_000, `${kept} bytes kept`);
+});
+
+test('a login cookie hides its content and only works unchanged, for its own state', async () => {
+  const sessions = createSessions(settings);
+  const { cookies, jar } = browser();
+  const start = async () => {
+    const address = await sessions.signIn(cookies, '/projects/pilot-atelier');
+    const { search, searchParams } = new URL(id.authorize(address, 'a'));
+    const nonce = new URL(address).searchParams.get('nonce')!;
+    const name = loginCookie + searchParams.get('state');
+    return { name, nonce, search, cookie: jar.get(name)! };
+  };
+  const { name, nonce, search, cookie } = await start();
+  const bytes = Buffer.from(cookie.value, 'base64url');
+  for (const secret of [nonce, 'pilot-atelier', 'verifier'])
+    assert.equal(bytes.includes(secret), false, secret);
+
+  const changed = Array.from(bytes, (_, index) => {
+    const copy = Buffer.from(bytes);
+    copy[index]! ^= 1;
+    return copy.toString('base64url');
+  });
+  const short = [0, 12, 16, 28, bytes.length - 1].map((length) =>
+    bytes.subarray(0, length).toString('base64url'),
+  );
+  const other = await start();
+  for (const value of [...changed, ...short, other.cookie.value, '{}', 'é']) {
+    jar.set(name, { ...cookie, value });
+    await assert.rejects(sessions.callback(cookies, search), /unknown or expired/, value);
+  }
+  jar.set(name, cookie);
+  // Another process has another key.
+  await assert.rejects(createSessions(settings).callback(cookies, search), /unknown or expired/);
+  assert.equal(await sessions.callback(cookies, search), '/projects/pilot-atelier');
+  assert.equal(jar.has(name), false);
+
+  // Someone who puts a used cookie back still needs a code that was not used.
+  jar.delete('__Host-image-creator-session');
+  jar.set(name, cookie);
+  await assert.rejects(sessions.callback(cookies, search));
+  assert.equal(jar.has('__Host-image-creator-session'), false);
+});
+
+test('one browser keeps its ten latest logins, in small cookies', async () => {
+  const sessions = createSessions(settings);
+  const { cookies, jar } = browser();
+  jar.set('other', { value: 'stays', options: {} });
+  const addresses = [];
+  for (let attempt = 0; attempt < 12; attempt++)
+    addresses.push(await sessions.signIn(cookies, '/projects/' + 'x'.repeat(64)));
+  const states = addresses.map((address) => new URL(address).searchParams.get('state'));
+  assert.deepEqual(
+    [...jar.keys()],
+    ['other', ...states.slice(-10).map((state) => loginCookie + state)],
+  );
+  const header = [...jar].map(([name, { value }]) => `${name}=${value}`).join('; ');
+  assert.ok(header.length < 5000, `${header.length} bytes`);
+});
+
+test('a sign-in returns to a project address or to the start page', async () => {
+  for (const [asked, expected] of [
+    ['/projects/pilot-collectie', '/projects/pilot-collectie'],
+    // The project page refuses this one, as it does a project without access.
+    ['/projects/onbekend', '/projects/onbekend'],
+    ['/projects/' + 'x'.repeat(65), '/'],
+    ['/projects/__proto__', '/'],
+    ['/projects/a%2F..%2F..', '/'],
+    ['/projects/pilot-atelier?next=1', '/'],
+    ['/projects/pilot-atelier\n', '/'],
+    ['//elders.example/projects/a', '/'],
+    ['https://elders.example/projects/a', '/'],
+  ] as const) {
+    const sessions = createSessions(settings);
+    const { cookies } = browser();
+    const { search } = new URL(id.authorize(await sessions.signIn(cookies, asked), 'a'));
+    assert.equal(await sessions.callback(cookies, search), expected, asked);
+  }
 });
 
 test('refuses tokens for another client, nonce, issuer or lifetime', async () => {

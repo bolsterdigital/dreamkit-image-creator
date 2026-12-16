@@ -1,16 +1,25 @@
 // Own OIDC session with Dreamkit ID. Tokens stay in this process; the browser
-// holds random identifiers only. A restart therefore ends every session.
+// holds a random session identifier. An unfinished login lives encrypted in the
+// browser that started it, so anonymous visitors take up no room here. The key
+// is new for every process: a restart ends every session and every login.
+import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import * as oidc from 'openid-client';
 import { zitadelProjectId } from './projects.ts';
 
 const zitadelAudience = '373957623235608579';
 const scope = 'openid urn:zitadel:iam:org:project:id:zitadel:aud';
 const sessionCookie = '__Host-image-creator-session';
-const loginCookie = '__Host-image-creator-login';
+// One cookie per login, named after its state, so tabs cannot overwrite each other.
+const loginCookie = '__Host-image-creator-login-';
 const cookieOptions = { path: '/', httpOnly: true, secure: true, sameSite: 'lax' } as const;
 const loginLifetime = 10 * 60;
 const sessionLifetime = 60 * 60;
-const capacity = 10_000;
+const sessionCapacity = 10_000;
+// Keeps the Cookie header of one browser far below the 16 kB that Node accepts.
+const loginsPerBrowser = 10;
+// The form of a project address, not its existence: the project page gives the
+// same refusal for an unknown project and for one without access.
+const projectAddress = /^\/projects\/[a-z0-9-]{1,64}$/;
 
 export interface Settings {
   issuer: string;
@@ -27,7 +36,6 @@ export interface Session {
 }
 
 interface Login {
-  browser: string;
   nonce: string;
   verifier: string;
   destination: string;
@@ -36,6 +44,7 @@ interface Login {
 
 export interface Cookies {
   get(name: string): string | undefined;
+  getAll(): { name: string; value: string }[];
   set(name: string, value: string, options: typeof cookieOptions & { maxAge: number }): void;
   delete(name: string, options: typeof cookieOptions): void;
 }
@@ -68,15 +77,31 @@ export function reason(error: unknown) {
     .join(' ');
 }
 
-function makeRoom(entries: Map<string, { expiresAt: number }>) {
-  for (const [id, entry] of entries) if (entry.expiresAt <= Date.now()) entries.delete(id);
-  // The oldest entry gives way, so a flood of attempts cannot lock everyone out.
-  const [oldest] = entries.keys();
-  if (oldest !== undefined && entries.size >= capacity) entries.delete(oldest);
+function encrypt(key: Buffer, state: string, login: Login) {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv('aes-256-gcm', key, iv).setAAD(Buffer.from(state));
+  const text = Buffer.concat([cipher.update(JSON.stringify(login)), cipher.final()]);
+  return Buffer.concat([iv, cipher.getAuthTag(), text]).toString('base64url');
+}
+
+/** Gives nothing for a value that this process did not make for this state. */
+function decrypt(key: Buffer, state: string, value: string): Login | undefined {
+  const bytes = Buffer.from(value, 'base64url');
+  try {
+    const decipher = createDecipheriv('aes-256-gcm', key, bytes.subarray(0, 12), {
+      authTagLength: 16,
+    })
+      .setAAD(Buffer.from(state))
+      .setAuthTag(bytes.subarray(12, 28));
+    const text = Buffer.concat([decipher.update(bytes.subarray(28)), decipher.final()]);
+    return JSON.parse(text.toString()) as Login;
+  } catch {
+    return undefined;
+  }
 }
 
 export function createSessions({ issuer, origin, clientId, clientSecret }: Settings) {
-  const logins = new Map<string, Login>();
+  const loginKey = randomBytes(32);
   const sessions = new Map<string, Session>();
   const allowedAudiences = new Set([clientId, zitadelProjectId, zitadelAudience]);
   let discovery: Promise<oidc.Configuration> | undefined;
@@ -95,6 +120,13 @@ export function createSessions({ issuer, origin, clientId, clientSecret }: Setti
         throw error;
       });
     return discovery;
+  }
+
+  function makeRoom() {
+    for (const [id, { expiresAt }] of sessions) if (expiresAt <= Date.now()) sessions.delete(id);
+    // The oldest session gives way, so a full store cannot lock everyone out.
+    const [oldest] = sessions.keys();
+    if (oldest !== undefined && sessions.size >= sessionCapacity) sessions.delete(oldest);
   }
 
   function end(cookies: Cookies) {
@@ -119,12 +151,17 @@ export function createSessions({ issuer, origin, clientId, clientSecret }: Setti
       const verifier = oidc.randomPKCECodeVerifier();
       const state = oidc.randomState();
       const nonce = oidc.randomNonce();
-      // Tabs share the browser cookie and each keep their own state.
-      const browser = cookies.get(loginCookie) || oidc.randomState();
-      const expiresAt = Date.now() + loginLifetime * 1000;
-      makeRoom(logins);
-      logins.set(state, { browser, nonce, verifier, destination, expiresAt });
-      cookies.set(loginCookie, browser, { ...cookieOptions, maxAge: loginLifetime });
+      const login = encrypt(loginKey, state, {
+        nonce,
+        verifier,
+        destination: projectAddress.test(destination) ? destination : '/',
+        expiresAt: Date.now() + loginLifetime * 1000,
+      });
+      // Browsers send their oldest cookies first.
+      const earlier = cookies.getAll().filter(({ name }) => name.startsWith(loginCookie));
+      for (const { name } of earlier.slice(0, 1 - loginsPerBrowser))
+        cookies.delete(name, cookieOptions);
+      cookies.set(loginCookie + state, login, { ...cookieOptions, maxAge: loginLifetime });
       return oidc.buildAuthorizationUrl(client, {
         redirect_uri: origin + '/auth/callback',
         scope,
@@ -139,10 +176,11 @@ export function createSessions({ issuer, origin, clientId, clientSecret }: Setti
     async callback(cookies: Cookies, search: string) {
       const callback = new URL(origin + '/auth/callback' + search);
       const state = callback.searchParams.get('state') ?? '';
-      const login = logins.get(state);
-      if (!login || login.browser !== cookies.get(loginCookie) || login.expiresAt <= Date.now())
+      const login = decrypt(loginKey, state, cookies.get(loginCookie + state) ?? '');
+      if (!login || login.expiresAt <= Date.now())
         throw new SignInError('unknown or expired login');
-      logins.delete(state);
+      // Once per browser. Dreamkit ID accepts the code itself only once as well.
+      cookies.delete(loginCookie + state, cookieOptions);
 
       const client = await discover();
       const tokens = await oidc
@@ -173,7 +211,7 @@ export function createSessions({ issuer, origin, clientId, clientSecret }: Setti
       );
       if (!(lifetime > 0)) throw new SignInError('tokens expired');
       end(cookies);
-      makeRoom(sessions);
+      makeRoom();
       const id = oidc.randomState();
       sessions.set(id, {
         sub: claims.sub,

@@ -104,6 +104,34 @@ test('een ingetrokken toekenning sluit de open sessie bij de volgende aanvraag',
   await expect(page.getByRole('heading')).toHaveText(denied);
 });
 
+test('twee tabbladen melden zich naast elkaar aan en ruimen hun poging op', async ({
+  page,
+  context,
+}) => {
+  const attempts = async () =>
+    (await context.cookies()).filter(({ name }) => name.includes('-login')).length;
+  const second = await context.newPage();
+  await Promise.all([page.goto(atelier), second.goto(collection)]);
+  expect(await attempts()).toBe(2);
+  await page.getByRole('link', { name: 'Account a' }).click();
+  await expect(page).toHaveURL(atelier);
+  await expect(page.locator('.project')).toHaveText('Proefatelier');
+  expect(await attempts()).toBe(1);
+  await second.getByRole('link', { name: 'Account b' }).click();
+  await expect(second).toHaveURL(collection);
+  await expect(second.locator('.project')).toHaveText('Proefcollectie');
+  expect(await attempts()).toBe(0);
+
+  await context.clearCookies();
+  await page.goto(atelier);
+  expect(await attempts()).toBe(1);
+  const state = new URL(page.url()).searchParams.get('state')!;
+  const refused = '/auth/callback?' + new URLSearchParams({ error: 'access_denied', state });
+  expect((await page.goto(refused))?.status()).toBe(403);
+  expect(await attempts()).toBe(0);
+  expect((await page.goto(refused))?.status()).toBe(400);
+});
+
 test('een storing is herkenbaar en herstelt met Probeer opnieuw', async ({ page }) => {
   await signIn(page, 'a', atelier);
   await expect(page.locator('.project')).toBeVisible();
