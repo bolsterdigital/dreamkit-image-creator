@@ -11,4 +11,4 @@
 - 2026-12-15 DKI-3 Eigen sessie en toegang per project. [PR #7](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7) · `583ea38`. De gezamenlijke proef slaagde op 16 december, zie de [uitkomst](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7761946904) en de [bouwbrief](dki-3-projecttoegang.md).
 - 2026-12-16 DKI-12 Lopende aanmelding versleuteld in de eigen browser. [PR #8](https://github.com/bolsterdigital/dreamkit-image-creator/pull/8) · `c64e325`. Staging draait op `e2827b0`.
 - 2026-12-16 DKI-4 stap A Export vanuit de editor naar een CMS-pagina. [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9) · `529126b`. Stap C (MY-346, DK-801) en D blijven open.
-- 2026-12-16 DKI-4 stap D, bestemmingen van Mycel en WordPress in Compose. [PR #10](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10) · `9200be8`. Uitrol en stagingproef blijven open.
+- 2026-12-16 DKI-4 stap D, bestemmingen van Mycel en WordPress in Compose. [PR #10](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10) · `9200be8`. Uitgerold op 16 december, 22:13 UTC. De stagingproef blijft open.

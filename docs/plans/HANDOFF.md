@@ -1,31 +1,43 @@
 **Rol:** uitvoer
 
-# DKI-4 stap D, uitrol en stagingproef
+Wacht op: DKA-107
 
-Uitvoerwerk voor de workhorse. De bestemmingen zijn al door het flagship goedgekeurd.
+# DKI-4 stap D, stagingproef met accounts
+
+Uitvoerwerk voor de workhorse, op de MacBook met Jaap erbij voor één Touch-ID.
 
 ## Stand bij vertrek
 
-16 december 2026. [PR #10](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10) is gemerged als `9200be8` na [flagship-review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10#pullrequestreview-6380690353) van `6afed2a9a6ef37d56426b94ce8479265c6364da1`. `deploy/` en `src/` op `main` zijn gelijk aan die SHA. Compose heeft per project een Mycel-site (DKI-14) en een WordPress-site (DKI-15).
+16 december 2026. Staging draait besloten op `6afed2a9a6ef37d56426b94ce8479265c6364da1`, met per project een Mycel- en een WordPress-bestemming. De Compose op de host is gecontroleerd en de probe slaagt voor `beheer`, `deelnemer-a` en `deelnemer-b`.
 
-Staging draait besloten op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0`, dus nog zonder de export en zonder de bestemmingen. De proefaccounts in Dreamkit ID bestaan nog niet.
+De proef zelf kan pas met twee accounts die een beeldmakerrol hebben. Auth levert daarvoor één commando (DKA-107). Wat zonder die accounts te bewijzen was, staat in de [bouwbrief](briefs/dki-4-beeld-naar-cms.md#stagingproef).
 
 ## Opdracht
 
-1. Rol `6afed2a9a6ef37d56426b94ce8479265c6364da1` uit volgens het [draaiboek](../reference/staging-app.md), de goedgekeurde SHA en niet de merge-commit. De SHA wijzigen in Coolify vraagt Touch-ID. Controleer op de host dat `IMAGE_CREATOR_DESTINATIONS` in `docker-compose.yaml` gelijk is aan de repo. Werk daarna de versie in het draaiboek bij.
-2. Vraag Auth met één briefing om de proefaccounts, met precies de twee adressen uit DKI-14, geverifieerd en elk met de beeldmakerrol van het eigen project. De WordPress-accounts staan los van Dreamkit ID (DKI-15), dus dezelfde twee accounts volstaan voor beide CMS'en. Vraag ook hoe de rol van één account tijdelijk weg kan, voor de proef "mediarecht zonder beeldmakerrol".
-3. Doe de [stagingproef](briefs/dki-4-beeld-naar-cms.md#stagingproef) voor Mycel en WordPress. Let bij het aanmelden op de loginpagina's met wachtwoord en tweede factor: alleen de eerste loginpagina is al gecontroleerd op de header die de vensters scheidt. Tel in Mycel vanaf drie proefbeelden op `proefatelier` en één op `proefcollectie`. Krijgt een WordPress-site geen verbinding, vergelijk dan eerst `WINGS_IMAGE_CREATOR_PROJECT` in `wp-config.php` met DKI-15: die waarde is nog niet gelezen.
-4. Geslaagd: sluit DKI-14 en DKI-15 met bewijs. Meld de uitkomst met een briefing aan `dreamkit`, dan verwijderen zij de proefaccounts en de site `beeldproef` (DK-819). Vraag daarin om de site pas te verwijderen als item 16 is uitgerold. Een fout in een CMS gaat als aparte briefing naar `mycel` of `dreamkit`. Daarna volgen item 16 en DKI-9.
-5. Overschrijf deze handoff met het vervolg en neem de rest van het doorgeefblok over.
+1. Lees de briefing van Auth met het commando. Werk de branch `dki-4-stagingproef` bij met `main`. Koppel `revoke` in `e2e/staging/run.ts` aan de manier om de rol van A in te trekken.
+2. Oefen met `npm run build && node e2e/staging/run.ts --rehearse`. Dat maakt geen accounts en zet wel nieuwe proefbeelden in Media van beide WordPress-sites.
+3. Draai de proef met het commando van Auth en `node e2e/staging/run.ts`. **Een Mycel-uitnodiging werkt voor één account, dus stop de run niet na een fout.** Repareer `e2e/staging/steps.ts` en schrijf de stapnaam naar `.scratch/dki-4/next`, of `klaar` om te stoppen. Na een fout wacht het script veertig minuten. De stappen voor Mycel en `rol-weg` zijn nog nooit gedraaid, reken daar dus op een reparatie.
+4. Stop daarna de app in Coolify. Controleer dat beide CMS'en en de opgeslagen beelden blijven werken, start de app weer en draai de probe.
+5. Leg per rij van de stagingproef SHA, tijd en uitkomst vast in de bouwbrief. Open een PR met het script en de uitkomst.
+6. Geslaagd: registreer het bewijs op DKI-14 en DKI-15 met `briefings.sh evidence` en `close … --outcome delivered`. Beide zijn geadopteerd op TODO-item 4 en staan in `done/`. Meld de uitkomst met een briefing aan `dreamkit`, dan verwijderen zij de proefaccounts en de site `beeldproef` (DK-819). Vraag daarin om de site pas te verwijderen als item 16 is uitgerold, en om ook de proefbeelden op `wortelschot` te wissen. Vraag `mycel` om de twee proefgebruikers en de proefbeelden op te ruimen. Een fout in een CMS gaat als aparte briefing naar `mycel` of `dreamkit`.
+7. Haal `deelnemer-a` en `deelnemer-b` uit het wachtwoordbestand op de host en verwijder hun toegangsbestanden, zie [§ 2 van het draaiboek](../reference/staging-app.md#2-voorbereiden).
+8. Overschrijf deze handoff met het vervolg: de review van de PR, daarna item 16 en item 9. Neem de rest van het doorgeefblok over.
 
 ## Doorgeefblok
+
+### Kan los van de proef
+
+Voor item 17 (eigen huisstijl) en item 18 (fotolayout) is eerst een bouwbrief nodig. Die kan een sessie schrijven zonder op DKA-107 te wachten. Overleg eerst met Jaap welke van de twee voorgaat.
 
 ### Beheer van de host
 
 - Lezen en deployen in Coolify kan zonder Touch-ID met de agenttoken, zie `bolster-admin/scripts/coolify/README.md`. Een instelling wijzigen, zoals de SHA, vraagt het beheertoken en Touch-ID.
 - De containerlog lees je met `bolster-admin/scripts/coolify/ssh.sh`, container `9yetlddfnze4ewi8hf65yggw-app-1`.
-- Een nieuwe proef met accounts vraagt weer een toegang per deelnemer, zie [§ 2](../reference/staging-app.md#2-voorbereiden). Auth heeft het [script](https://github.com/bolsterdigital/Dreamkit-Auth/blob/main/docs/reports/dka-95/README.md#opnieuw-draaien) om de proef te herhalen.
-- Een aanmelding met een echt account is op de huidige SHA nog niet gedaan. Dat gebeurt bij de stagingproef van DKI-4.
+- De WordPress-accounts staan in `~/.local/state/dk801-proef/`, de proxytoegang in `~/.local/state/dki-3-staging/`. Het proefscript leest beide zelf.
+
+### Telling in Media
+
+Na de oefening van 16 december staan er vier items op `beeldproef` en drie op `wortelschot`. Op Mycel stonden er drie op `proefatelier` en één op `proefcollectie`. Het script telt zelf vanaf wat er staat.
 
 ### Handleiding voor Docs
 
