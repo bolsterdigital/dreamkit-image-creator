@@ -3,7 +3,7 @@
   "id": "reorg-audit-fd62812fbd9e",
   "kind": "reorg-audit",
   "repo": "dreamkit-image-creator",
-  "status": "claimed",
+  "status": "done",
   "generation": 1,
   "owner": {
     "lane": "mbp",
@@ -11,10 +11,10 @@
     "session": "8d475ea1-6323-4216-8d86-7dcfd04e7a55",
     "request": "8d475ea1-6323-4216-8d86-7dcfd04e7a55:reorg-audit-fd62812fbd9e"
   },
-  "token": "1:8771f8b96006859b",
+  "token": null,
   "created": "2026-12-16T21:26:09+00:00",
   "started": "2026-12-16T22:08:36+00:00",
-  "last_activity": "2026-12-16T22:10:37+00:00",
+  "last_activity": "2026-12-16T22:10:40+00:00",
   "scope": {
     "code_sha": "8a24c844ef49a96269e4ff2d1047a7bd0c5d1b8e",
     "planning_base": "8a24c844ef49a96269e4ff2d1047a7bd0c5d1b8e",
@@ -36,7 +36,10 @@
     },
     "plans_dir": "docs/plans/"
   },
-  "result": null,
+  "result": {
+    "planning_commit": "09fef56acefaaa506544f4335fed78cc5b952b05",
+    "code_sha": "8a24c844ef49a96269e4ff2d1047a7bd0c5d1b8e"
+  },
   "trigger": "PR #10, 10 entries sinds de audit",
   "history": [
     {
@@ -67,6 +70,11 @@
       "planning_commit": "09fef56acefaaa506544f4335fed78cc5b952b05",
       "base": "a88a6e6688f26b63d58092103f75c247650e400b",
       "branch": "main"
+    },
+    {
+      "at": "2026-12-16T22:10:40+00:00",
+      "event": "completed",
+      "generation": 1
     }
   ]
 }
