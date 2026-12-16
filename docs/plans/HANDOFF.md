@@ -1,20 +1,22 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Review-en-merge PR #9 (DKI-4 stap A, export in de editor), tier flagship-review
+# DKI-4 stap D, bestemmingen in Compose en de stagingproef, tier flagship-review
+
+Wacht op: MY-346, DK-801
 
 ## Stand bij vertrek
 
-16 december 2026. [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9) staat open op `75c4c301c8603d8d5dd3575d6aeb0b7f5f1a2c53`, gebouwd door de workhorse, CI groen. Een redacteur die de beeldmaker vanuit een CMS-pagina opent, kan het beeld met alt-tekst in Media van het eigen project zetten. De PR-tekst noemt de uitkomst per proef, de UI-gate, drie aanvullingen op het berichtcontract en één afwijking van de brief.
+16 december 2026. [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9) is na [flagship-review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9#pullrequestreview-6368405711) gemerged als `529126bb7275112a7d7663be07e004fe92cf7eff`. De editor kan een beeld aan een CMS-pagina geven. De pagina's zelf zijn uitgezet bij `mycel` (MY-346) en `dreamkit` (DK-801). Beide sturen een briefing terug met origin, twee proefsites, proefaccounts en SHA.
 
-Staging draait besloten op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0`. Compose heeft in deze PR nog geen bestemmingen, dus uitrollen hoeft pas bij stap D.
+Staging draait besloten op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0`, dus nog zonder de export. Er is nu geen onafhankelijk werk dat alvast kan.
 
 ## Opdracht
 
-1. Review PR #9 onafhankelijk op de exacte SHA, met de lens `security` en daarnaast `contract`. Lees de [bouwbrief](briefs/dki-4-beeld-naar-cms.md) en het [berichtcontract](../reference/cms-export.md), in de versie van de PR. Kijk vooral naar `src/lib/cms.ts`, `src/lib/server/destinations.ts` en de voorbeeldpagina `e2e/cms/media-page.js`, want Mycel en Dreamkit nemen die over.
-2. Controleer de UI-gate volgens `ui-action-layout`. Leg het oordeel met de beoordeelde SHA vast in de PR.
-3. Merge bij akkoord met groene checks alleen die SHA en doe `merge-housekeeping`. Haal de claim voor stap A van het claimbord. DKI-4 zelf blijft open voor stap C en D. Vraag bij bezwaar gericht herstel.
-4. Voer daarna stap B uit: twee briefings, aan `mycel` en aan `dreamkit`, volgens [§ Opdracht aan de ontvangers](briefs/dki-4-beeld-naar-cms.md#opdracht-aan-de-ontvangers). Noem de merge-SHA, het contract, de voorbeeldpagina en de drie aanvullingen uit de PR. Publiceer ze met `briefings.sh publish`.
-5. Overschrijf deze handoff en neem het doorgeefblok over. Stap D wacht op beide briefings. Zet dan `Wacht op:` met hun sleutels erin.
+1. Controleer beide sleutels met `~/.claude/bin/briefing-status MY-346` en `DK-801`. Niet geleverd: niet beginnen. Wel geleverd: lees het bewijs en de briefings die zij terugstuurden.
+2. Zet de bestemmingen van `pilot-atelier` en `pilot-collectie` in `deploy/staging/compose.yaml` als `IMAGE_CREATOR_DESTINATIONS`, met de exacte origins uit die briefings. Open één PR. Hij bepaalt waar een beeld heen mag, dus een onafhankelijke flagship-sessie reviewt en merget.
+3. Na die merge: rol de gemergde SHA uit volgens het [draaiboek](../reference/staging-app.md), vraag Auth om proefaccounts en doe de [stagingproef](briefs/dki-4-beeld-naar-cms.md#stagingproef). Eerst Mycel, dan WordPress. Let bij het aanmelden op de loginpagina's met wachtwoord en tweede factor: alleen de eerste loginpagina is al gecontroleerd op de header die de vensters scheidt.
+4. Geslaagd: lever Dreamkit Docs de schermnamen en beelden (DKI-9) en rond DKI-4 af.
+5. Overschrijf deze handoff bij overdracht en neem het doorgeefblok over. Na stap 2 is dat de review-en-merge van de PR.
 
 ## Doorgeefblok
 

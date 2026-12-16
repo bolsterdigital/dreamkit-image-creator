@@ -19,7 +19,7 @@ Een redacteur klikt in Media op de knop voor een nieuw beeld, maakt het in de be
 | C    | Mycel, Dreamkit | Ieder de eigen CMS-pagina, met de exacte origin en twee proefsites terug aan Image Creator.                   | bij de ontvanger  |
 | D    | Image Creator   | De bestemmingen in Compose, een stagingstart en de [stagingproef](#stagingproef). Eerst Mycel, dan WordPress. | `flagship-review` |
 
-Publiceer de briefings pas na de merge van A. De review kan het contract nog veranderen.
+**Stand 16 december 2026:** A is gemerged als `529126b` ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9#pullrequestreview-6368405711)). B is gepubliceerd: MY-346 voor Mycel en DK-801 voor Dreamkit. D begint als beide geleverd zijn.
 
 ## Stap A: wat je bouwt
 

@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- **DKI-4 stap A**, de export in de editor. [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9) wacht op flagship-review.
+Geen claims.
 
 ## Open werk
 
@@ -14,7 +14,7 @@ Tier: de export raakt rechten en projectscheiding.
 
 **Wat is er aan de hand:** een redacteur kan een beeld alleen downloaden en moet het zelf in de mediabibliotheek zetten. De alt-tekst gaat daarbij verloren.
 
-**Goed gedaan:** een redacteur opent de beeldmaker vanuit Media, kiest **Zet in Media** en vindt het beeld met alt-tekst terug in het CMS van het eigen project. Mycel en WordPress gebruiken hetzelfde [berichtcontract](../reference/cms-export.md). Stap A, de export in de editor, ligt in PR #9 ter review. Daarna volgen de CMS-pagina's bij Mycel en Dreamkit en de stagingproef.
+**Goed gedaan:** een redacteur opent de beeldmaker vanuit Media, kiest **Zet in Media** en vindt het beeld met alt-tekst terug in het CMS van het eigen project. Mycel en WordPress gebruiken hetzelfde [berichtcontract](../reference/cms-export.md). De export in de editor is klaar ([PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9)). De CMS-pagina's zijn uitgezet bij Mycel (MY-346) en Dreamkit (DK-801). Daarna volgt de stagingproef (stap D).
 
 **Klaar als:** projectscheiding, alt-tekst, terugweg en gedrag bij uitval zijn op staging bewezen voor beide CMS'en. Dreamkit Docs heeft de gebruikersroute als briefing (DKI-9).
 
@@ -34,8 +34,8 @@ Nog niet starten. Wacht op een geslaagde proef van item 4 en een fotolayout in d
 
 ## Recently done
 
+- 2026-12-16, [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9). DKI-4 stap A, een redacteur kan een beeld met alt-tekst vanuit de editor in Media zetten. Nog niet uitgerold.
 - 2026-12-16, [PR #8](https://github.com/bolsterdigital/dreamkit-image-creator/pull/8). DKI-12 anonieme bezoekers kunnen een lopende aanmelding niet meer wegdrukken. Staging draait op `e2827b0`.
 - 2026-12-16, DKI-3 afgerond. [Gezamenlijke proef](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7761946904) met echte accounts geslaagd, vijf van vijf. Staging blijft besloten draaien voor DKI-4.
 - 2026-12-15, DKI-3 besloten stagingstart geslaagd op `5c316fd`. Probe groen voor drie deelnemers.
 - 2026-12-15, [PR #7](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7). DKI-3 eigen sessie en toegang per project goedgekeurd.
-- 2026-12-15, DKI-5 hostproef geslaagd op `ad8987d`. Daarna opgeruimd. Bewijs staat in het [draaiboek](../reference/staging-host.md#6-opruiming-op-15-december-2026) en bij DKA-87.
