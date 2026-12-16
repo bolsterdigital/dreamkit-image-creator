@@ -2,7 +2,7 @@
 
 Draaiboek voor de besloten stagingversie van DKI-3. De app staat in [Compose](../../deploy/staging/compose.yaml) en vervangt de tijdelijke listener uit de [afgeronde hostproef](staging-host.md). Origin, callback, client en projecten volgen het [routecontract](staging-auth-routes.md). Pas alleen een SHA toe die onafhankelijk door het flagship is goedgekeurd.
 
-De app draait sinds 15 december 2026, 22:48 UTC, besloten op `5c316fd31c1eb1de7a996d7551058805dc177e10`. De [uitkomsten van de start](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7752524120) en van de [gezamenlijke proef](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7761946904) van 16 december staan in PR #7. De app blijft draaien voor de exportproef van DKI-4.
+De app draait sinds 16 december 2026, 07:11 UTC, besloten op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0` ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/8#pullrequestreview-6366382708)). De eerste start was op 15 december op `5c316fd`. De [uitkomsten van de start](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7752524120) en van de [gezamenlijke proef](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7761946904) van 16 december staan in PR #7. De app blijft draaien voor de exportproef van DKI-4.
 
 ## 1. Hoe de toegang werkt
 

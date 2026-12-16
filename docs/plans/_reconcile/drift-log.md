@@ -39,3 +39,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-15 - Merge-housekeeping PR #7 (DKI-3 projecttoegang)
 
 [PR #7](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7) is geregistreerd. Geen open signalen of conflict. Van zes naar zeven merges, onder de auditdrempel. DKI-3 blijft open voor de stagingproef. De grens op aanmeldpogingen staat als voorwaarde bij TODO-item 5.
+
+### 2026-12-16 - Merge-housekeeping PR #8 (DKI-12)
+
+[PR #8](https://github.com/bolsterdigital/dreamkit-image-creator/pull/8) is geregistreerd. Geen open signalen of conflict. Van zeven naar acht merges, onder de auditdrempel. De voorwaarde bij TODO-item 5 is vervallen.
