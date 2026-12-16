@@ -1,22 +1,20 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Uitvoer DKI-12: grens op anonieme aanmeldpogingen, tier flagship-review
+# Review-en-merge PR #8 (DKI-12 aanmeldpogingen), tier flagship-review
 
 ## Stand bij vertrek
 
-16 december 2026, ochtend. DKI-3 is afgerond. De [gezamenlijke proef](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7761946904) met echte accounts slaagde. Geen open PR's en geen claims. `src/`, `deploy/` en de lockfile op `main` zijn gelijk aan de goedgekeurde SHA `5c316fd31c1eb1de7a996d7551058805dc177e10`.
+16 december 2026. [PR #8](https://github.com/bolsterdigital/dreamkit-image-creator/pull/8) staat open op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0`, gebouwd door de workhorse, CI groen. Een lopende aanmelding staat niet meer in het geheugen van de server maar versleuteld in een cookie van de eigen browser. De PR-tekst noemt het bewijs, één afwijking van het voorstel en vijf aandachtspunten.
 
-Staging blijft op die SHA besloten draaien voor DKI-4. De toegang van de deelnemers is ingetrokken. Alleen het account `beheer` werkt nog, voor de probe.
-
-DKI-4 (export naar CMS'en) wacht op twee contracten, zie het doorgeefblok. DKI-12 staat daar los van en is nodig vóór de publieke vrijgave.
+Staging draait besloten op `5c316fd31c1eb1de7a996d7551058805dc177e10` voor DKI-4. Alleen het account `beheer` werkt nog, voor de probe.
 
 ## Opdracht
 
-1. Claim DKI-12 in [TODO.md](TODO.md) en werk op een branch vanaf `main`.
-2. Schrijf eerst de test die het probleem laat zien: een lopende aanmelding sneuvelt na meer dan 10.000 anonieme pogingen. Bouw daarna de oplossing uit het item. Wijk je af van het voorstel, leg de reden in de PR uit.
-3. Werk [§ 1 van het draaiboek](../reference/staging-app.md#1-hoe-de-toegang-werkt) bij als de plek van de aanmeldgegevens verandert. Voor een nieuw geheim geldt eerst de skill `sleutels`.
-4. Draai `npm run verify` en de browserproeven. Open de PR. Niet zelf mergen en niet naar staging brengen.
-5. Overschrijf deze handoff met de review-en-merge-sessie voor die PR, tier `flagship-review`. Neem het doorgeefblok over. Noem daarin dat staging na akkoord de nieuwe SHA krijgt volgens [§ 2 en § 3](../reference/staging-app.md#2-voorbereiden), en dat een instelling wijzigen in Coolify Touch-ID vraagt.
+1. Review PR #8 onafhankelijk op de exacte SHA, met de lens `security`. Lees DKI-12 in [TODO.md](TODO.md). Kijk vooral naar `src/lib/server/session.ts` en naar de afwijking bij de bestemming (aandachtspunt 1 in de PR).
+2. Leg het oordeel met de beoordeelde SHA vast in de PR en noem of die SHA op staging mag.
+3. Merge bij akkoord met groene checks alleen die SHA en doe `merge-housekeeping`. Rond DKI-12 af in TODO.md en haal de voorwaarde uit item 5. Vraag bij bezwaar gericht herstel.
+4. Na akkoord krijgt staging de nieuwe SHA volgens [§ 2 en § 3 van het draaiboek](../reference/staging-app.md#2-voorbereiden). Een instelling wijzigen in Coolify, zoals de SHA, vraagt Touch-ID van Jaap. `deploy/`, `Dockerfile` en de lockfile zijn niet gewijzigd. Werk daarna de draaiende SHA in het draaiboek bij.
+5. Overschrijf deze handoff. Neem het doorgeefblok over. Zijn MY-342 en DK-765 dan nog niet geleverd, dan is er na de uitrol geen startbare opdracht.
 
 ## Doorgeefblok
 

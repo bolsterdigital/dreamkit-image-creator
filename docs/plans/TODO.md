@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- DKI-12, grens op anonieme aanmeldpogingen: MacBook, Claude Code, 2026-12-16.
+- DKI-12, grens op anonieme aanmeldpogingen. [PR #8](https://github.com/bolsterdigital/dreamkit-image-creator/pull/8) wacht op onafhankelijke flagship-review.
 
 ## Open werk
 
