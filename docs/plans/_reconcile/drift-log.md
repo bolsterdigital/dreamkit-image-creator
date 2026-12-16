@@ -6,11 +6,9 @@ Geen.
 
 ## Laatste diepe audit
 
+
+Laatste diepe audit: 2026-12-16 (t/m: ### 2026-12-16 - Merge-housekeeping PR #10 (DKI-4 stap D, bestemmingen))
 Nog geen.
-
-## Nudges-teller
-
-0
 
 ### 2026-12-15 - Merge-housekeeping PR #1 (DKI-1)
 

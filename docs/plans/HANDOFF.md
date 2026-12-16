@@ -1,7 +1,5 @@
 **Rol:** uitvoer
 
-Gedeelde taak: reorg-audit-fd62812fbd9e (reorg-audit) - claim vóór uitvoering
-
 # DKI-4 stap D, uitrol en stagingproef
 
 Uitvoerwerk voor de workhorse. De bestemmingen zijn al door het flagship goedgekeurd.
@@ -29,9 +27,9 @@ Staging draait besloten op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0`, dus nog z
 - Een nieuwe proef met accounts vraagt weer een toegang per deelnemer, zie [§ 2](../reference/staging-app.md#2-voorbereiden). Auth heeft het [script](https://github.com/bolsterdigital/Dreamkit-Auth/blob/main/docs/reports/dka-95/README.md#opnieuw-draaien) om de proef te herhalen.
 - Een aanmelding met een echt account is op de huidige SHA nog niet gedaan. Dat gebeurt bij de stagingproef van DKI-4.
 
-### DKI-9
+### Handleiding voor Docs
 
-Dreamkit Docs vraagt in `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md` om schermnamen en beelden van de werkende pilot. Dat kan pas als de stagingproef van DKI-4 voor beide CMS'en is geslaagd. De briefing blijft tot dan open.
+TODO-item 9 (DKI-9). Start pas als de stagingproef van DKI-4 voor beide CMS'en is geslaagd.
 
 ## Terugkeer-check
 
