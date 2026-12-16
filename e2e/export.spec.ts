@@ -84,6 +84,10 @@ for (const [number, policy] of [
     expect(item!.exportKey).toMatch(/^[0-9a-f-]{36}\.1\.vierkant$/);
     const png = Buffer.from(item!.png, 'base64');
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1080]);
+    const preview = await editor
+      .locator('canvas')
+      .evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
+    expect(preview === 'data:image/png;base64,' + item!.png).toBe(true);
 
     const closed = editor.waitForEvent('close');
     // The window is gone before the click can report back.

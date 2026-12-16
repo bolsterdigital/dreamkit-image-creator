@@ -26,7 +26,7 @@ Publiceer de briefings pas na de merge van A. De review kan het contract nog ver
 1. **Bestemmingen.** Lees `IMAGE_CREATOR_DESTINATIONS`, JSON met per projectsleutel een lijst van `{ name, origin, site? }`. Valideer met zod bij de start: `origin` is exact een origin, `https` (alleen `localhost` mag `http`), en de projectsleutel bestaat in `projects.ts`. Een ongeldige waarde stopt de start met een duidelijke logregel. Ontbreekt de variabele, dan heeft geen project een bestemming. De waarden zijn niet geheim en komen in `deploy/staging/compose.yaml`, zodat de review ze meeneemt. Compose blijft in stap A zonder bestemmingen.
 2. **Levering aan de browser.** Alleen `load` van het project geeft de bestemmingen mee, na `requireProject`. Geen bestemming in de clientbundel.
 3. **Berichten.** Zet de schema's en de controles in een eigen module zonder Svelte, zodat `node --test` ze kan toetsen. Volg de regels voor de beeldmaker uit het contract, inclusief de nieuwe handdruk vóór elke export.
-4. **Bestand.** Gebruik `canvas.toBlob` en maak een `File` met een leesbare naam uit de titel. `title` is de titel van de kaart.
+4. **Bestand.** Maak uit `canvas.toDataURL`, net als de download, een `File` met een leesbare naam uit de titel. Niet met `canvas.toBlob`: Chromium stelt dat uit tot de pagina niets te doen heeft, gemeten een seconde in de browserproeven. `title` is de titel van de kaart.
 5. **Header.** Leg met een test vast dat geen enkel antwoord `Cross-Origin-Opener-Policy` heeft, en zet de reden als comment in `hooks.server.ts`.
 
 De beeldmaker controleert de toekenning niet opnieuw bij de export. Het beeld staat dan al in de browser en is ook te downloaden. Het recht om op te slaan ligt bij het CMS, dat de eigen sessie bij elke upload toetst.

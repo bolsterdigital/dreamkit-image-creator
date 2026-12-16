@@ -80,25 +80,25 @@
     link.click();
   }
 
+  /** The same bytes as the download. Chromium can hold back `toBlob` for seconds until it is idle. */
+  function png() {
+    const bytes = atob(canvas.toDataURL('image/png').split(',')[1]!);
+    return Uint8Array.from(bytes, (byte) => byte.charCodeAt(0));
+  }
+
   async function send() {
     // The button keeps the focus while it is busy, so it is not disabled.
     if (busy || !destination) return;
     busy = true;
     const sent = content;
-    try {
-      const png = await new Promise<Blob>((resolve, reject) =>
-        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No PNG')))),
-      );
-      const outcome = await link.send(destination, {
-        exportKey: exportKey(sent),
-        file: new File([png], fileName(title), { type: 'image/png' }),
-        title: oneLine(title),
-        alt: oneLine(alt),
-      });
-      last = { content: sent, outcome };
-    } finally {
-      busy = false;
-    }
+    const outcome = await link.send(destination, {
+      exportKey: exportKey(sent),
+      file: new File([png()], fileName(title), { type: 'image/png' }),
+      title: oneLine(title),
+      alt: oneLine(alt),
+    });
+    last = { content: sent, outcome };
+    busy = false;
   }
 </script>
 
