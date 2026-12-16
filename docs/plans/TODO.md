@@ -8,21 +8,29 @@ Geen lopende claims.
 
 ## Open werk
 
-### 4. Een gemaakt beeld komt nog niet in het CMS terecht [flagship-review]
-
-Wacht op: MY-342, DK-765
+### 4. Een gemaakt beeld komt nog niet in het CMS terecht [flagship-review] → [bouwbrief](briefs/dki-4-beeld-naar-cms.md)
 
 Tier: de export raakt rechten en projectscheiding.
 
-**Wat is er aan de hand:** een redacteur kan een beeld alleen downloaden en moet het zelf in de mediabibliotheek zetten. De contracten voor beide koppelingen ontbreken nog. MY-342 staat open bij `mycel`, DK-765 staat op de TODO van `dreamkit`.
+**Wat is er aan de hand:** een redacteur kan een beeld alleen downloaden en moet het zelf in de mediabibliotheek zetten. De alt-tekst gaat daarbij verloren.
 
-**Goed gedaan:** een redacteur stuurt een beeld met alt-tekst naar het CMS van het eigen project en komt daar terug bij het nieuwe media-item. Begin met het uploadpad van Mycel, daarna een lichte WordPress-koppeling. Een uitwerksessie schrijft eerst de bouwbrief op basis van beide contracten. Staging [draait besloten](../reference/staging-app.md) en is beschikbaar voor de proef.
+**Goed gedaan:** een redacteur opent de beeldmaker vanuit Media, kiest **Zet in Media** en vindt het beeld met alt-tekst terug in het CMS van het eigen project. Mycel en WordPress gebruiken hetzelfde [berichtcontract](../reference/cms-export.md). Stap A, de export in de editor, is startbaar. Daarna volgen de CMS-pagina's bij Mycel en Dreamkit en de stagingproef.
 
-**Klaar als:** projectscheiding, alt-tekst, terugweg en gedrag bij uitval zijn op staging bewezen. Dreamkit Docs heeft de gebruikersroute als briefing (DKI-9).
+**Klaar als:** projectscheiding, alt-tekst, terugweg en gedrag bij uitval zijn op staging bewezen voor beide CMS'en. Dreamkit Docs heeft de gebruikersroute als briefing (DKI-9).
 
 ### 5. Bereid staging en livegang voor [workhorse]
 
 Leg domein, Coolify, backup/herstel, secrets en Plausible vast volgens het integratieoverzicht. De [hostproef](../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026) en de loginproef (DKI-3) zijn geslaagd. De publieke vrijgave volgt na de exportproeven (item 4).
+
+### 13. Een Mycel-redacteur moet het CMS uit om een beeld te maken [workhorse]
+
+Nog niet starten. Wacht op een geslaagde proef van item 4 en een fotolayout in de editor.
+
+**Wat is er aan de hand:** DKI-4 opent de beeldmaker in een tweede venster. Het [productplan](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creation-kit) wil dat de redacteur in Mycel blijft en een foto uit de eigen bibliotheek kiest. Nu vraagt het ook een rol in Dreamkit ID per redacteur.
+
+**Goed gedaan:** de editor is een gedeeld pakket dat in de Mycel-pagina onder Media draait, met de huisstijl en foto's van de site. Het pakket heeft een licentie die bij AGPL past, kent de lettertypen uit de Mycel-catalogus en werkt binnen het beveiligingsbeleid van het beheer. De eisen staan in het [Mycel-contract](https://github.com/bolsterdigital/mycel-planning/blob/5bee4add2f93c18608b81358816e24fc5a61ad5a/reference/beeldmaker-contract.md).
+
+**Klaar als:** er ligt een bouwbrief met gekozen licentie en pakketgrens, op basis van wat redacteuren in de proef van item 4 hinderde.
 
 ## Recently done
 
