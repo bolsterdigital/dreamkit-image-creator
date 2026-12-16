@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen claims.
+- DKI-3, afronding van de gezamenlijke proef: MacBook, Claude Code, 2026-12-16.
 
 ## Open werk
 
