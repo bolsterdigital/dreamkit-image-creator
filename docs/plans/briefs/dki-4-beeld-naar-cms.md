@@ -19,7 +19,7 @@ Een redacteur klikt in Media op de knop voor een nieuw beeld, maakt het in de be
 | C    | Mycel, Dreamkit | Ieder de eigen CMS-pagina, met de exacte origin en twee proefsites terug aan Image Creator.                   | bij de ontvanger  |
 | D    | Image Creator   | De bestemmingen in Compose, een stagingstart en de [stagingproef](#stagingproef). Eerst Mycel, dan WordPress. | `flagship-review` |
 
-**Stand 16 december 2026:** A is gemerged als `529126b` ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9#pullrequestreview-6368405711)). B is gepubliceerd: MY-346 voor Mycel en DK-801 voor Dreamkit. D begint als beide geleverd zijn.
+**Stand 16 december 2026:** A is gemerged als `529126b` ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9#pullrequestreview-6368405711)). B is gepubliceerd: MY-346 voor Mycel en DK-801 voor Dreamkit. MY-346 is geleverd, dus D begint met Mycel. Het WordPress-deel van D begint zodra `dreamkit` de origins van de twee proefsites terugstuurt, niet pas als DK-801 gesloten is.
 
 ## Stap A: wat je bouwt
 

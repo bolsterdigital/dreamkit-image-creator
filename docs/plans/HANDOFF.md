@@ -1,24 +1,30 @@
 **Rol:** uitvoer
 
-# DKI-4 stap D, bestemmingen in Compose en de stagingproef, tier flagship-review
-
-Wacht op: MY-346, DK-801
+# DKI-4 stap D voor Mycel, bestemmingen in Compose en de stagingproef, tier flagship-review
 
 ## Stand bij vertrek
 
-16 december 2026. [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9) is na [flagship-review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9#pullrequestreview-6368405711) gemerged als `529126bb7275112a7d7663be07e004fe92cf7eff`. De editor kan een beeld aan een CMS-pagina geven. De pagina's zelf zijn uitgezet bij `mycel` (MY-346) en `dreamkit` (DK-801). Beide sturen een briefing terug met origin, twee proefsites, proefaccounts en SHA.
+16 december 2026. [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9) is na [flagship-review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9#pullrequestreview-6368405711) gemerged als `529126bb7275112a7d7663be07e004fe92cf7eff`. De editor kan een beeld aan een CMS-pagina geven.
 
-Staging draait besloten op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0`, dus nog zonder de export. Er is nu geen onafhankelijk werk dat alvast kan.
+Mycel is klaar (MY-346, geleverd). Adres, twee proefsites, uitnodigingen en SHA staan in briefing DKI-14, `dreamkit-image-creator--from--mycel--2026-12-16.md` in `_meta`. WordPress volgt apart, zie het doorgeefblok.
+
+Staging draait besloten op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0`, dus nog zonder de export.
 
 ## Opdracht
 
-1. Controleer beide sleutels met `~/.claude/bin/briefing-status MY-346` en `DK-801`. Niet geleverd: niet beginnen. Wel geleverd: lees het bewijs en de briefings die zij terugstuurden.
-2. Zet de bestemmingen van `pilot-atelier` en `pilot-collectie` in `deploy/staging/compose.yaml` als `IMAGE_CREATOR_DESTINATIONS`, met de exacte origins uit die briefings. Open één PR. Hij bepaalt waar een beeld heen mag, dus een onafhankelijke flagship-sessie reviewt en merget.
-3. Na die merge: rol de gemergde SHA uit volgens het [draaiboek](../reference/staging-app.md), vraag Auth om proefaccounts en doe de [stagingproef](briefs/dki-4-beeld-naar-cms.md#stagingproef). Eerst Mycel, dan WordPress. Let bij het aanmelden op de loginpagina's met wachtwoord en tweede factor: alleen de eerste loginpagina is al gecontroleerd op de header die de vensters scheidt.
-4. Geslaagd: lever Dreamkit Docs de schermnamen en beelden (DKI-9) en rond DKI-4 af.
+1. Lees DKI-14 en claim item 4 in de [TODO](TODO.md).
+2. Zet de twee Mycel-bestemmingen in `deploy/staging/compose.yaml` als `IMAGE_CREATOR_DESTINATIONS`, met `name`, `origin` en `site` exact uit DKI-14. Werk de regel over bestemmingen in het [draaiboek](../reference/staging-app.md#1-hoe-de-toegang-werkt) bij. Open één PR. Hij bepaalt waar een beeld heen mag, dus een onafhankelijke flagship-sessie reviewt en merget.
+3. Na die merge: rol de gemergde SHA uit volgens het [draaiboek](../reference/staging-app.md) en vraag Auth om de proefaccounts, met precies de adressen uit DKI-14. Doe daarna de Mycel-rijen van de [stagingproef](briefs/dki-4-beeld-naar-cms.md#stagingproef). Let bij het aanmelden op de loginpagina's met wachtwoord en tweede factor: alleen de eerste loginpagina is al gecontroleerd op de header die de vensters scheidt.
+4. Geslaagd: sluit DKI-14 met bewijs. DKI-4 blijft open tot de WordPress-proef ook geslaagd is.
 5. Overschrijf deze handoff bij overdracht en neem het doorgeefblok over. Na stap 2 is dat de review-en-merge van de PR.
 
 ## Doorgeefblok
+
+### DKI-4 stap D voor WordPress
+
+- Zelfde route als hierboven: de WordPress-bestemmingen in een eigen Compose-PR (`flagship-review`), uitrol, en de WordPress-rijen van de stagingproef. Daarna is DKI-4 klaar en volgt DKI-9.
+- Wacht op: de terugbriefing van `dreamkit` met de origins van twee proefsites, vrij zodra `~/.claude/bin/meta briefings.sh open dreamkit-image-creator` haar toont.
+- Wacht niet tot DK-801 zelf gesloten is. `dreamkit` sluit die pas na onze stagingproef, dus `briefing-status DK-801` blijft tot dan "niet geleverd". De code staat in [PR #774](https://github.com/bolsterdigital/dreamkit/pull/774), die op flagship-review wacht.
 
 ### Beheer van de host
 
@@ -29,7 +35,7 @@ Staging draait besloten op `e2827b0aefe5d98164d2c65a401ebb8e56b6aac0`, dus nog z
 
 ### DKI-9
 
-Dreamkit Docs vraagt in `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md` om schermnamen en beelden van de werkende pilot. Dat kan pas na de stagingproef van DKI-4. De briefing blijft tot dan open.
+Dreamkit Docs vraagt in `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md` om schermnamen en beelden van de werkende pilot. Dat kan pas als de stagingproef van DKI-4 voor beide CMS'en is geslaagd. De briefing blijft tot dan open.
 
 ## Terugkeer-check
 

@@ -14,7 +14,7 @@ Tier: de export raakt rechten en projectscheiding.
 
 **Wat is er aan de hand:** een redacteur kan een beeld alleen downloaden en moet het zelf in de mediabibliotheek zetten. De alt-tekst gaat daarbij verloren.
 
-**Goed gedaan:** een redacteur opent de beeldmaker vanuit Media, kiest **Zet in Media** en vindt het beeld met alt-tekst terug in het CMS van het eigen project. Mycel en WordPress gebruiken hetzelfde [berichtcontract](../reference/cms-export.md). De export in de editor is klaar ([PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9)). De CMS-pagina's zijn uitgezet bij Mycel (MY-346) en Dreamkit (DK-801). Daarna volgt de stagingproef (stap D).
+**Goed gedaan:** een redacteur opent de beeldmaker vanuit Media, kiest **Zet in Media** en vindt het beeld met alt-tekst terug in het CMS van het eigen project. Mycel en WordPress gebruiken hetzelfde [berichtcontract](../reference/cms-export.md). De export in de editor is klaar ([PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9)). De CMS-pagina in Mycel is klaar (MY-346), dus de stagingproef (stap D) kan daar beginnen. De WordPress-pagina (DK-801) is gebouwd en volgt zodra `dreamkit` de proefsites meldt.
 
 **Klaar als:** projectscheiding, alt-tekst, terugweg en gedrag bij uitval zijn op staging bewezen voor beide CMS'en. Dreamkit Docs heeft de gebruikersroute als briefing (DKI-9).
 
