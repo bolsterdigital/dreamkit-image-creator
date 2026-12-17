@@ -5,7 +5,7 @@ Een project kan meerdere profielen hebben, bijvoorbeeld de organisatiehuisstijl 
 ## Bron, opslag en consumptie
 
 - **Bron** is waar een beheerder corrigeert. Een Mycel-site kan haar effectieve thema en logo leveren via een adapter. Een oudere WordPress-site kan uit Wings-tokens en het ingestelde logo worden geïmporteerd. Directus kan een beheerde collectie leveren. Voor een project zonder geschikte CMS-bron kan een bevoegde beheerder in Dreamkit een profiel invullen of importeren.
-- **Opslag** is een kleine profielcatalogus. Begin als afgebakende module van de beeldmaker, met Postgres voor projectkoppelingen, bronverwijzingen en onveranderlijke profielrevisies, en objectopslag voor gelicentieerde fonts en logo’s. Dit is de voorgestelde productieopzet. In de scaffold leven alleen synthetische fixtures.
+- **Opslag** is een kleine profielcatalogus. Begin als afgebakende module van de beeldmaker, met Postgres voor projectkoppelingen, bronverwijzingen en onveranderlijke profielrevisies, en objectopslag voor gelicentieerde fonts en logo’s. Dit is de voorgestelde productieopzet. Item 17 bouwde de catalogus in Postgres, met eigen lettertypen voorlopig ook daarin; zie [Catalogus in de beeldmaker](#catalogus-in-de-beeldmaker-item-17).
 - **Portaal** biedt een ingang om bron, project en profiel te beheren. Projecttoegang en producttoegang volgen het afgesproken Portal/Dreamkit ID-contract. De bronconnector en profielcatalogus blijven los van de Portal-database.
 - **Editors** kiezen een gepubliceerd profiel en bewaren ID én revisie bij elk ontwerp. Dezelfde snapshot en dezelfde font- en logobestanden blijven beschikbaar binnen de bewaartermijn. Een bronwijziging maakt een nieuwe revisie. Bestaand werk kan die versie bewust overnemen.
 - **Bronwissel** is een expliciete beheerhandeling. Gebruik een voorbeeldweergave en een vergelijk vóór publiceren. Bij uitval van een gekoppelde bron blijft de laatste geldige revisie beschikbaar. Een import mag geen stille wijzigingen in commerciële fonts, kleuren of logo’s introduceren.
@@ -15,6 +15,47 @@ Een project kan meerdere profielen hebben, bijvoorbeeld de organisatiehuisstijl 
 De voorlopige versie `dreamkit.brand-profile/draft-1` is uitvoerbaar in `src/lib/brand/profile.ts`. Ze bevat profiel-ID en revisie, voor- en achtergrondparen, een titel- en bodyfont en een optioneel logo. Een font verwijst naar de gedeelde catalogus of een beheerd bestand. Assets verwijzen naar een ID en inhoudshash. De applicatie moet nog afdwingen dat de ingelogde gebruiker toegang heeft, dat alle bestanden bij hetzelfde project horen en dat de rechten gebruik voor het bedoelde medium toelaten. Een leesbare kleurencombinatie en geldige fontgewichten worden bij het publiceren van een profiel getoetst.
 
 De profielcatalogus houdt bron, bevoegdheden en syncstatus server-side. Een gepubliceerd profiel bevat geen credentials, download-URL’s met tokens of templates. Ieder product vertaalt de gedeelde rollen naar eigen vormen. Slideovergangen, ondertitelposities en websitehoeken blijven productinstellingen. Voeg een veld pas toe aan de gedeelde kern als meerdere toepassingen het nodig hebben. Beproef compatibiliteit met Dreamkit Slides/Deckyard en de bedoelde video-editor vóór de eerste stabiele contractversie.
+
+## Catalogus in de beeldmaker (item 17)
+
+Sinds item 17 staan de profielen niet meer als vaste bestanden in de code maar in Postgres, en beheert een beheerder ze in de beeldmaker zelf (schermen in [Schermnamen en labels](schermnamen.md#huisstijlbeheer)). Code: `src/lib/server/brands.ts`, schema in `src/lib/server/db/migrations.ts`.
+
+- **Tabellen.** `brand_profiles` (ID, project, volgorde, archief), `brand_profile_drafts` (het concept met een versienummer tegen gelijktijdig opslaan), `brand_profile_revisions` (elke gepubliceerde revisie als volledig draft-1-document, met tijd en naam van wie publiceerde) en `brand_fonts` (eigen lettertypen). Revisies en lettertypen veranderen nooit: een trigger weigert `UPDATE` en `DELETE`.
+- **Publiceren** toetst het schema, het contrast van elk kleurpaar (minimaal 4,5:1), of elk gewicht in de catalogus of als eigen bestand bestaat en of het lettertype bij het project hoort. Een revisie zonder wijziging wordt geweigerd. Een open editor houdt de revisie die hij laadde.
+- **Geen logo** in deze versie; dat komt met de fotolayout van item 18. Een document met `logo` wordt bij publiceren geweigerd.
+
+### Open lettertypen
+
+De catalogus heeft de dertien families uit Mycel (`FONT_KEYS`, met dezelfde sleutels en gewichten) plus Bricolage Grotesque en Funnel Sans voor Dreamkit zelf. De bestanden komen uit Fontsource, Latin-subset als WOFF2, en zitten in de app; de editor laadt alleen wat een gepubliceerd profiel gebruikt. Alle families staan onder de SIL Open Font License 1.1, die gebruik in beelden zonder voorwaarden toestaat.
+
+| Sleutel               | Familie             | Gewichten               | Pakket                                     |
+| --------------------- | ------------------- | ----------------------- | ------------------------------------------ |
+| `inter`               | Inter               | 100–900                 | `@fontsource-variable/inter`               |
+| `mycel-serif`         | Source Serif 4      | 200–900                 | `@fontsource-variable/source-serif-4`      |
+| `open-sans`           | Open Sans           | 300–800                 | `@fontsource-variable/open-sans`           |
+| `rubik`               | Rubik               | 300–900                 | `@fontsource-variable/rubik`               |
+| `roboto`              | Roboto              | 100–900                 | `@fontsource-variable/roboto`              |
+| `raleway`             | Raleway             | 100–900                 | `@fontsource-variable/raleway`             |
+| `work-sans`           | Work Sans           | 100–900                 | `@fontsource-variable/work-sans`           |
+| `poppins`             | Poppins             | 400, 500, 600, 700, 800 | `@fontsource/poppins`                      |
+| `quicksand`           | Quicksand           | 300–700                 | `@fontsource-variable/quicksand`           |
+| `gabarito`            | Gabarito            | 400–900                 | `@fontsource-variable/gabarito`            |
+| `source-sans-3`       | Source Sans 3       | 200–900                 | `@fontsource-variable/source-sans-3`       |
+| `zilla-slab`          | Zilla Slab          | 400, 500, 600, 700      | `@fontsource/zilla-slab`                   |
+| `vesper-libre`        | Vesper Libre        | 400, 500, 700           | `@fontsource/vesper-libre`                 |
+| `bricolage-grotesque` | Bricolage Grotesque | 200–800                 | `@fontsource-variable/bricolage-grotesque` |
+| `funnel-sans`         | Funnel Sans         | 300–800                 | `@fontsource-variable/funnel-sans`         |
+
+Een bereik betekent elk honderdtal daartussen. Een nieuwe familie vraagt een pakket, een regel in `src/lib/brand/fonts.ts` en `src/lib/brand/font-files.ts`, en een controle van de licentie.
+
+### Eigen lettertypen
+
+Een beheerder uploadt per project een eigen lettertypebestand: WOFF2, WOFF, TTF of OTF, hooguit 2 MB, één bestand per familie en gewicht. Het formaat wordt op de eerste bytes herkend, niet op naam of MIME-type. Bij elk bestand staan een verplichte licentietekst en de bevestiging dat de licentie gebruik in gedownloade en gedeelde beelden toestaat, met datum en naam van de uploader.
+
+- **Opslag.** De bytes staan in Postgres (`bytea`), niet in objectopslag zoals hierboven voorgesteld: bij hooguit 2 MB per bestand en een handvol bestanden per project is een tweede opslag de moeite niet waard, en zo zit alles in één dump. Herzie dat als er logo's of foto's bij komen.
+- **In het profiel** wordt een eigen lettertype `face: { kind: 'asset', asset: { id, sha256 } }`, met `font-<16 hex>` als ID. De familienaam in het profiel is wat de beheerder invulde; de editor laadt het bestand onder een eigen CSS-naam (`dk-font-<id>`), zodat twee bestanden met dezelfde interne naam elkaar niet vervangen.
+- **Levering.** `GET /projects/<project>/fonts/<id>` geeft het bestand alleen aan wie dat project mag openen, als bijlage en met een CSP die niets toestaat. De editor controleert de SHA-256 voordat hij het bestand gebruikt.
+- **Onveranderlijk.** Een bestand vervangen of verwijderen kan in deze versie niet; een nieuwe versie krijgt een andere naam of een ander gewicht. Een verwijderfunctie (alleen als geen revisie het gebruikt) is vervolgwerk.
 
 ## Voorbeeld zonder Dreamkit- of Mycel-site
 
