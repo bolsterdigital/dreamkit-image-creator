@@ -4,6 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
+- Item 17, mbp, sinds 2026-12-17: bouw volgens de bouwbrief, met eigen fontbestanden erbij (Jaap, keuze 1).
 - Item 9, mbp, sinds 2026-12-17: het script is gemerged met [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13). De run wacht op de uitnodigingen van `mycel` (MY-355, na MY-353).
 
 ## Open werk
