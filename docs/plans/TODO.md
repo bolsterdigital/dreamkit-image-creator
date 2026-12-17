@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 17, mbp, sinds 2026-12-17: bouw volgens de bouwbrief, met eigen fontbestanden erbij (Jaap, keuze 1).
+- Item 17, mbp, sinds 2026-12-17: gebouwd in [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14), wacht op flagship-review. Uitrol en stagingproef wachten op DKA-108, project `dreamkit` op DKA-109.
 - Item 9, mbp, sinds 2026-12-17: het script is gemerged met [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13). De run wacht op de uitnodigingen van `mycel` (MY-355, na MY-353).
 
 ## Open werk
@@ -25,13 +25,13 @@ Voor een eerste echte organisatie is ook item 17 nodig.
 
 **Wat is er aan de hand:** staging zit achter een extra wachtwoord en kent alleen twee synthetische projecten. Er is geen productieadres, geen productieclient bij Dreamkit ID en geen meting van gebruik. De [hostproef](../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026) en de loginproef (DKI-3) zijn geslaagd, dus de techniek staat de livegang niet in de weg.
 
-**Goed gedaan:** een draaiboek voor productie, naast dat voor [staging](../reference/staging-app.md), met domein, Coolify-app, eigen client en callback, geheimen, Plausible, meldingen en terugweg. Back-ups horen erin zodra de app iets bewaart; nu bewaart zij niets. Volg de skill `livegang` en [stap 5 van de uitrolvolgorde](../reference/integrations.md#uitrolvolgorde).
+**Goed gedaan:** een draaiboek voor productie, naast dat voor [staging](../reference/staging-app.md), met domein, Coolify-app, eigen client en callback, geheimen, Plausible, meldingen en terugweg. Back-ups horen erin: sinds item 17 bewaart de app de huisstijlcatalogus en eigen lettertypen in Postgres ([stagingdraaiboek § 7](../reference/staging-app.md#7-database-eerste-vulling-back-up-en-terugzetten)). Volg de skill `livegang` en [stap 5 van de uitrolvolgorde](../reference/integrations.md#uitrolvolgorde).
 
 **Klaar als:** het draaiboek is uitgevoerd, de probe is groen op het productieadres, en een echte redacteur heeft zich daar aangemeld en een beeld gedownload.
 
 ### 17. Een echte organisatie kan haar huisstijl nog niet in de beeldmaker krijgen [flagship-review]
 
-Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Gaat vóór item 18 (Jaap, 17 december). Bouwbrief: [item-17-huisstijl.md](briefs/item-17-huisstijl.md). Vier keuzes met advies staan in Dash ([Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes)); de brief volgt het advies. Dreamkit Auth levert de beheerrol voor de stagingproef (DKA-108).
+Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Gaat vóór item 18 (Jaap, 17 december). Bouwbrief: [item-17-huisstijl.md](briefs/item-17-huisstijl.md). Jaap koos in Dash ([Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes)) het advies, plus eigen fontbestanden met licentie. Dreamkit Auth levert de beheerrol voor de stagingproef (DKA-108) en het project `dreamkit` met Jaap als beheerder (DKA-109).
 
 **Wat is er aan de hand:** de drie huisstijlen staan als fictieve bestanden in de code (`fixtures/brands/`, `src/lib/server/projects.ts`). Een nieuwe organisatie of een andere kleur vraagt nu een codewijziging en een uitrol. Het [huisstijlcontract](../reference/brand-profile.md) beschrijft een catalogus met bronnen en vaste revisies, maar die is niet gebouwd.
 
