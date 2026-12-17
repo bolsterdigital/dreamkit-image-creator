@@ -1,6 +1,7 @@
 <script lang="ts">
-  import '@fontsource/raleway/latin-700.css';
-  import { onMount, untrack } from 'svelte';
+  import { onMount } from 'svelte';
+  import { loadFonts } from '#lib/brand/load-fonts.ts';
+  import type { DraftBrandProfile } from '#lib/brand/profile.ts';
   import { render, side } from '#lib/card.ts';
   import {
     altText,
@@ -14,9 +15,18 @@
   } from '#lib/cms.ts';
   import { nl } from '#lib/i18n/nl.ts';
 
-  let { data, params } = $props();
-  // The server sends only this project's profiles, and always at least one.
-  const { name, profiles, destinations } = untrack(() => data);
+  let {
+    projectKey,
+    profiles,
+    destinations,
+  }: {
+    projectKey: string;
+    /** Only this project's published profiles, and at least one. */
+    profiles: [DraftBrandProfile, ...DraftBrandProfile[]];
+    destinations: Destination[];
+  } = $props();
+  // An open editor keeps the revisions it loaded; a new one shows after a reload.
+  // svelte-ignore state_referenced_locally
   let profile = $state.raw(profiles[0]);
   let title = $state('Geef de buurt meer groen');
   let caption = $state('Plant mee op zaterdag 12 juni');
@@ -54,18 +64,21 @@
   onMount(() => {
     if (!window.opener || !destinations.length) return;
     exportKey = createExportKeys(crypto.randomUUID());
-    link = createLink(window, window.opener, params.projectKey, destinations);
+    link = createLink(window, window.opener, projectKey, destinations);
     return link.connect((found) => (destination = found));
   });
 
   onMount(() => {
-    const fonts = profiles.flatMap((p) => Object.values(p.typography));
-    Promise.all(fonts.map((f) => document.fonts.load(`${f.weight} 48px "${f.family}"`)))
+    // Only the families and weights these profiles name.
+    loadFonts(
+      projectKey,
+      profiles.flatMap((p) => Object.values(p.typography)),
+    )
       .then(() => {
         ready = true;
       })
       .catch(() => {
-        error = 'De lettertypen laden niet. Vernieuw de pagina.';
+        error = nl.brand.edit.fontsFailed;
       });
   });
 
@@ -102,10 +115,8 @@
   }
 </script>
 
-<svelte:head><title>{name} · {nl.title}</title></svelte:head>
 <main>
   <section>
-    <p class="project">{name}</p>
     <h1>Maak een socialkaart</h1>
     <label>
       Titel<textarea rows="3" maxlength="240" disabled={busy} bind:value={title}></textarea>
@@ -179,7 +190,7 @@
     gap: 5vw;
     max-width: 72rem;
     width: 90%;
-    margin: 5vw auto;
+    margin: 1.5rem auto 5vw;
   }
   h1 {
     font-size: clamp(1.7rem, 3vw, 2.4rem);
@@ -300,11 +311,6 @@
   .choice:has(:focus-visible) {
     outline: 3px solid #11728d;
     outline-offset: 3px;
-  }
-  .project {
-    margin: 0 0 0.35rem;
-    color: #555567;
-    font-weight: 700;
   }
   [role='status'] {
     color: #a12520;
