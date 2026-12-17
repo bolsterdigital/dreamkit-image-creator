@@ -51,3 +51,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-17 - Merge-housekeeping PR #11 (DKI-4 stagingproef)
 
 [PR #11](https://github.com/bolsterdigital/dreamkit-image-creator/pull/11) is geregistreerd en DKI-4 is afgerond. Geen open signalen of conflict. Eerste merge sinds de audit van 16 december, onder de auditdrempel. Restpunten van het proefscript staan bij item 9.
+
+### 2026-12-17 - Merge-housekeeping PR #12 (item 16, bestemming beeldproef weg)
+
+[PR #12](https://github.com/bolsterdigital/dreamkit-image-creator/pull/12) is geregistreerd en uitgerold. Geen open signalen of conflict. Tweede merge sinds de audit van 16 december, onder de auditdrempel. Geen restwerk.

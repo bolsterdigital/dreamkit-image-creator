@@ -1,26 +1,25 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Review-en-merge PR #12, tier flagship-review
+# Uitvoer item 9, beelden en schermnamen voor de handleiding (DKI-9), tier workhorse
 
-Review [PR #12](https://github.com/bolsterdigital/dreamkit-image-creator/pull/12) (item 16) als onafhankelijke flagship-sessie, merge bij akkoord en rol uit. Dreamkit wacht hierop om de tijdelijke site te verwijderen (DK-832).
+Uitvoerwerk op de MacBook, met Jaap erbij voor één Touch-ID. Dreamkit Docs wacht hierop om de handleiding voor redacteuren te schrijven.
 
 ## Stand bij vertrek
 
-17 december 2026. PR #12 haalt `beeldproef` uit `IMAGE_CREATOR_DESTINATIONS` en laat het proefscript met één WordPress-site werken. Head-SHA bij openen: `d47ba94`. De uitvoerder controleerde `grep`, `docker compose config` met `readDestinations` (drie bestemmingen), `npm run verify` en `node e2e/staging/run.ts --rehearse` (vijf stappen geslaagd, `alleen-download` voor beide projecten). De repetitie zette drie proefbeelden in Media van `wortelschot`. Staging draait nog `6afed2a9`.
+17 december 2026. PR #12 is gemerged en uitgerold: staging draait sinds 10:26 UTC `d47ba943fd0c4ee79909c051c5f9e6f3249bf600` en de probe slaagt. Bestemmingen: `proefatelier` en `proefcollectie` op Mycel, `wortelschot` op WordPress. Op de host heeft alleen `beheer` toegang. Er zijn geen proefaccounts in Dreamkit ID. De vorige Mycel-uitnodigingen zijn gebruikt, en Mycel ruimt de oude proefgebruikers op (MY-353).
 
 ## Opdracht
 
-1. Review de diff tegen item 16 in `TODO.md` en § 1 van het [draaiboek](../reference/staging-app.md). Let op: alleen de origin van `beeldproef` mag eruit, en de JSON moet geldig blijven. Herhaal zelf wat je nodig hebt van de controles in de PR-body.
-2. Leg het oordeel met de beoordeelde head-SHA vast als PR-review. Bij akkoord en groene checks: merge alleen die SHA (`gh pr merge 12 --merge --match-head-commit <sha>`) en draai daarna `merge-housekeeping`.
-3. Rol uit volgens het draaiboek, § 2 stap 3 tot en met § 3. Zet in Coolify de goedgekeurde head-SHA, zoals bij PR #10 (staging draait de head-SHA `6afed2a9`, niet de merge-commit). Controleer vooraf dat `git diff <sha> origin/main -- deploy/` leeg is, en na de start dat `docker-compose.yaml` in de appmap op de host geen `beeldproef` meer noemt.
-4. Draai de probe: `node scripts/staging.ts <sha>`, met de toegang uit `~/.local/state/dki-3-staging/beheer.toegang`. Exitcode 1 betekent stoppen en herstellen volgens § 5.
-5. Controleer dat `grep beeldproef deploy/staging/compose.yaml` op `main` niets geeft. Werk de stand in het draaiboek bij (SHA, tijd, review), zet item 16 in `done/register.md` en maak het claimbord vrij.
-6. Zet een `note` met de SHA en de uitroltijd op DK-832, zodat Dreamkit de site kan verwijderen: `~/.claude/bin/meta briefings.sh note dreamkit--from--dreamkit-image-creator--2026-12-17.md --text "…"`.
-7. Overschrijf deze handoff met de volgende opdracht uit het doorgeefblok, en neem het doorgeefblok over.
+1. Claim item 9 in `TODO.md`. Lees DKI-9 (`dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`, geadopteerd, in `_meta/briefings/done/2026-12/`).
+2. Vraag `mycel` met een briefing om twee nieuwe uitnodigingen met de rol Auteur, pas na het opruimen uit MY-353: `jaapstronks+proef-beeldmaker-atelier@bureaubolster.nl` op `proefatelier` en `jaapstronks+proef-beeldmaker-collectie@bureaubolster.nl` op `proefcollectie`. Een uitnodiging werkt voor één account.
+3. Doe intussen wat zonder accounts kan: een script dat de beelden maakt, op basis van `e2e/staging/`, met de restpunten die bij item 9 staan. Oefen met `--rehearse`; dat zet wel proefbeelden in Media van `wortelschot`. Verzamel de schermnamen en labels uit de code.
+4. Zijn de uitnodigingen er, maak dan `deelnemer-a` en `deelnemer-b` op de host ([draaiboek § 2](../reference/staging-app.md#2-voorbereiden)) en draai het script één keer onder `image-creator-proefaccounts.py run --` van Auth. Gebruik voor WordPress `wortelschot` met `~/.local/state/dk801-proef/wortelschot-redacteur.toegang`. Leg per beeld versie, route, rol en stap vast. Haal daarna beide deelnemers van de host en controleer dat hun oude toegang `401` geeft.
+5. De tegel in Portal staat alleen op productie en alleen voor wie de rol heeft. Lukt een beeld daarvan niet met de proefaccounts, meld dat dan aan Docs en maak geen Portal-gebruikers.
+6. Lever aan `dreamkit-docs` met een briefing. Meld daarin dat het beheer van de huisstijl nog niet bestaat (item 17). Registreer het bewijs op DKI-9 pas als het aan de criteria voldoet. Daarna mag Dreamkit het account op `wortelschot` verwijderen (DK-832).
+7. Open een PR voor de wijzigingen in de repo. Overschrijf deze handoff met de review-en-merge-sessie voor die PR, tier `workhorse`, en neem het doorgeefblok over.
 
 ## Doorgeefblok
 
-- **Item 9** [workhorse], startbaar (DKI-9). Voor de beelden van de redacteursroute zijn nieuwe accounts via het commando van Auth nodig (één Touch-ID), twee nieuwe Mycel-uitnodigingen voor dezelfde adressen (aanvragen bij `mycel`) en nieuwe deelnemerstoegang op de host (draaiboek § 2: stop en start met zes seconden ertussen, daarna oude toegang `401`). Gebruik voor WordPress `wortelschot`. Het account daar blijft staan tot DKI-9 geleverd is (afspraak in DK-832). De restpunten van het proefscript staan bij het item.
 - **Items 17 en 18.** Eerst een bouwbrief. Overleg met Jaap welke van de twee voorgaat: eigen huisstijl (17) of fotolayout (18).
 
 ### Beheer van de host

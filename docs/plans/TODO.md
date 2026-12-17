@@ -4,25 +4,13 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 16, [PR #12](https://github.com/bolsterdigital/dreamkit-image-creator/pull/12) wacht op flagship-review, daarna uitrol en `note` op DK-832.
+Vrij.
 
 ## Open werk
 
-### 16. Een opgeruimde proefsite blijft geregistreerd als plek waar een beeld heen mag [flagship-review]
-
-PR #12 wacht op flagship-review. Zet na de uitrol een `note` met de SHA op DK-832 (`dreamkit--from--dreamkit-image-creator--2026-12-17.md`). Pas dan verwijdert Dreamkit de site.
-
-Tier: de bestemmingen bepalen waar een beeld heen mag.
-
-**Wat is er aan de hand:** `beeldproef.staging.dreamkit.eu` is een tijdelijke WordPress-site. Dreamkit verwijdert hem na de proef (DK-819), maar de origin staat dan nog bij `pilot-atelier` in `deploy/staging/compose.yaml`. Komt er later iets anders op die naam, dan mag een beeld daarheen.
-
-**Goed gedaan:** Compose noemt alleen sites die bestaan. De bestemming gaat eruit en is uitgerold voordat Dreamkit de site verwijdert, of `pilot-atelier` krijgt een blijvende WordPress-site. Het proefscript `e2e/staging/run.ts` verwacht nu nog beide WordPress-sites en gaat mee in dezelfde PR.
-
-**Klaar als:** `grep beeldproef deploy/staging/compose.yaml` niets geeft en staging op die versie draait.
-
 ### 9. Dreamkit Docs kan de handleiding voor de beeldmaker nog niet schrijven [workhorse]
 
-Startbaar. Briefing DKI-9: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`. Voor de beelden zijn nodig: nieuwe accounts via het commando van Auth (één Touch-ID), twee nieuwe uitnodigingen van `mycel` voor dezelfde adressen, en nieuwe deelnemerstoegang op de host ([draaiboek § 2](../reference/staging-app.md#2-voorbereiden)). Gebruik voor WordPress `wortelschot`, want `beeldproef` verdwijnt na item 16.
+Startbaar. Briefing DKI-9: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`. Voor de beelden zijn nodig: nieuwe accounts via het commando van Auth (één Touch-ID), twee nieuwe uitnodigingen van `mycel` voor dezelfde adressen, en nieuwe deelnemerstoegang op de host ([draaiboek § 2](../reference/staging-app.md#2-voorbereiden)). Gebruik voor WordPress `wortelschot`, want `beeldproef` is geen bestemming meer en wordt verwijderd (DK-832).
 
 **Wat is er aan de hand:** Docs heeft twee helpadressen gereserveerd, een voor de redacteur en een voor de beheerder van de huisstijl. Zonder schermnamen en beelden van de werkende pilot blijven die pagina's leeg, en de beeldmaker linkt er nog niet heen.
 
@@ -74,8 +62,8 @@ Nog niet starten. Wacht op de fotolayout van item 18.
 
 ## Recently done
 
+- 2026-12-17, item 16, [PR #12](https://github.com/bolsterdigital/dreamkit-image-creator/pull/12) uitgerold. Een beeld kan niet meer naar de tijdelijke proefsite `beeldproef`. Staging draait `d47ba94`.
 - 2026-12-17, DKI-4 afgerond, [PR #11](https://github.com/bolsterdigital/dreamkit-image-creator/pull/11). Een redacteur zet een beeld met alt-tekst vanuit de beeldmaker in Media van het eigen project, op Mycel en WordPress.
 - 2026-12-16, reorg-audit na tien merges. Geshipte claims kloppen. Items 9, 17 en 18 zijn nieuw opgenomen, item 5 is herschreven.
-- 2026-12-16, DKI-4 stap D, [PR #10](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10) uitgerold. Staging draait `6afed2a9` met een Mycel- en een WordPress-bestemming per project.
+- 2026-12-16, DKI-4 stap D, [PR #10](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10) uitgerold als `6afed2a9`, met een Mycel- en een WordPress-bestemming per project.
 - 2026-12-16, [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9). DKI-4 stap A, een redacteur kan een beeld met alt-tekst vanuit de editor in Media zetten.
-- 2026-12-16, [PR #8](https://github.com/bolsterdigital/dreamkit-image-creator/pull/8). DKI-12 anonieme bezoekers kunnen een lopende aanmelding niet meer wegdrukken.
