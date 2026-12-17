@@ -4,13 +4,13 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 9, mbp, sinds 2026-12-17: het script staat in [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13) en wacht op review. De run wacht op de uitnodigingen van `mycel` (MY-355, na MY-353).
+- Item 9, mbp, sinds 2026-12-17: het script is gemerged met [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13). De run wacht op de uitnodigingen van `mycel` (MY-355, na MY-353).
 
 ## Open werk
 
 ### 9. Dreamkit Docs kan de handleiding voor de beeldmaker nog niet schrijven [workhorse]
 
-Briefing DKI-9: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`. Het script en de labels staan in [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13): `e2e/staging/beelden.ts`, [schermnamen](../reference/schermnamen.md) en [draaiboek § 6](../reference/staging-app.md#6-beelden-voor-de-handleiding). Nog te doen na de merge: één run met nieuwe accounts van Auth (één Touch-ID), twee nieuwe uitnodigingen van `mycel` (MY-355) en nieuwe deelnemerstoegang op de host. De Portal-tegel wordt niet gefotografeerd, want aanmelden bij Portal maakt daar een gebruiker.
+Briefing DKI-9: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`. Het script en de labels zijn gemerged met [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13) (`2e88165`): `e2e/staging/beelden.ts`, [schermnamen](../reference/schermnamen.md) en [draaiboek § 6](../reference/staging-app.md#6-beelden-voor-de-handleiding). Nog te doen: één run met nieuwe accounts van Auth (één Touch-ID), twee nieuwe uitnodigingen van `mycel` (MY-355) en nieuwe deelnemerstoegang op de host. De Portal-tegel wordt niet gefotografeerd, want aanmelden bij Portal maakt daar een gebruiker.
 
 **Wat is er aan de hand:** Docs heeft twee helpadressen gereserveerd, een voor de redacteur en een voor de beheerder van de huisstijl. Zonder schermnamen en beelden van de werkende pilot blijven die pagina's leeg, en de beeldmaker linkt er nog niet heen.
 
@@ -30,7 +30,7 @@ Voor een eerste echte organisatie is ook item 17 nodig.
 
 ### 17. Een echte organisatie kan haar huisstijl nog niet in de beeldmaker krijgen [flagship-review]
 
-Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Eerst een bouwbrief.
+Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Eerst een bouwbrief. Gaat vóór item 18 (Jaap, 17 december).
 
 **Wat is er aan de hand:** de drie huisstijlen staan als fictieve bestanden in de code (`fixtures/brands/`, `src/lib/server/projects.ts`). Een nieuwe organisatie of een andere kleur vraagt nu een codewijziging en een uitrol. Het [huisstijlcontract](../reference/brand-profile.md) beschrijft een catalogus met bronnen en vaste revisies, maar die is niet gebouwd.
 
@@ -60,8 +60,8 @@ Nog niet starten. Wacht op de fotolayout van item 18.
 
 ## Recently done
 
+- 2026-12-17, item 9, [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13). Het script voor de beelden van de handleiding en de schermnamen staan klaar; de run wacht op MY-355.
 - 2026-12-17, item 16, [PR #12](https://github.com/bolsterdigital/dreamkit-image-creator/pull/12) uitgerold. Een beeld kan niet meer naar de tijdelijke proefsite `beeldproef`. Staging draait `d47ba94`.
 - 2026-12-17, DKI-4 afgerond, [PR #11](https://github.com/bolsterdigital/dreamkit-image-creator/pull/11). Een redacteur zet een beeld met alt-tekst vanuit de beeldmaker in Media van het eigen project, op Mycel en WordPress.
 - 2026-12-16, reorg-audit na tien merges. Geshipte claims kloppen. Items 9, 17 en 18 zijn nieuw opgenomen, item 5 is herschreven.
 - 2026-12-16, DKI-4 stap D, [PR #10](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10) uitgerold als `6afed2a9`, met een Mycel- en een WordPress-bestemming per project.
-- 2026-12-16, [PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9). DKI-4 stap A, een redacteur kan een beeld met alt-tekst vanuit de editor in Media zetten.

@@ -55,3 +55,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-17 - Merge-housekeeping PR #12 (item 16, bestemming beeldproef weg)
 
 [PR #12](https://github.com/bolsterdigital/dreamkit-image-creator/pull/12) is geregistreerd en uitgerold. Geen open signalen of conflict. Tweede merge sinds de audit van 16 december, onder de auditdrempel. Geen restwerk.
+
+### 2026-12-17 - Merge-housekeeping PR #13 (item 9, script en schermnamen)
+
+[PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13) is geregistreerd. Geen open signalen of conflict. Derde merge sinds de audit van 16 december, onder de auditdrempel. Item 9 blijft geclaimd voor de run, die op MY-355 wacht. De drie kleine punten uit de review zijn geen restwerk.
