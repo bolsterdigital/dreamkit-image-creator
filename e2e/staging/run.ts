@@ -1,7 +1,8 @@
 // The staging proof of DKI-4: real CMS pages, real accounts, one run.
 //
 //   node e2e/staging/run.ts --rehearse   both WordPress sites against a local editor
-//   <accounts> -- node e2e/staging/run.ts   accounts as one line of JSON on stdin
+//   image-creator-proefaccounts.py run -- node e2e/staging/run.ts
+//                                         accounts from dreamkit-auth (DKA-107)
 //
 // Accounts work once in Mycel, so a failed step does not end the run. Fix
 // steps.ts and write a step name to .scratch/dki-4/next, or "klaar" to stop.
@@ -12,10 +13,13 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { mycel, wordpress, type Cms } from './cms.ts';
+import { closeControl, revokeA } from './control.ts';
 import { startEditor } from './editor.ts';
 
 export interface Account {
   id: string;
+  /** "a" or "b": which of the two proof accounts this is. */
+  key: string;
   email: string;
   password: string;
   totpSecret: string;
@@ -49,13 +53,17 @@ for (const name of ['DEBUG', 'PWDEBUG']) delete process.env[name];
 process.stdout.on('error', () => {}); // nobody reads along after Ctrl-C
 
 const accounts: Account[] = rehearse
-  ? ['a', 'b'].map((id) => ({ id, email: id, password: '', totpSecret: '' }))
+  ? ['a', 'b'].map((id) => ({ id, key: id, email: id, password: '', totpSecret: '' }))
   : JSON.parse(
       await new Promise<string>((resolve) =>
         createInterface({ input: process.stdin }).once('line', resolve),
       ),
     );
-const [a, b] = accounts as [Account, Account];
+const [a, b] = ['a', 'b'].map((key) => {
+  const account = accounts.find((x) => x.key === key);
+  if (!account) throw new Error(`account ${key} ontbreekt op stdin`);
+  return account;
+}) as [Account, Account];
 const lines = (file: string) => readFileSync(join(state, file), 'utf8').trim().split(/\r?\n/);
 const secrets = accounts.flatMap((x) => [x.email, x.password, x.totpSecret]);
 
@@ -165,9 +173,8 @@ const run: Run = {
         .isVisible()
         .catch(() => false),
     ),
-  revoke() {
-    throw new Error('intrekken wacht op het commando uit DKA-107');
-  },
+  revoke: (account) =>
+    account.key === 'a' ? revokeA() : Promise.reject(new Error('alleen de rol van A kan weg')),
 };
 
 const evidence: object[] = [];
@@ -212,5 +219,6 @@ try {
 } finally {
   await browser.close();
   local?.stop();
+  closeControl();
 }
 process.exitCode = failed ? 1 : 0;
