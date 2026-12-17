@@ -2,7 +2,7 @@
 
 ## Open signalen
 
-Geen.
+- [ESCAPE] De oefenrun van het stagingscript brak door PR #14 en de review zag het pas na de merge; check: unit-test die bestemmingen en register uit de echte Compose leest zoals het script dat doet (item 20).
 
 ## Laatste diepe audit
 
@@ -59,3 +59,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-17 - Merge-housekeeping PR #13 (item 9, script en schermnamen)
 
 [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13) is geregistreerd. Geen open signalen of conflict. Derde merge sinds de audit van 16 december, onder de auditdrempel. Item 9 blijft geclaimd voor de run, die op MY-355 wacht. De drie kleine punten uit de review zijn geen restwerk.
+
+### 2026-12-17 - Merge-housekeeping PR #14 (item 17, huisstijlbeheer)
+
+[PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) is geregistreerd. Eén open signaal, een `[ESCAPE]` over de oefenrun (item 20). Geen conflict. Vierde merge sinds de audit van 16 december, onder de auditdrempel. Item 17 blijft geclaimd voor de uitrol, die op DKA-108 wacht. Restwerk staat als item 20, 21 en 22 en bij item 5.
