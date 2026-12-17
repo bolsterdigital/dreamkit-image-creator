@@ -1,6 +1,6 @@
 // The staging proof of DKI-4: real CMS pages, real accounts, one run.
 //
-//   node e2e/staging/run.ts --rehearse   both WordPress sites against a local editor
+//   node e2e/staging/run.ts --rehearse   the WordPress site against a local editor
 //   image-creator-proefaccounts.py run -- node e2e/staging/run.ts
 //                                         accounts from dreamkit-auth (DKA-107)
 //
@@ -33,10 +33,18 @@ export interface Desk {
   page: Page;
   signedIn?: boolean;
 }
+export interface Project {
+  key: string;
+  account: Account;
+  /** A browser without CMS windows, as when Portal opens the editor. */
+  context: BrowserContext;
+}
 export interface Run {
   editor: string;
   tag: string;
   desks: Desk[];
+  /** Both proof projects, also the one without a WordPress site. */
+  projects: Project[];
   signIn(page: Page, account: Account, arrived: () => Locator): Promise<string[]>;
   /** Takes the image creator role of an account away and returns when that was. */
   revoke(account: Account): Promise<string>;
@@ -126,26 +134,9 @@ async function signIn(page: Page, account: Account, arrived: () => Promise<boole
 
 const local = rehearse ? await startEditor(editorOrigin) : undefined;
 const browser = await chromium.launch({ args: local?.args });
-const signInToMycel = (page: Page, account: Account, arrived: () => boolean) =>
-  signIn(page, account, async () => arrived());
-const sites: [Cms, Account, string][] = (
-  [
-    ['beeldproef', 'pilot-atelier', 'Beeldproef', a, 'a'],
-    ['wortelschot', 'pilot-collectie', 'Wortelschot', b, 'b'],
-  ] as const
-).map(([site, project, name, account, participant]) => {
-  const [user = '', password = ''] = lines(`dk801-proef/${site}-redacteur.toegang`);
-  secrets.push(password);
-  return [wordpress(site, project, name, { user, password }), account, participant];
-});
-if (!rehearse)
-  sites.unshift(
-    [mycel('proefatelier', 'pilot-atelier', 'Proefatelier', signInToMycel, a), a, 'a'],
-    [mycel('proefcollectie', 'pilot-collectie', 'Proefcollectie', signInToMycel, b), b, 'b'],
-  );
 
-const desks: Desk[] = [];
-for (const [cms, account, participant] of sites) {
+/** A browser of its own, with the access of a participant to staging. */
+async function newContext(participant: string) {
   let httpCredentials;
   if (!rehearse) {
     const [access = ''] = lines(`dki-3-staging/deelnemer-${participant}.toegang`);
@@ -160,6 +151,33 @@ for (const [cms, account, participant] of sites) {
     httpCredentials,
   });
   context.setDefaultTimeout(20_000);
+  return context;
+}
+
+const projects: Project[] = [];
+for (const [key, account] of [
+  ['pilot-atelier', a],
+  ['pilot-collectie', b],
+] as const)
+  projects.push({ key, account, context: await newContext(account.key) });
+
+// Only pilot-collectie has a WordPress site: beeldproef was temporary (item 16).
+const signInToMycel = (page: Page, account: Account, arrived: () => boolean) =>
+  signIn(page, account, async () => arrived());
+const [user = '', password = ''] = lines('dk801-proef/wortelschot-redacteur.toegang');
+secrets.push(password);
+const sites: [Cms, Account][] = [
+  [wordpress('wortelschot', 'pilot-collectie', 'Wortelschot', { user, password }), b],
+];
+if (!rehearse)
+  sites.unshift(
+    [mycel('proefatelier', 'pilot-atelier', 'Proefatelier', signInToMycel, a), a],
+    [mycel('proefcollectie', 'pilot-collectie', 'Proefcollectie', signInToMycel, b), b],
+  );
+
+const desks: Desk[] = [];
+for (const [cms, account] of sites) {
+  const context = await newContext(account.key);
   desks.push({ cms, account, context, page: await context.newPage() });
 }
 
@@ -167,6 +185,7 @@ const run: Run = {
   editor: editorOrigin,
   tag: new Date().toISOString().slice(5, 16).replace(/\D/g, ''),
   desks,
+  projects,
   signIn: (page, account, arrived) =>
     signIn(page, account, () =>
       arrived()
@@ -189,8 +208,9 @@ async function attempt(name: string) {
     seen = await steps[name](run);
   } catch (error) {
     outcome = 'mislukt: ' + redact(String((error as Error).message)).slice(0, 900);
-    for (const { context, page } of desks)
-      for (const other of context.pages()) if (other !== page) await other.close();
+    const kept = new Set(desks.map(({ page }) => page));
+    for (const { context } of [...desks, ...projects])
+      for (const other of context.pages()) if (!kept.has(other)) await other.close();
   }
   evidence.push({ name, utc, outcome, seen });
   writeFileSync(join(scratch, 'uitkomst.json'), redact(JSON.stringify(evidence, null, 2)));
