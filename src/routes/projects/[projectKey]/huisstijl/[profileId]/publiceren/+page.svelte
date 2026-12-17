@@ -83,6 +83,7 @@
   .changes {
     max-width: 40rem;
     padding-left: 1.25rem;
+    overflow-wrap: break-word;
   }
   form.actions,
   .summary {

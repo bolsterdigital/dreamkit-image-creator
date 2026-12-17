@@ -1,9 +1,15 @@
 <script lang="ts">
   // Shared look of the brand pages: fields, buttons, block links and action groups.
+  import { onMount } from 'svelte';
+
   let { children } = $props();
+  // Set once the page is hydrated. The forms work without it; the browser tests
+  // wait for it, so hydration cannot reset a field they just filled in.
+  let ready = $state(false);
+  onMount(() => (ready = true));
 </script>
 
-<main class="admin">{@render children()}</main>
+<main class="admin" data-ready={ready || undefined}>{@render children()}</main>
 
 <style>
   .admin {
@@ -226,9 +232,12 @@
   .admin :global(.summary a) {
     color: #a12520;
   }
+  /* Names come from the form and may be one long word. */
   .admin :global(.notice),
   .admin :global(.lead),
-  .admin :global(.listing > li > span) {
+  .admin :global(.row),
+  .admin :global(.listing > li),
+  .admin :global(.summary li) {
     overflow-wrap: break-word;
   }
   .admin :global(.notice) {
@@ -247,12 +256,32 @@
     max-width: 40rem;
     margin: 2rem 0 0;
   }
+  /* Flex drops the built-in marker, so the summary draws its own: a disclosure
+     is recognisable at rest, and turns when open. */
   .admin :global(summary) {
     display: flex;
     align-items: center;
+    gap: 0.5rem;
     min-height: 48px;
     font-weight: 700;
     cursor: pointer;
+    list-style: none;
+  }
+  .admin :global(summary::-webkit-details-marker) {
+    display: none;
+  }
+  .admin :global(summary::before) {
+    content: '▸';
+    color: #4831ba;
+    transition: transform 120ms ease-out;
+  }
+  .admin :global(details[open] > summary::before) {
+    transform: rotate(90deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .admin :global(summary::before) {
+      transition: none;
+    }
   }
   .admin :global(.listing) {
     display: grid;

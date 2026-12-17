@@ -11,6 +11,8 @@ const ownFont = 'node_modules/@fontsource/poppins/files/poppins-latin-900-normal
 test.beforeEach(({ page }) => scenario(page, 'reset').then(() => {}));
 
 const group = (page: Page, name: string) => page.getByRole('group', { name, exact: true });
+/** After a full page load: wait for hydration, which would otherwise reset a field just filled. */
+const ready = (page: Page) => expect(page.locator('main.admin[data-ready]')).toBeAttached();
 const notice = (page: Page) => page.locator('.notice');
 
 /** The colour of the card's lower left corner, once the editor has drawn. */
@@ -38,10 +40,12 @@ function loadedFonts(page: Page) {
 }
 
 async function setColor(page: Page, pair: string, part: string, value: string) {
+  await ready(page);
   await group(page, pair).getByLabel(`${part}, hexwaarde`).fill(value);
 }
 
 async function chooseFont(page: Page, role: string, family: string, weight: string) {
+  await ready(page);
   await group(page, role).getByLabel('Lettertype').selectOption({ label: family });
   await group(page, role).getByLabel('Gewicht').selectOption(weight);
 }
@@ -108,6 +112,7 @@ test('een nieuw profiel met te weinig contrast wacht op een betere kleur en krij
   await page.getByRole('link', { name: 'Nieuw profiel' }).click();
   await page.getByRole('button', { name: 'Maak profiel' }).click();
   await expect(page.locator('#naam-problem')).toHaveText('Vul een naam in.');
+  await ready(page);
   await page.getByLabel('Naam').fill('Zomeractie');
   await page.getByRole('button', { name: 'Maak profiel' }).click();
   await expect(page).toHaveURL(brand + '/pilot-atelier-zomeractie');
@@ -151,6 +156,7 @@ test('een nieuw profiel met te weinig contrast wacht op een betere kleur en krij
   await expect(notice(page)).toHaveText(/^Revisie 1 is gepubliceerd/);
 
   await page.getByRole('link', { name: 'Beeld maken' }).click();
+  await expect(page.getByRole('button', { name: 'Download PNG' })).toBeEnabled();
   await page.getByLabel('Zomeractie').check();
   expect(await corner(page)).toBe('#0E2A38');
   expect(await loadedFonts(page)).toEqual(
@@ -165,6 +171,7 @@ test('een eigen lettertype met licentie komt in een profiel en in de editor', as
   const add = page.getByRole('button', { name: 'Lettertype toevoegen' });
 
   // The browser finds a file that is no font before it is sent; the server does too.
+  await ready(page);
   await page.getByLabel('Bestand').setInputFiles({
     name: 'logo.png',
     mimeType: 'image/png',
@@ -194,6 +201,7 @@ test('een eigen lettertype met licentie komt in een profiel en in de editor', as
     'Beschrijf de licentie, hooguit 500 tekens.',
     'Bevestig dat de licentie dit gebruik toestaat.',
   ]);
+  await ready(page);
   await page.getByLabel('Bestand').setInputFiles(ownFont);
   await page.getByLabel('Naam van het lettertype').fill('Merk Sans');
   await page.getByLabel('Gewicht').selectOption('700');
@@ -214,6 +222,7 @@ test('een eigen lettertype met licentie komt in een profiel en in de editor', as
   );
 
   // The same family and weight again is refused.
+  await ready(page);
   await page.getByLabel('Bestand').setInputFiles(ownFont);
   await page.getByLabel('Naam van het lettertype').fill('merk sans');
   await page.getByLabel('Gewicht').selectOption('700');
@@ -416,9 +425,11 @@ test('een gelijktijdige wijziging overschrijft niets', async ({ page, context })
   await signIn(page, 'e', brand + '/pilot-atelier');
   const other = await context.newPage();
   await other.goto(brand + '/pilot-atelier');
+  await ready(page);
   await page.getByLabel('Naam').fill('Eerste');
   await page.getByRole('button', { name: 'Concept opslaan' }).click();
   await expect(notice(page)).toHaveText('Het concept is opgeslagen.');
+  await ready(other);
   await other.getByLabel('Naam').fill('Tweede');
   await other.getByRole('button', { name: 'Concept opslaan' }).click();
   await expect(other.getByRole('alert')).toContainText(
@@ -428,6 +439,7 @@ test('een gelijktijdige wijziging overschrijft niets', async ({ page, context })
   await expect(other.getByLabel('Naam')).toHaveValue('Eerste');
   // Publishing checks the version it showed as well.
   await other.goto(brand + '/pilot-atelier/publiceren');
+  await ready(page);
   await page.getByLabel('Naam').fill('Derde');
   await page.getByRole('button', { name: 'Concept opslaan' }).click();
   await other.getByRole('button', { name: 'Publiceer revisie 2' }).click();
@@ -436,11 +448,16 @@ test('een gelijktijdige wijziging overschrijft niets', async ({ page, context })
 
 test('een eerdere revisie komt terug als concept', async ({ page }) => {
   await signIn(page, 'e', brand + '/pilot-atelier');
+  await ready(page);
   await page.getByLabel('Naam').fill('Atelier nieuw');
   await page.getByRole('button', { name: 'Publiceren…' }).click();
   await page.getByRole('button', { name: 'Publiceer revisie 2' }).click();
   await page.goto(brand + '/pilot-atelier');
-  await page.getByText('Eerdere revisies (2)').click();
+  const revisions = page.locator('summary', { hasText: 'Eerdere revisies (2)' });
+  const marker = () => revisions.evaluate((el) => getComputedStyle(el, '::before'));
+  expect((await marker()).content).toBe('"▸"');
+  await revisions.click();
+  await expect.poll(async () => (await marker()).transform).not.toBe('none');
   await expect(page.locator('.listing li > span').nth(1)).toHaveText(/^Revisie 1, \d+ \w+ \d{4}$/);
   await expect(page.locator('.listing li > span').nth(0)).toHaveText(
     /^Revisie 2, \d+ \w+ \d{4}, Account e$/,
@@ -502,9 +519,29 @@ async function fits(page: Page, controls: Locator, oneLine: boolean) {
       clip: true,
       ...(oneLine ? { lines: 1 } : {}),
     });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    page.viewportSize()!.width,
-  );
+  const width = page.viewportSize()!.width;
+  // Elements and text that reach past the viewport, to name the culprit.
+  const wide = await page.evaluate((width) => {
+    const found: string[] = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const right = Math.max(0, ...[...range.getClientRects()].map((rect) => rect.right));
+      if (right > width + 0.5)
+        found.push(
+          `text in ${node.parentElement?.tagName}: ${node.textContent?.trim()} (${right})`,
+        );
+    }
+    for (const el of document.querySelectorAll('body *')) {
+      const right = el.getBoundingClientRect().right;
+      const inner = [...el.children].some((child) => child.getBoundingClientRect().right > width);
+      if (right > width + 0.5 && !inner) found.push(`${el.tagName}.${el.className} (${right})`);
+    }
+    return found;
+  }, width);
+  expect(wide, 'elements wider than the viewport').toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 }
 
 /** Each action can be reached with Tab and shows its focus. */
@@ -550,7 +587,10 @@ for (const { name, path, labels } of groups)
     await signIn(page, 'e', brand + '/pilot-atelier');
     if (name === 'publiceerstap') {
       // Something to publish, so the button is there.
-      await page.getByLabel('Naam').fill('Proefatelier met een veel langere naam dan gewoonlijk');
+      await ready(page);
+      await page
+        .getByLabel('Naam')
+        .fill('Proefatelierzomercampagnetweeduizendzevenentwintig, met een lange naam');
       await page.getByRole('button', { name: 'Concept opslaan' }).click();
       await expect(notice(page)).toHaveText('Het concept is opgeslagen.');
     }
