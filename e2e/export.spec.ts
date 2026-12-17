@@ -1,4 +1,4 @@
-// The numbers follow "Proeven bij stap A" in docs/plans/briefs/dki-4-beeld-naar-cms.md.
+// The numbers follow "Proeven bij stap A" in docs/plans/done/dki-4-beeld-naar-cms.md.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
 import { app, atelier, collection, issuer, scenario, signIn } from './support.ts';

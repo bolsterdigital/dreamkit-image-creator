@@ -1,4 +1,4 @@
-// The rows of "Stagingproef" in docs/plans/briefs/dki-4-beeld-naar-cms.md. Each
+// The rows of "Stagingproef" in docs/plans/done/dki-4-beeld-naar-cms.md. Each
 // step may run again: it opens its own windows and counts from what is there.
 import { expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
