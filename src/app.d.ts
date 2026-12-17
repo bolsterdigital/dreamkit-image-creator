@@ -7,8 +7,11 @@ declare global {
   namespace App {
     interface Error {
       message: string;
-      /** `brand`: the project opens, but its brand management does not. */
-      reason?: 'brand';
+      /**
+       * `brand`: the project opens, but its brand management does not.
+       * `form`: a posted value that no page of this app sends.
+       */
+      reason?: 'brand' | 'form';
     }
     interface Locals {
       signedIn: boolean;

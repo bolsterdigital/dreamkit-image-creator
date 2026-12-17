@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { hasControl } from '#lib/brand/form.ts';
 import { nl } from '#lib/i18n/nl.ts';
 import { requireBrandAdmin } from '#lib/server/access.ts';
 import { addFont, fontFormat, listFonts, maxFontBytes } from '#lib/server/brands.ts';
@@ -34,8 +35,10 @@ export const actions = {
     const format = bytes && fontFormat(bytes);
     if (bytes && !format) problems.file = text.type;
     if (!family || family.length > 100) problems.family = text.family;
+    else if (hasControl(family)) problems.family = nl.brand.problems.control;
     if (!weights.includes(weight)) problems.weight = text.weight;
     if (!license || license.length > 500) problems.license = text.license;
+    else if (hasControl(license, { lines: true })) problems.license = nl.brand.problems.control;
     if (!data.get('confirm')) problems.confirm = text.confirm;
     if (Object.keys(problems).length || !bytes || !format) return fail(400, { values, problems });
 

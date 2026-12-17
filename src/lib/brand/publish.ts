@@ -18,7 +18,7 @@ export interface Problem {
 
 const text = nl.brand.problems;
 const labels: Record<string, string> = nl.brand.fieldLabels;
-const problem = (field: string, message: string): Problem => ({
+export const problem = (field: string, message: string): Problem => ({
   field,
   label: labels[field] ?? nl.brand.fieldLabels.profile,
   text: message,

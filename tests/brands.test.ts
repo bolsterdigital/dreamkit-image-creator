@@ -217,6 +217,19 @@ test('a profile of project B cannot be read, saved, published or archived throug
   assert.ok(!(await listProfiles(db, 'pilot-atelier')).some((profile) => profile.id === id));
 });
 
+test('an id that cannot be one, as from `%00` in an address, is not found and reaches no query', async () => {
+  const { draft } = (await getProfile(db, 'pilot-atelier', 'pilot-atelier'))!;
+  for (const id of ['pilot-atelier\0', '\0', 'Pilot-Atelier', 'x'.repeat(81)]) {
+    assert.equal(await getProfile(db, 'pilot-atelier', id), undefined);
+    assert.equal(await saveDraft(db, 'pilot-atelier', id, draft.content, 1, jaap), 'missing');
+    assert.deepEqual(await publish(db, 'pilot-atelier', id, 1, jaap), { kind: 'missing' });
+    assert.equal(await useRevision(db, 'pilot-atelier', id, 1, 1, jaap), 'missing');
+    assert.equal(await archive(db, 'pilot-atelier', id), 'missing');
+    assert.equal(await restore(db, 'pilot-atelier', id), 'missing');
+    assert.equal(await fontFile(db, 'pilot-atelier', id), undefined);
+  }
+});
+
 test('a font file is recognised by its bytes, stays as it is and stays in its project', async () => {
   assert.equal(fontFormat(woff2), 'woff2');
   assert.equal(fontFormat(Buffer.from('wOFF....')), 'woff');

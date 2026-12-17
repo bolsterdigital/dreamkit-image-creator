@@ -1,7 +1,7 @@
 <script lang="ts">
   import { render, side } from '../card.ts';
   import { nl } from '../i18n/nl.ts';
-  import { loadFonts } from './load-fonts.ts';
+  import { FontsFailed, loadFonts, type FontFailure } from './load-fonts.ts';
   import type { DraftBrandProfile } from './profile.ts';
 
   let {
@@ -10,6 +10,7 @@
     title,
     caption,
     label,
+    onfonts,
   }: {
     projectKey: string;
     /** Undefined while the form holds a value the profile cannot have. */
@@ -17,6 +18,8 @@
     title: string;
     caption: string;
     label: string;
+    /** After every load: the roles whose font did not load, empty once all did. */
+    onfonts?: (failures: { role: 'heading' | 'body'; kind: FontFailure }[]) => void;
   } = $props();
   let canvas: HTMLCanvasElement;
   let problem = $state('');
@@ -29,10 +32,24 @@
     let current = true;
     loadFonts(projectKey, [heading, body])
       .then(() => {
-        if (current) problem = render(canvas, shown, text, small);
+        if (!current) return;
+        problem = render(canvas, shown, text, small);
+        onfonts?.([]);
       })
-      .catch(() => {
-        if (current) problem = nl.brand.edit.fontsFailed;
+      .catch((cause) => {
+        if (!current) return;
+        const failures =
+          cause instanceof FontsFailed
+            ? cause.failures
+            : [{ font: heading, kind: 'unavailable' as const }];
+        const unreadable = failures.filter(({ kind }) => kind === 'unreadable');
+        const names = new Set(unreadable.map(({ font }) => `${font.family} ${font.weight}`));
+        problem = names.size
+          ? nl.brand.edit.fontUnreadable([...names].join(' en '))
+          : nl.brand.edit.fontsFailed;
+        onfonts?.(
+          failures.map(({ font, kind }) => ({ role: font === heading ? 'heading' : 'body', kind })),
+        );
       });
     return () => (current = false);
   });

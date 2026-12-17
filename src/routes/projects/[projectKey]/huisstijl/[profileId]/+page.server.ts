@@ -3,6 +3,7 @@ import { formValues, readContent } from '#lib/brand/form.ts';
 import { requireBrandAdmin } from '#lib/server/access.ts';
 import { getProfile, listUploads, saveDraft, useRevision, type Saved } from '#lib/server/brands.ts';
 import { requireDatabase } from '#lib/server/database.ts';
+import { requireNumber } from '#lib/server/form.ts';
 import type { RequestEvent } from './$types';
 
 export async function load({ locals, params, url }) {
@@ -31,9 +32,9 @@ async function save({ locals, params, request }: RequestEvent) {
   const { key } = requireBrandAdmin(locals);
   const db = requireDatabase();
   const values = formValues(await request.formData());
+  const version = requireNumber(values.version);
   const { content, problems } = readContent(values, await listUploads(db, key));
   if (problems.length) return { failure: fail(400, { values, problems }) };
-  const version = Number(values.version);
   const saved = await saveDraft(db, key, params.profileId, content, version, locals.author!);
   return { saved, values, key };
 }
@@ -60,7 +61,10 @@ export const actions = {
   revision: async ({ locals, params, request, url }) => {
     const { key } = requireBrandAdmin(locals);
     const data = await request.formData();
-    const [revision, version] = [Number(data.get('revision')), Number(data.get('version'))];
+    const [revision, version] = [
+      requireNumber(data.get('revision')),
+      requireNumber(data.get('version')),
+    ];
     const saved = await useRevision(
       requireDatabase(),
       key,

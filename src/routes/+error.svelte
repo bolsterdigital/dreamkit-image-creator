@@ -4,7 +4,13 @@
   import { nl } from '#lib/i18n/nl.ts';
 
   const brand = $derived(page.status === 403 && page.error?.reason === 'brand');
-  const message = $derived(brand ? nl.brand.forbidden : (nl.errors[page.status] ?? nl.failed));
+  const message = $derived(
+    brand
+      ? nl.brand.forbidden
+      : page.error?.reason === 'form'
+        ? nl.malformed
+        : (nl.errors[page.status] ?? nl.failed),
+  );
 </script>
 
 <Notice title={message.title}>

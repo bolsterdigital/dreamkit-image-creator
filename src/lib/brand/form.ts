@@ -3,9 +3,23 @@
 // primary.foreground, useSecondary, secondary.*, heading.font, heading.weight,
 // body.font, body.weight. A font is `catalog:<key>` or `upload:<family>`.
 import { FONTS, isFontKey, weightsOf, type Font, type UploadedFont } from './fonts.ts';
-import { compose, schemaProblems, type BrandContent } from './publish.ts';
+import { nl } from '../i18n/nl.ts';
+import { compose, problem, schemaProblems, type BrandContent } from './publish.ts';
 
 export type FormValues = Record<string, string>;
+
+/**
+ * Whether a text holds a control character: invisible, and NUL is refused by
+ * Postgres in any text. `lines` allows the tab and line breaks of a text area.
+ */
+export function hasControl(text: string, { lines = false } = {}) {
+  return (lines ? /[\0-\x08\x0b\x0c\x0e-\x1f\x7f]/ : /[\0-\x1f\x7f]/).test(text);
+}
+
+/** A whole number as a form of this app sends it: digits only, within a Postgres integer. */
+export function wholeNumber(value: unknown): number | undefined {
+  return typeof value === 'string' && /^[0-9]{1,9}$/.test(value) ? Number(value) : undefined;
+}
 
 /** `#123547` in capitals, as the fixtures and the contract examples write it. */
 export function hex(value: string | undefined) {
@@ -93,7 +107,10 @@ export function readContent(values: FormValues, uploads: readonly UploadedFont[]
     },
     typography: { heading: font('heading'), body: font('body') },
   };
-  return { content, problems: schemaProblems(compose('profile', 1, content)) };
+  const problems = schemaProblems(compose('profile', 1, content));
+  if (hasControl(content.name) && !problems.some(({ field }) => field === 'naam'))
+    problems.unshift(problem('naam', nl.brand.problems.control));
+  return { content, problems };
 }
 
 /** The text fields of a posted form, to show it again with its problems. */

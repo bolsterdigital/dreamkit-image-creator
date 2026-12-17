@@ -3,6 +3,7 @@ import { changes, compose, publishProblems } from '#lib/brand/publish.ts';
 import { requireBrandAdmin } from '#lib/server/access.ts';
 import { getProfile, listUploads, publish } from '#lib/server/brands.ts';
 import { requireDatabase } from '#lib/server/database.ts';
+import { requireNumber } from '#lib/server/form.ts';
 
 export async function load({ locals, params }) {
   const { key } = requireBrandAdmin(locals);
@@ -28,7 +29,7 @@ export async function load({ locals, params }) {
 export const actions = {
   default: async ({ locals, params, request }) => {
     const { key } = requireBrandAdmin(locals);
-    const version = Number((await request.formData()).get('version'));
+    const version = requireNumber((await request.formData()).get('version'));
     const result = await publish(requireDatabase(), key, params.profileId, version, locals.author!);
     if (result.kind === 'missing') error(404, 'Not found');
     if (result.kind === 'conflict') return fail(409, { conflict: true });

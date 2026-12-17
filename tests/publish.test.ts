@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { contrast, formatRatio } from '../src/lib/brand/contrast.ts';
-import { readContent, valuesOf } from '../src/lib/brand/form.ts';
+import { hasControl, readContent, valuesOf, wholeNumber } from '../src/lib/brand/form.ts';
 import { FONTS, hasWeight, weightsOf, type UploadedFont } from '../src/lib/brand/fonts.ts';
 import type { DraftBrandProfile } from '../src/lib/brand/profile.ts';
 import { changes, publishProblems } from '../src/lib/brand/publish.ts';
@@ -139,6 +139,22 @@ test('the form reads back what it showed, and capitals for colours', () => {
   assert.deepEqual(
     missing.problems.map(({ field }) => field),
     ['heading-font'],
+  );
+});
+
+test('a form value that no page sends is no number, and a name has no invisible characters', () => {
+  assert.equal(wholeNumber('12'), 12);
+  for (const value of ['abc', '', '1.5', '-1', '1e3', ' 1', '0x1', '9999999999', undefined, 7])
+    assert.equal(wholeNumber(value), undefined, String(value));
+  assert.equal(hasControl('Merk Sans'), false);
+  assert.equal(hasControl('Merk\0Sans'), true);
+  assert.equal(hasControl('Merk\tSans'), true);
+  assert.equal(hasControl('regel een\nregel twee', { lines: true }), false);
+  assert.equal(hasControl('regel\0', { lines: true }), true);
+  const read = readContent({ ...valuesOf(atelier), name: 'Atelier\0' }, []);
+  assert.deepEqual(
+    read.problems.map(({ field, text }) => `${field}: ${text}`),
+    ['naam: Deze tekst bevat een onzichtbaar teken. Typ hem opnieuw.'],
   );
 });
 
