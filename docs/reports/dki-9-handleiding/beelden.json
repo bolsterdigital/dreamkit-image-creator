@@ -1,0 +1,624 @@
+[
+  {
+    "bestand": "01-ingang.png",
+    "utc": "2026-12-17T13:44:10.178Z",
+    "route": "Zelfstandige ingang",
+    "stap": "Het adres van de beeldmaker zonder project",
+    "rol": "niet aangemeld",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/",
+    "scherm": {
+      "titel": "Open de beeldmaker vanuit Portal · Dreamkit Image Creator",
+      "koppen": ["Open de beeldmaker vanuit Portal"],
+      "knoppen": [],
+      "velden": [],
+      "meldingen": [],
+      "links": ["Naar Portal"],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "02-pilot-atelier-1-editor.png",
+    "utc": "2026-12-17T13:44:15.948Z",
+    "route": "Zelfstandig, Proefatelier, geopend op het projectadres zoals vanuit Portal",
+    "rol": "Dreamkit ID image-creator:pilot-atelier",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600",
+    "stap": "De editor na aanmelden, met de voorbeeldtekst",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-atelier",
+    "scherm": {
+      "titel": "Proefatelier · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Download PNG"],
+      "velden": [
+        "Titel",
+        "Bijtekst (optioneel)",
+        "Huisstijl",
+        "Proefatelier",
+        "Proefatelier campagne"
+      ],
+      "meldingen": [],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "02-pilot-atelier-2-huisstijl.png",
+    "utc": "2026-12-17T13:44:16.430Z",
+    "route": "Zelfstandig, Proefatelier, geopend op het projectadres zoals vanuit Portal",
+    "rol": "Dreamkit ID image-creator:pilot-atelier",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600",
+    "stap": "Een andere huisstijl van het project gekozen",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-atelier",
+    "scherm": {
+      "titel": "Proefatelier · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Download PNG"],
+      "velden": [
+        "Titel",
+        "Bijtekst (optioneel)",
+        "Huisstijl",
+        "Proefatelier",
+        "Proefatelier campagne"
+      ],
+      "meldingen": [],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "02-pilot-atelier-3-ingevuld.png",
+    "utc": "2026-12-17T13:44:16.915Z",
+    "route": "Zelfstandig, Proefatelier, geopend op het projectadres zoals vanuit Portal",
+    "rol": "Dreamkit ID image-creator:pilot-atelier",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600",
+    "stap": "Titel en bijtekst ingevuld, met de voorvertoning",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-atelier",
+    "scherm": {
+      "titel": "Proefatelier · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Download PNG"],
+      "velden": [
+        "Titel",
+        "Bijtekst (optioneel)",
+        "Huisstijl",
+        "Proefatelier",
+        "Proefatelier campagne"
+      ],
+      "meldingen": [],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "02-pilot-atelier-4-download.png",
+    "utc": "2026-12-17T13:44:16.961Z",
+    "route": "Zelfstandig, Proefatelier, geopend op het projectadres zoals vanuit Portal",
+    "rol": "Dreamkit ID image-creator:pilot-atelier",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600",
+    "stap": "Het bestand van Download PNG",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-atelier",
+    "download": {
+      "naam": "pilot-atelier.png",
+      "breedte": 1080,
+      "hoogte": 1080
+    }
+  },
+  {
+    "bestand": "03-pilot-collectie-1-editor.png",
+    "utc": "2026-12-17T13:44:22.717Z",
+    "route": "Zelfstandig, Proefcollectie, geopend op het projectadres zoals vanuit Portal",
+    "rol": "Dreamkit ID image-creator:pilot-collectie",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600",
+    "stap": "De editor na aanmelden, met de voorbeeldtekst",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-collectie",
+    "scherm": {
+      "titel": "Proefcollectie · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Download PNG"],
+      "velden": ["Titel", "Bijtekst (optioneel)"],
+      "meldingen": [],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "03-pilot-collectie-3-ingevuld.png",
+    "utc": "2026-12-17T13:44:23.193Z",
+    "route": "Zelfstandig, Proefcollectie, geopend op het projectadres zoals vanuit Portal",
+    "rol": "Dreamkit ID image-creator:pilot-collectie",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600",
+    "stap": "Titel en bijtekst ingevuld, met de voorvertoning",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-collectie",
+    "scherm": {
+      "titel": "Proefcollectie · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Download PNG"],
+      "velden": ["Titel", "Bijtekst (optioneel)"],
+      "meldingen": [],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "03-pilot-collectie-4-download.png",
+    "utc": "2026-12-17T13:44:23.250Z",
+    "route": "Zelfstandig, Proefcollectie, geopend op het projectadres zoals vanuit Portal",
+    "rol": "Dreamkit ID image-creator:pilot-collectie",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600",
+    "stap": "Het bestand van Download PNG",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-collectie",
+    "download": {
+      "naam": "pilot-collectie.png",
+      "breedte": 1080,
+      "hoogte": 1080
+    }
+  },
+  {
+    "bestand": "04-geen-toegang.png",
+    "utc": "2026-12-17T13:44:26.142Z",
+    "route": "Zelfstandig, een project zonder beeldmakerrol",
+    "stap": "Het adres van een ander project",
+    "rol": "Dreamkit ID image-creator:pilot-atelier, niet pilot-collectie",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-collectie",
+    "scherm": {
+      "titel": "Je hebt geen toegang tot dit project · Dreamkit Image Creator",
+      "koppen": ["Je hebt geen toegang tot dit project"],
+      "knoppen": ["Afmelden"],
+      "velden": [],
+      "meldingen": [],
+      "links": ["Naar Portal"],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "mycel-proefatelier-0-bibliotheek.png",
+    "utc": "2026-12-17T13:44:48.268Z",
+    "route": "Mycel, Proefatelier, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-atelier; Mycel Auteur",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; Mycel, zonder versieadres",
+    "stap": "Media, met de knop naar de beeldmaker",
+    "adres": "https://admin.try.dreamkit.eu/admin/proefatelier/media",
+    "scherm": {
+      "titel": "Media · Proefatelier",
+      "koppen": ["Media", "Nog geen media."],
+      "knoppen": ["Bestand uploaden", "Filteren", "Selectie verwijderen"],
+      "velden": ["Zoeken in media", "Soort", "Gebruik", "Volgorde", "Alles op deze pagina"],
+      "meldingen": [],
+      "links": ["Proefatelier", "Beeld maken", "Raster", "Lijst", "Prullenbak"],
+      "menu": ["Media", "Raster"]
+    }
+  },
+  {
+    "bestand": "mycel-proefatelier-1-media.png",
+    "utc": "2026-12-17T13:44:49.044Z",
+    "route": "Mycel, Proefatelier, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-atelier; Mycel Auteur",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; Mycel, zonder versieadres",
+    "stap": "De pagina in Media met de knop",
+    "adres": "https://admin.try.dreamkit.eu/admin/proefatelier/media/create",
+    "scherm": {
+      "titel": "Beeld maken · Proefatelier",
+      "koppen": ["Beeld maken"],
+      "knoppen": ["Beeldmaker openen"],
+      "velden": [],
+      "meldingen": [],
+      "links": ["Media"],
+      "menu": ["Media", "Beeld maken"]
+    }
+  },
+  {
+    "bestand": "mycel-proefatelier-2-editor.png",
+    "utc": "2026-12-17T13:44:52.933Z",
+    "route": "Mycel, Proefatelier, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-atelier; Mycel Auteur",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; Mycel, zonder versieadres",
+    "stap": "De editor in een nieuw venster, na aanmelden",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-atelier",
+    "scherm": {
+      "titel": "Proefatelier · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Zet in Media", "Download PNG"],
+      "velden": [
+        "Titel",
+        "Bijtekst (optioneel)",
+        "Huisstijl",
+        "Proefatelier",
+        "Proefatelier campagne",
+        "Alt-tekst"
+      ],
+      "meldingen": [],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "mycel-proefatelier-3-ingevuld.png",
+    "utc": "2026-12-17T13:44:53.550Z",
+    "route": "Mycel, Proefatelier, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-atelier; Mycel Auteur",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; Mycel, zonder versieadres",
+    "stap": "Titel, bijtekst en alt-tekst ingevuld",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-atelier",
+    "scherm": {
+      "titel": "Proefatelier · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Zet in Media", "Download PNG"],
+      "velden": [
+        "Titel",
+        "Bijtekst (optioneel)",
+        "Huisstijl",
+        "Proefatelier",
+        "Proefatelier campagne",
+        "Alt-tekst"
+      ],
+      "meldingen": [],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "mycel-proefatelier-4-opgeslagen.png",
+    "utc": "2026-12-17T13:44:58.333Z",
+    "route": "Mycel, Proefatelier, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-atelier; Mycel Auteur",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; Mycel, zonder versieadres",
+    "stap": "Na Zet in Media",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-atelier",
+    "scherm": {
+      "titel": "Proefatelier · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Sluit en ga terug", "Download PNG"],
+      "velden": [
+        "Titel",
+        "Bijtekst (optioneel)",
+        "Huisstijl",
+        "Proefatelier",
+        "Proefatelier campagne",
+        "Alt-tekst"
+      ],
+      "meldingen": ["Het beeld staat in Media van Proefatelier."],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "mycel-proefatelier-5-terug.png",
+    "utc": "2026-12-17T13:44:59.029Z",
+    "route": "Mycel, Proefatelier, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-atelier; Mycel Auteur",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; Mycel, zonder versieadres",
+    "stap": "Terug in het CMS na Sluit en ga terug",
+    "adres": "https://admin.try.dreamkit.eu/admin/proefatelier/media/create",
+    "scherm": {
+      "titel": "Beeld maken · Proefatelier",
+      "koppen": ["Beeld maken", "Opgeslagen beelden"],
+      "knoppen": ["Beeldmaker openen", "Kopiëren"],
+      "velden": [],
+      "meldingen": ["Het beeld staat in Media."],
+      "links": ["Media", "Bekijk “Open atelier: kom kijken en doe mee” in Media"],
+      "menu": ["Media", "Beeld maken"]
+    }
+  },
+  {
+    "bestand": "mycel-proefatelier-6-item.png",
+    "utc": "2026-12-17T13:44:59.737Z",
+    "route": "Mycel, Proefatelier, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-atelier; Mycel Auteur",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; Mycel, zonder versieadres",
+    "stap": "Het opgeslagen beeld in Media, via de link",
+    "adres": "https://admin.try.dreamkit.eu/admin/proefatelier/media/01a2843f-b4b2-79f7-afe5-dc1854113540",
+    "scherm": {
+      "titel": "open-atelier-kom-kijken-en-doe-mee.png · Media · Proefatelier",
+      "koppen": ["open-atelier-kom-kijken-en-doe-mee.png", "Gegevens bewerken"],
+      "knoppen": ["Volledig bekijken", "Uitleg", "Gegevens opslaan", "Verwijderen"],
+      "velden": [
+        "Bijschrift",
+        "Bijschrift (nl)",
+        "Maker, bron en licentie",
+        "Soort beeld",
+        "Foto",
+        "Illustratie",
+        "Anders",
+        "Beeldmaker uit personen",
+        "(geen)",
+        "Beeld door",
+        "Bron",
+        "Licentie",
+        "Naam van de andere licentie",
+        "Focuspunt",
+        "Algemene uitsnede",
+        "Horizontaal",
+        "Verticaal",
+        "Toegang",
+        "Openbaar",
+        "Afgeschermd"
+      ],
+      "meldingen": [],
+      "links": ["Proefatelier", "Media", "Origineel downloaden"],
+      "menu": ["Media", "open-atelier-kom-kijken-en-doe-mee.png"]
+    }
+  },
+  {
+    "bestand": "mycel-proefatelier-7-afgemeld.png",
+    "utc": "2026-12-17T13:45:25.349Z",
+    "route": "Mycel, Proefatelier, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-atelier; Mycel Auteur",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; Mycel, zonder versieadres",
+    "stap": "Zet in Media nadat de sessie in het CMS verliep",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-atelier",
+    "scherm": {
+      "titel": "Proefatelier · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Zet in Media", "Download PNG"],
+      "velden": [
+        "Titel",
+        "Bijtekst (optioneel)",
+        "Huisstijl",
+        "Proefatelier",
+        "Proefatelier campagne",
+        "Alt-tekst"
+      ],
+      "meldingen": [
+        "Je bent afgemeld in je CMS. Meld je daar in een ander tabblad aan en probeer het opnieuw."
+      ],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "mycel-proefatelier-8-afgemeld-cms.png",
+    "utc": "2026-12-17T13:45:25.777Z",
+    "route": "Mycel, Proefatelier, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-atelier; Mycel Auteur",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; Mycel, zonder versieadres",
+    "stap": "De pagina in het CMS bij diezelfde melding",
+    "adres": "https://admin.try.dreamkit.eu/admin/proefatelier/media/create",
+    "scherm": {
+      "titel": "Beeld maken · Proefatelier",
+      "koppen": ["Beeld maken"],
+      "knoppen": ["Beeldmaker openen"],
+      "velden": [],
+      "meldingen": [
+        "Je bent uitgelogd. Log opnieuw in via een nieuw tabblad, laat deze pagina open en exporteer nog een keer."
+      ],
+      "links": ["Media", "Inloggen (opent een nieuw tabblad)"],
+      "menu": ["Media", "Beeld maken"]
+    }
+  },
+  {
+    "bestand": "wordpress-wortelschot-0-bibliotheek.png",
+    "utc": "2026-12-17T13:44:30.120Z",
+    "route": "WordPress, Wortelschot, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-collectie; WordPress dreamkit_editor",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; wings-image-creator 0.1.1",
+    "stap": "Media, met in het menu de weg naar de beeldmaker",
+    "adres": "https://wortelschot.staging.dreamkit.eu/wp-admin/upload.php",
+    "scherm": {
+      "titel": "Mediabibliotheek ‹ Stichting Wortelschot — WordPress",
+      "koppen": [
+        "Mediabibliotheek",
+        "Filter media items lijst",
+        "Media items lijst navigatie",
+        "Media items lijst"
+      ],
+      "knoppen": [
+        "Scherminstellingen",
+        "Hulp",
+        "Filter",
+        "Media zoeken",
+        "Toepassen",
+        "Permanent verwijderen",
+        "URL kopiëren",
+        "Bijvoegen"
+      ],
+      "velden": [
+        "Op type filteren",
+        "Op datum filteren",
+        "Filteren op alt-tekst",
+        "Media zoeken",
+        "Bulkactie selecteren",
+        "Huidige pagina",
+        "Alles selecteren",
+        "Nieuw in de collectie: tegels uit 1920 selecteren",
+        "Proef 12171040 antwoord kwijt wortelschot selecteren",
+        "Proef 12171040 na afmelden wortelschot selecteren",
+        "Proef 12171040 wortelschot selecteren",
+        "Proef 12171015 antwoord kwijt wortelschot selecteren",
+        "Proef 12171015 na afmelden wortelschot selecteren",
+        "Proef 12171015 wortelschot selecteren",
+        "Proef 12170947 antwoord kwijt wortelschot selecteren",
+        "Proef 12170947 na afmelden wortelschot selecteren",
+        "Proef 12170947 wortelschot selecteren"
+      ],
+      "meldingen": [],
+      "links": [
+        "WordPress 7.2",
+        "Mediabestand toevoegen",
+        "Lijstweergave",
+        "Rasterweergave",
+        "Volgende pagina ›",
+        "Laatste pagina »",
+        "Bestand Sorteer oplopend.",
+        "Auteur Sorteer oplopend.",
+        "Geüpload naar Sorteer oplopend.",
+        "Datum",
+        "Nieuw in de collectie: tegels uit 1920",
+        "Bewerken"
+      ],
+      "menu": ["Bibliotheek", "Lijstweergave"]
+    }
+  },
+  {
+    "bestand": "wordpress-wortelschot-1-media.png",
+    "utc": "2026-12-17T13:44:31.262Z",
+    "route": "WordPress, Wortelschot, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-collectie; WordPress dreamkit_editor",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; wings-image-creator 0.1.1",
+    "stap": "De pagina in Media met de knop",
+    "adres": "https://wortelschot.staging.dreamkit.eu/wp-admin/upload.php?page=dreamkit-image-creator",
+    "scherm": {
+      "titel": "Maak een afbeelding ‹ Stichting Wortelschot — WordPress",
+      "koppen": ["Maak een afbeelding"],
+      "knoppen": ["Open de beeldmaker"],
+      "velden": [],
+      "meldingen": [],
+      "links": ["WordPress 7.2"],
+      "menu": ["Maak een afbeelding"]
+    }
+  },
+  {
+    "bestand": "wordpress-wortelschot-2-editor.png",
+    "utc": "2026-12-17T13:44:37.915Z",
+    "route": "WordPress, Wortelschot, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-collectie; WordPress dreamkit_editor",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; wings-image-creator 0.1.1",
+    "stap": "De editor in een nieuw venster, na aanmelden",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-collectie",
+    "scherm": {
+      "titel": "Proefcollectie · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Zet in Media", "Download PNG"],
+      "velden": ["Titel", "Bijtekst (optioneel)", "Alt-tekst"],
+      "meldingen": [],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "wordpress-wortelschot-3-ingevuld.png",
+    "utc": "2026-12-17T13:44:38.730Z",
+    "route": "WordPress, Wortelschot, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-collectie; WordPress dreamkit_editor",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; wings-image-creator 0.1.1",
+    "stap": "Titel, bijtekst en alt-tekst ingevuld",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-collectie",
+    "scherm": {
+      "titel": "Proefcollectie · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Zet in Media", "Download PNG"],
+      "velden": ["Titel", "Bijtekst (optioneel)", "Alt-tekst"],
+      "meldingen": [],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "wordpress-wortelschot-4-opgeslagen.png",
+    "utc": "2026-12-17T13:44:41.015Z",
+    "route": "WordPress, Wortelschot, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-collectie; WordPress dreamkit_editor",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; wings-image-creator 0.1.1",
+    "stap": "Na Zet in Media",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-collectie",
+    "scherm": {
+      "titel": "Proefcollectie · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Sluit en ga terug", "Download PNG"],
+      "velden": ["Titel", "Bijtekst (optioneel)", "Alt-tekst"],
+      "meldingen": ["Het beeld staat in Media van Wortelschot."],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "wordpress-wortelschot-5-terug.png",
+    "utc": "2026-12-17T13:44:41.612Z",
+    "route": "WordPress, Wortelschot, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-collectie; WordPress dreamkit_editor",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; wings-image-creator 0.1.1",
+    "stap": "Terug in het CMS na Sluit en ga terug",
+    "adres": "https://wortelschot.staging.dreamkit.eu/wp-admin/upload.php?page=dreamkit-image-creator",
+    "scherm": {
+      "titel": "Maak een afbeelding ‹ Stichting Wortelschot — WordPress",
+      "koppen": ["Maak een afbeelding"],
+      "knoppen": ["Open de beeldmaker"],
+      "velden": [],
+      "meldingen": ["De afbeelding staat in Media."],
+      "links": ["WordPress 7.2", "Bekijk “Nieuw in de collectie: tegels uit 1920” in Media"],
+      "menu": ["Maak een afbeelding"]
+    }
+  },
+  {
+    "bestand": "wordpress-wortelschot-6-item.png",
+    "utc": "2026-12-17T13:44:43.016Z",
+    "route": "WordPress, Wortelschot, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-collectie; WordPress dreamkit_editor",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; wings-image-creator 0.1.1",
+    "stap": "Het opgeslagen beeld in Media, via de link",
+    "adres": "https://wortelschot.staging.dreamkit.eu/wp-admin/post.php?action=edit&post=70",
+    "scherm": {
+      "titel": "Media bewerken “Nieuw in de collectie: tegels uit 1920” ‹ Stichting Wortelschot — WordPress",
+      "koppen": [],
+      "knoppen": [
+        "Afbeelding bewerken",
+        "Vet",
+        "Cursief",
+        "Link invoegen",
+        "Blockquote",
+        "Verwijderde tekst (doorgestreept)",
+        "Ingevoegde tekst",
+        "Afbeelding invoegen",
+        "Opsommingslijst",
+        "Genummerde lijst",
+        "Lijstitem",
+        "Code",
+        "tags sluiten",
+        "Alt-tekst maken"
+      ],
+      "velden": [
+        "Titel toevoegen",
+        "Alternatieve tekst",
+        "Bijschrift",
+        "Beschrijving",
+        "Alt-tekstgenerator"
+      ],
+      "meldingen": [],
+      "links": [
+        "https://wortelschot.staging.dreamkit.eu/nieuw-in-de-collectie-tegels-uit-1920-12/",
+        "Leer hoe het doel van de afbeelding te beschrijven"
+      ],
+      "menu": ["Bibliotheek"]
+    }
+  },
+  {
+    "bestand": "wordpress-wortelschot-7-afgemeld.png",
+    "utc": "2026-12-17T13:45:18.698Z",
+    "route": "WordPress, Wortelschot, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-collectie; WordPress dreamkit_editor",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; wings-image-creator 0.1.1",
+    "stap": "Zet in Media nadat de sessie in het CMS verliep",
+    "adres": "https://beeldmaker-staging.dreamkit.eu/projects/pilot-collectie",
+    "scherm": {
+      "titel": "Proefcollectie · Dreamkit Image Creator",
+      "koppen": ["Maak een socialkaart"],
+      "knoppen": ["Afmelden", "Zet in Media", "Download PNG"],
+      "velden": ["Titel", "Bijtekst (optioneel)", "Alt-tekst"],
+      "meldingen": [
+        "Je bent afgemeld in je CMS. Meld je daar in een ander tabblad aan en probeer het opnieuw."
+      ],
+      "links": [],
+      "menu": []
+    }
+  },
+  {
+    "bestand": "wordpress-wortelschot-8-afgemeld-cms.png",
+    "utc": "2026-12-17T13:45:19.128Z",
+    "route": "WordPress, Wortelschot, vanuit Media",
+    "rol": "Dreamkit ID image-creator:pilot-collectie; WordPress dreamkit_editor",
+    "versie": "beeldmaker d47ba943fd0c4ee79909c051c5f9e6f3249bf600; wings-image-creator 0.1.1",
+    "stap": "De pagina in het CMS bij diezelfde melding",
+    "adres": "https://wortelschot.staging.dreamkit.eu/wp-admin/upload.php?page=dreamkit-image-creator",
+    "scherm": {
+      "titel": "Maak een afbeelding ‹ Stichting Wortelschot — WordPress",
+      "koppen": ["Maak een afbeelding"],
+      "knoppen": ["Open de beeldmaker"],
+      "velden": [],
+      "meldingen": [
+        "Je bent afgemeld bij WordPress. Meld je opnieuw aan in een ander tabblad, laat deze pagina open staan en stuur de afbeelding nog een keer vanuit de beeldmaker."
+      ],
+      "links": ["WordPress 7.2"],
+      "menu": ["Maak een afbeelding"]
+    }
+  }
+]
