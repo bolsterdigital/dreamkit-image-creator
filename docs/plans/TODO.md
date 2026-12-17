@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Vrij.
+- Item 9, mbp, sinds 2026-12-17: script voor de beelden, uitnodigingen bij `mycel` aangevraagd.
 
 ## Open werk
 
