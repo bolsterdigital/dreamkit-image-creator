@@ -1,24 +1,23 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Bouwen item 21, kapot eigen lettertype, tier workhorse
+# Review-en-merge PR #16, tier workhorse
 
-Bouw [item 21](TODO.md) tot één PR: een onleesbaar eigen lettertype mag de editor van een project niet meer stilleggen, en een verminkt formulier geeft 400 in plaats van 500. Vóór de eerste klantorganisatie. Geen uitrol: die hoort bij item 17 en wacht op DKA-108.
+Review [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) (item 21) onafhankelijk en merge bij akkoord. Tier `workhorse`: de workhorse reviewt én merget. Geen uitrol: die hoort bij item 17 en wacht op DKA-108.
 
 ## Stand bij vertrek
 
-17 december 2026. [PR #15](https://github.com/bolsterdigital/dreamkit-image-creator/pull/15) (item 20) is gemerged als `405fbc4` na review van `a31dc12`: de oefenrun `node e2e/staging/run.ts --rehearse --beelden` werkt weer (acht van acht) en `tests/compose.test.ts` leest register en bestemmingen uit de echte Compose. Staging draait ongewijzigd `d47ba94`. Item 17 is gemerged maar niet uitgerold.
+17 december 2026. PR #16 staat open op branch `item-21-kapot-lettertype`. Lokaal groen: `npm run verify` (71 unit-tests) en `npx playwright test` (52, waarvan 2 nieuw en 1 uitgebreid). Staging draait ongewijzigd `d47ba94`. DKA-108, DKA-109 en DKD-46 zijn nog niet geleverd (`briefing-status`, 17 december).
 
 ## Opdracht
 
-1. Zet een claimregel voor item 21 op het claimbord in `docs/plans/TODO.md` en werk op een eigen branch.
-2. Lees eerst hoe het nu gaat. De server kijkt alleen naar de eerste vier bytes (`src/lib/server/brands.ts`), de echte leestest zit in de browser (`src/lib/brand/load-fonts.ts`, `src/routes/projects/[projectKey]/huisstijl/lettertypen/+page.svelte`). De publiceerstap staat in `src/routes/projects/[projectKey]/huisstijl/[profileId]/publiceren/+page.server.ts`; de editor laadt alle lettertypen van het project samen in `Editor.svelte`.
-3. Bouw wat "Goed gedaan" in item 21 zegt. Lukt het laden van een lettertype in de browser niet, dan staat er geen publiceerknop. In de editor valt alleen het profiel met dat lettertype uit, met een melding, en de andere profielen blijven werken. Verminkte formulierwaarden (`version=abc`, een NUL-teken in een naam) geven 400. Laad `ui-action-layout` voor de melding en de publiceerstap, en zet de nieuwe labels in [schermnamen](../reference/schermnamen.md).
-4. Toets: browserproeven met een bestand dat alleen de juiste eerste vier bytes heeft, voor de publiceerstap én voor de editor met een tweede, gezond profiel; een test voor de 400. Draai `npm run verify` en `npx playwright test` met Postgres zoals de README zegt.
-5. Open de PR met tier `workhorse`, bewijs en de smalle breedte bij 200% zoom voor de melding. Schrijf daarna deze handoff over als review-en-merge van die PR (rol `stuur`, tier `workhorse`), met het doorgeefblok erbij.
+1. Lees de PR-body en de diff. Let vooral op de drie punten onder "Wat de review vooral moet zien": de knop van de publiceerstap die wacht tot de lettertypen gelezen zijn (`hold`, `checked`), het wisselen van profiel in `Editor.svelte`, en dat `requireBrandAdmin` (403) vóór de nieuwe 400 blijft gaan.
+2. Toets zelf: `npm run verify` en `npx playwright test` met Postgres zoals de README zegt. Kijk naar de vier screenshots in `docs/reports/item-21/` (320 px, ook bij 200% tekst). Draai de twee nieuwe proeven bij voorkeur een paar keer (`npx playwright test brand -g "eerste bytes|verminkt" --repeat-each 3`).
+3. Leg het oordeel met de beoordeelde SHA vast in de PR. Bij akkoord en groene verplichte checks: merge alleen die SHA en draai `merge-housekeeping` (claimregel weg, item 21 naar Recently done en `done/register.md`, branch opruimen). Wijzigingen nodig: schrijf ze in de PR en zet de bouw terug in deze handoff.
+4. Overschrijf daarna deze handoff met de volgende opdracht. Is DKA-108 intussen geleverd, dan is dat item 17 (uitrol en stagingproef, eerst volgens Jaap, 17 december); anders item 18 (bouwbrief fotolayout, startbaar). Neem het doorgeefblok mee.
 
 ## Doorgeefblok
 
-- **Item 17, uitrol en stagingproef. Wacht op: DKA-108.** [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) is gemerged als `5beb0a1`. Uitvoer, tier `flagship-review`. De goedgekeurde SHA is `0f37c9e3a8e3bb24e633c52acc1c8c04d934bfec`; latere appcode (zoals item 21) vraagt een eigen goedkeuring voordat zij mee uitgerold wordt. PR #15 raakte geen appcode.
+- **Item 17, uitrol en stagingproef. Wacht op: DKA-108.** [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) is gemerged als `5beb0a1`. Uitvoer, tier `flagship-review`. De goedgekeurde SHA is `0f37c9e3a8e3bb24e633c52acc1c8c04d934bfec`; latere appcode vraagt een eigen goedkeuring voordat zij mee uitgerold wordt. PR #15 raakte geen appcode; PR #16 (item 21) wel, en de review daarvan is die goedkeuring. Rol dan de merge-SHA van PR #16 uit in plaats van `0f37c9e`.
   1. Maak het databasewachtwoord aan als 1Password-item in `Dreamkit-Infra`, zet het als runtimevariabele `IMAGE_CREATOR_DB_PASSWORD` (Build time uit) en brief `dreamkit` in dezelfde sessie (`--topic sleutelregister-image-creator-db --size S`). Zie [stagingdraaiboek § 2](../reference/staging-app.md#2-voorbereiden), stap 6 en 7.
   2. Rol de goedgekeurde SHA uit, controleer de migratielog en het interne netwerk (§ 3, stap 5) en vul de catalogus volgens [§ 7](../reference/staging-app.md#7-database-eerste-vulling-back-up-en-terugzetten). Maak meteen een eerste `pg_dump`.
   3. Doe de [stagingproef](briefs/item-17-huisstijl.md#stagingproef) met de proefaccounts van Auth (één Touch-ID) en leg haar vast in `done/item-17-huisstijl.md`. Hergebruik je `e2e/staging/run.ts` hiervoor of voor de beheerbeelden: het leest bij de start altijd `~/.local/state/dk801-proef/wortelschot-redacteur.toegang`, en dat account verdwijnt met DK-836. Maak de WordPress-site dan eerst optioneel, of vraag `dreamkit` om een nieuw account.
