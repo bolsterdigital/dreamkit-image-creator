@@ -1,6 +1,8 @@
 // Rehearsal only: the built image creator on this machine, behind the origin the
 // proof sites expect. Only the test browser resolves that name to here, and its
-// Dreamkit ID is synthetic. The CMS pages are the real ones.
+// Dreamkit ID is synthetic. The CMS pages are the real ones. The app gets the
+// registry and destinations of staging and a fresh database with the catalogue
+// of staging, next to the one DATABASE_URL names (start Postgres as the README says).
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash, X509Certificate } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -8,19 +10,21 @@ import { request, type RequestListener } from 'node:http';
 import { createServer } from 'node:https';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { composeSetting } from '../../tests/support/compose.ts';
+import { createFreshDatabase, fillCatalogue } from '../../tests/support/db.ts';
 import { clientId, clientSecret, createIssuer } from '../../tests/support/issuer.ts';
 
 const [front, app, idp] = [5490, 5491, 5492];
 const root = join(import.meta.dirname, '../..');
 
-/** The same value staging runs with, so a rehearsal also reads the reviewed file. */
-function destinations() {
-  const compose = readFileSync(join(root, 'deploy/staging/compose.yaml'), 'utf8');
-  const value = /IMAGE_CREATOR_DESTINATIONS: >-\n([\s\S]*?)\n    networks:/.exec(compose)?.[1];
-  return JSON.stringify(JSON.parse(value ?? ''));
-}
-
 export async function startEditor(origin: string) {
+  // Read before anything starts: a Compose the reader no longer understands stops here.
+  const settings = {
+    IMAGE_CREATOR_PROJECTS: composeSetting('IMAGE_CREATOR_PROJECTS'),
+    IMAGE_CREATOR_DESTINATIONS: composeSetting('IMAGE_CREATOR_DESTINATIONS'),
+  };
+  const database = await createFreshDatabase('image_creator_rehearsal');
+  await fillCatalogue(database.db);
   const directory = mkdtempSync(join(tmpdir(), 'image-creator-staging-'));
   const [key, cert] = [join(directory, 'key.pem'), join(directory, 'cert.pem')];
   const host = new URL(origin).hostname;
@@ -76,11 +80,33 @@ export async function startEditor(origin: string) {
       IMAGE_CREATOR_OIDC_ISSUER: issuer,
       IMAGE_CREATOR_OIDC_CLIENT_ID: clientId,
       IMAGE_CREATOR_OIDC_CLIENT_SECRET: clientSecret,
-      IMAGE_CREATOR_DESTINATIONS: destinations(),
+      ...settings,
+      DATABASE_URL: database.url,
+      // As the Dockerfile sets it.
+      BODY_SIZE_LIMIT: '3M',
     },
   });
-  for (let tries = 0; tries < 50; tries++) {
-    if (await fetch(`http://localhost:${app}/health`).catch(() => undefined)) break;
+  let exited: number | null | undefined;
+  const gone = new Promise((resolve) => child.on('exit', resolve)).then(
+    (code) => (exited = code as number | null),
+  );
+  const stop = async () => {
+    for (const server of servers) server.close().closeAllConnections();
+    // The app before its database, so it does not report the connections it loses.
+    child.kill();
+    await gone;
+    rmSync(directory, { recursive: true, force: true });
+    await database.drop().catch(() => {});
+  };
+  for (let tries = 0; ; tries++) {
+    const answer = await fetch(`http://localhost:${app}/health`).catch(() => undefined);
+    if (answer?.ok) break;
+    if (exited !== undefined || tries === 50) {
+      await stop();
+      throw new Error(
+        `de lokale beeldmaker start niet (${exited === undefined ? 'geen /health na tien seconden' : 'exit ' + exited})`,
+      );
+    }
     await new Promise((resolve) => setTimeout(resolve, 200));
   }
   return {
@@ -89,10 +115,6 @@ export async function startEditor(origin: string) {
       `--host-resolver-rules=MAP ${host}:443 127.0.0.1:${front}`,
       `--ignore-certificate-errors-spki-list=${pin}`,
     ],
-    stop() {
-      child.kill();
-      for (const server of servers) server.close().closeAllConnections();
-      rmSync(directory, { recursive: true });
-    },
+    stop,
   };
 }

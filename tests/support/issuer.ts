@@ -8,7 +8,7 @@ export const clientId = '404122828779028483';
 export const clientSecret = 'synthetic';
 export const zitadelAudience = '373957623235608579';
 
-/** The staging registry, as Compose sets it (tests/staging.test.ts compares them). */
+/** The staging registry, as Compose sets it (tests/compose.test.ts compares them). */
 export const projectsJson = readFileSync(
   new URL('../../fixtures/projects.json', import.meta.url),
   'utf8',
