@@ -11,7 +11,7 @@ export async function scenario(page: Page, name: string) {
   return (await response.json()) as { lookups: number };
 }
 
-export async function signIn(page: Page, account: 'a' | 'b' | 'c' | 'd', path: string) {
+export async function signIn(page: Page, account: 'a' | 'b' | 'c' | 'd' | 'e', path: string) {
   await page.goto(path);
   await expect(page).toHaveTitle('Dreamkit ID');
   await page.getByRole('link', { name: 'Account ' + account }).click();
