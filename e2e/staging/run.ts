@@ -1,11 +1,18 @@
-// The staging proof of DKI-4: real CMS pages, real accounts, one run.
+// The staging proof of DKI-4, and the images for the manual of Dreamkit Docs
+// (DKI-9): real CMS pages, real accounts, one run.
 //
 //   node e2e/staging/run.ts --rehearse   the WordPress site against a local editor
 //   image-creator-proefaccounts.py run -- node e2e/staging/run.ts
 //                                         accounts from dreamkit-auth (DKA-107)
+//   ... run.ts --beelden                 the images of beelden.ts instead of the
+//                                         proof of steps.ts, in .scratch/dki-9
 //
-// Accounts work once in Mycel, so a failed step does not end the run. Fix
-// steps.ts and write a step name to .scratch/dki-4/next, or "klaar" to stop.
+// Accounts work once in Mycel, so a failed step does not end the run. Fix the
+// steps and write a step name to .scratch/<dki-4|dki-9>/next, or "klaar" to stop.
+//
+// Exit: 0 when every step passed, a repaired one included; 3 when a step did
+// not pass in the end; 4 when the script itself stopped. Never 1: the account
+// command of Auth uses 1 for a cleanup it could not confirm.
 import { chromium, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import { createHmac } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -13,7 +20,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { mycel, wordpress, type Cms } from './cms.ts';
-import { closeControl, revokeA } from './control.ts';
+import { closeControl, revokeA, revokedA } from './control.ts';
 import { startEditor } from './editor.ts';
 
 export interface Account {
@@ -41,6 +48,13 @@ export interface Project {
 }
 export interface Run {
   editor: string;
+  /** The version /health of the image creator gave at the start. */
+  version: string;
+  rehearse: boolean;
+  /** Where the images of this run go. */
+  out: string;
+  /** Text that must not be on an image, such as the addresses of the accounts. */
+  hidden: string[];
   tag: string;
   desks: Desk[];
   /** Both proof projects, also the one without a WordPress site. */
@@ -48,13 +62,33 @@ export interface Run {
   signIn(page: Page, account: Account, arrived: () => Locator): Promise<string[]>;
   /** Takes the image creator role of an account away and returns when that was. */
   revoke(account: Account): Promise<string>;
+  /** When the role of the account went, if an earlier revoke succeeded. */
+  revoked(account: Account): Promise<string | undefined>;
+  /** A browser of its own for the account, without a session anywhere. */
+  fresh(account: Account): Promise<BrowserContext>;
 }
+
+// Also before the steps: an error there must not end with the 1 of Node.
+const stops: (() => void)[] = [];
+process.on('uncaughtException', (error) => {
+  // Before the accounts are read, nothing can be redacted, so nothing is shown.
+  let reason = 'reden niet getoond';
+  try {
+    reason = redact(String(error.message)).slice(0, 900);
+  } catch {}
+  console.error('✗ het script stopte: ' + reason);
+  for (const stop of stops) stop();
+  process.exit(4);
+});
 
 const editorOrigin = 'https://beeldmaker-staging.dreamkit.eu';
 const rehearse = process.argv.includes('--rehearse');
+const images = process.argv.includes('--beelden');
+const module = images ? './beelden.ts' : './steps.ts';
 const state = join(homedir(), '.local/state');
-const scratch = join(import.meta.dirname, '../../.scratch/dki-4');
-mkdirSync(scratch, { recursive: true });
+const scratch = join(import.meta.dirname, '../../.scratch', images ? 'dki-9' : 'dki-4');
+const out = join(scratch, 'beelden');
+mkdirSync(images ? out : scratch, { recursive: true });
 const next = join(scratch, 'next');
 rmSync(next, { force: true });
 for (const name of ['DEBUG', 'PWDEBUG']) delete process.env[name];
@@ -64,16 +98,19 @@ const accounts: Account[] = rehearse
   ? ['a', 'b'].map((id) => ({ id, key: id, email: id, password: '', totpSecret: '' }))
   : JSON.parse(
       await new Promise<string>((resolve) =>
-        createInterface({ input: process.stdin }).once('line', resolve),
+        // No line at all is an error of its own, not a run that waits forever.
+        createInterface({ input: process.stdin })
+          .once('line', resolve)
+          .once('close', () => resolve('')),
       ),
     );
+const secrets = accounts.flatMap((x) => [x.email, x.password, x.totpSecret]);
 const [a, b] = ['a', 'b'].map((key) => {
   const account = accounts.find((x) => x.key === key);
   if (!account) throw new Error(`account ${key} ontbreekt op stdin`);
   return account;
 }) as [Account, Account];
 const lines = (file: string) => readFileSync(join(state, file), 'utf8').trim().split(/\r?\n/);
-const secrets = accounts.flatMap((x) => [x.email, x.password, x.totpSecret]);
 
 /** Playwright quotes what it typed, so nothing leaves this process unread. */
 function redact(text: string) {
@@ -133,6 +170,7 @@ async function signIn(page: Page, account: Account, arrived: () => Promise<boole
 }
 
 const local = rehearse ? await startEditor(editorOrigin) : undefined;
+if (local) stops.push(local.stop);
 const browser = await chromium.launch({ args: local?.args });
 
 /** A browser of its own, with the access of a participant to staging. */
@@ -147,7 +185,7 @@ async function newContext(participant: string) {
   }
   const context = await browser.newContext({
     locale: 'nl-NL',
-    ignoreHTTPSErrors: rehearse,
+    viewport: { width: 1280, height: 800 },
     httpCredentials,
   });
   context.setDefaultTimeout(20_000);
@@ -181,8 +219,22 @@ for (const [cms, account] of sites) {
   desks.push({ cms, account, context, page: await context.newPage() });
 }
 
+async function readVersion() {
+  const page = await projects[0]!.context.newPage();
+  try {
+    const answer = await page.goto(editorOrigin + '/health');
+    return ((await answer!.json()) as { version: string }).version;
+  } finally {
+    await page.close();
+  }
+}
+
 const run: Run = {
   editor: editorOrigin,
+  version: await readVersion(),
+  rehearse,
+  out,
+  hidden: accounts.map((x) => x.email).filter((x) => x.includes('@')),
   tag: new Date().toISOString().slice(5, 16).replace(/\D/g, ''),
   desks,
   projects,
@@ -194,16 +246,22 @@ const run: Run = {
     ),
   revoke: (account) =>
     account.key === 'a' ? revokeA() : Promise.reject(new Error('alleen de rol van A kan weg')),
+  revoked: async (account) => (account.key === 'a' ? revokedA() : undefined),
+  fresh: (account) => newContext(account.key),
 };
 
 const evidence: object[] = [];
+/** The last outcome per step: a repaired step counts as passed. */
+const passed = new Map<string, boolean>();
+const failing = () => [...passed.values()].filter((ok) => !ok).length;
+
 async function attempt(name: string) {
   const utc = new Date().toISOString();
   let outcome = 'geslaagd';
   let seen: unknown;
   try {
     // Read again each time, so a step can be repaired while the accounts live.
-    const { steps } = (await import(`./steps.ts?${Date.now()}`)) as typeof import('./steps.ts');
+    const { steps } = (await import(`${module}?${Date.now()}`)) as typeof import('./steps.ts');
     if (!steps[name]) throw new Error('onbekende stap');
     seen = await steps[name](run);
   } catch (error) {
@@ -212,29 +270,28 @@ async function attempt(name: string) {
     for (const { context } of [...desks, ...projects])
       for (const other of context.pages()) if (!kept.has(other)) await other.close();
   }
+  passed.set(name, outcome === 'geslaagd');
   evidence.push({ name, utc, outcome, seen });
   writeFileSync(join(scratch, 'uitkomst.json'), redact(JSON.stringify(evidence, null, 2)));
   console.log(`${outcome === 'geslaagd' ? '✓' : '✗'} ${name}: ${outcome}`);
-  return outcome === 'geslaagd';
 }
 
-let failed = 0;
 try {
-  const { steps } = await import('./steps.ts');
+  const { steps } = (await import(module)) as typeof import('./steps.ts');
   const chosen = process.argv.slice(2).filter((name) => !name.startsWith('--'));
-  const last = rehearse ? ['rol-weg', 'geen-mediarecht', 'export-mycel'] : [];
+  const last = rehearse && !images ? ['rol-weg', 'geen-mediarecht', 'export-mycel'] : [];
   const names = chosen.length ? chosen : Object.keys(steps).filter((x) => !last.includes(x));
   for (const name of names) {
     // After rol-weg, A cannot open the editor again to repair an earlier step.
-    if (name === 'rol-weg' && failed && !rehearse) {
+    if (name === 'rol-weg' && failing() && !rehearse) {
       console.log('· rol-weg: wacht tot de eerdere stappen geslaagd zijn');
-      failed++;
+      passed.set(name, false);
       continue;
     }
-    if (!(await attempt(name))) failed++;
+    await attempt(name);
   }
-  if (failed && !rehearse) {
-    console.log('Wacht op .scratch/dki-4/next, met een stapnaam of "klaar".');
+  if (failing() && !rehearse) {
+    console.log(`Wacht op ${join(scratch, 'next')}, met een stapnaam of "klaar".`);
     for (const until = Date.now() + 40 * 60_000; Date.now() < until;) {
       await new Promise((resolve) => setTimeout(resolve, 1000));
       if (!existsSync(next)) continue;
@@ -244,9 +301,12 @@ try {
       await attempt(name);
     }
   }
+  process.exitCode = failing() ? 3 : 0;
+} catch (error) {
+  console.error('✗ het script stopte: ' + redact(String((error as Error).message)).slice(0, 900));
+  process.exitCode = 4;
 } finally {
   await browser.close();
   local?.stop();
   closeControl();
 }
-process.exitCode = failed ? 1 : 0;

@@ -57,3 +57,15 @@ Leg per proef SHA, tijd en uitkomst vast in de PR, zonder persoonsgegevens, toke
 4. Verwijder na de proef het wachtwoordbestand, het A-record en de toegangsbestanden in `~/.local/state/dki-3-staging/` op de beheer-Mac. Coolify ruimt het netwerk op. Wijzig de gedeelde certificaatopslag niet.
 
 Eén toegang intrekken kan zonder stop: Auth trekt de toekenning in en de eerstvolgende aanvraag wordt geweigerd. Een al gedownloade PNG valt daarbuiten.
+
+## 6. Beelden voor de handleiding
+
+`e2e/staging/beelden.ts` maakt de beelden en schermlabels voor de handleiding van Dreamkit Docs (DKI-9). Het gebruikt dezelfde opzet als de stagingproef van DKI-4 in `e2e/staging/run.ts`, met de vlag `--beelden`. Per scherm komt er een PNG in `.scratch/dki-9/beelden/`, en `beelden.json` en `beelden.md` noemen per beeld versie, route, rol, stap, tijd en de koppen, velden, knoppen en meldingen op het scherm. De routes: de zelfstandige ingang, beide projecten op hun eigen adres met download, de weigering bij een ander project, en per CMS-site de weg van Media via de editor terug naar het opgeslagen item, plus de melding bij een verlopen CMS-sessie. De teksten op de kaarten zijn verzonnen. Elk accountadres op een scherm wordt `redacteur@voorbeeld.nl`; blijft er een zichtbaar, dan mislukt die stap. De updatemelding van WordPress valt weg, want die hoort bij de site en niet bij de route. De labels uit de code staan in [Schermnamen en labels](schermnamen.md).
+
+1. Vraag `mycel` om twee open uitnodigingen met de rol Auteur, voor `jaapstronks+proef-beeldmaker-atelier@bureaubolster.nl` op `proefatelier` en `jaapstronks+proef-beeldmaker-collectie@bureaubolster.nl` op `proefcollectie`. Een uitnodiging werkt voor één account, dus één run.
+2. Maak `deelnemer-a` en `deelnemer-b` op de host volgens § 2, met de toegang in `~/.local/state/dki-3-staging/deelnemer-a.toegang` en `-b`. Voor WordPress leest het script `~/.local/state/dk801-proef/wortelschot-redacteur.toegang`.
+3. Oefen met `node e2e/staging/run.ts --rehearse --beelden`: een lokale beeldmaker met een nagemaakte Dreamkit ID tegen de echte site `wortelschot`. De browser accepteert dan alleen het eigen certificaat van de lokale beeldmaker. Dit zet beelden in Media van `wortelschot` en telt niet als levering.
+4. Draai vanuit deze repo, met Jaap erbij voor één Touch-ID: `../dreamkit-auth/scripts/image-creator-proefaccounts.py run -- node e2e/staging/run.ts --beelden`. Mislukt een stap, dan wacht het script: herstel `beelden.ts` en schrijf de stapnaam of `klaar` naar `.scratch/dki-9/next`. Het commando van Auth stopt na hooguit een uur.
+5. Haal daarna beide deelnemers van de host en controleer dat hun oude toegang `401` geeft. Meld de nieuwe proefbeelden en lidmaatschappen aan `mycel`, en de beelden op `wortelschot` aan `dreamkit`.
+
+**Exitcodes van het script**, ook voor de proef van DKI-4: `0` als elke stap slaagde, ook na herstel; `3` als een stap aan het eind niet geslaagd is; `4` als het script zelf stopte. Het commando van Auth geeft die code door. Een `1` komt daarom altijd van Auth: het opruimen is niet bevestigd, of er ging iets mis voordat het script startte. Lees dan stderr.
