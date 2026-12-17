@@ -5,19 +5,19 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 ## Claimbord
 
 - Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), uitrol wacht op DKA-108, project `dreamkit` op DKA-109.
-- Item 9, mbp, sinds 2026-12-17: het script is gemerged met [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13). De uitnodigingen van `mycel` staan open (MY-355, geleverd op 17 december), dus de run kan starten. Vraagt Jaap erbij voor één Touch-ID.
+- Item 20, mbp, sinds 2026-12-17: [PR #15](https://github.com/bolsterdigital/dreamkit-image-creator/pull/15) wacht op review.
 
 ## Open werk
 
-### 9. Dreamkit Docs kan de handleiding voor de beeldmaker nog niet schrijven [workhorse]
+### 9. De editor linkt nog niet naar de handleiding voor redacteuren [workhorse]
 
-Briefing DKI-9: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`. Het script en de labels zijn gemerged met [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13) (`2e88165`): `e2e/staging/beelden.ts`, [schermnamen](../reference/schermnamen.md) en [draaiboek § 6](../reference/staging-app.md#6-beelden-voor-de-handleiding). Nog te doen: één run met nieuwe accounts van Auth (één Touch-ID) en nieuwe deelnemerstoegang op de host. De twee uitnodigingen van `mycel` staan open (MY-355). Herstel eerst de oefenrun (item 20): een uitnodiging werkt voor één run. De Portal-tegel wordt niet gefotografeerd, want aanmelden bij Portal maakt daar een gebruiker.
+Wacht op: DKD-46. De beelden en schermnamen zijn geleverd: DKI-9 is gesloten met bewijs, de beelden staan in [`docs/reports/dki-9-handleiding/`](../reports/dki-9-handleiding/beelden.md) (`0b69f82`), en Docs heeft ze met briefing DKD-46. De beelden van het huisstijlbeheer volgen na de stagingproef van item 17.
 
-**Wat is er aan de hand:** Docs heeft twee helpadressen gereserveerd, een voor de redacteur en een voor de beheerder van de huisstijl. Zonder schermnamen en beelden van de werkende pilot blijven die pagina's leeg, en de beeldmaker linkt er nog niet heen.
+**Wat is er aan de hand:** Docs heeft voor redacteuren het helpadres https://docs.dreamkit.eu/handleidingen/nl/beeldmaker-afbeelding-in-huisstijl/ gereserveerd. Zolang de pagina niet gepubliceerd is, linkt de editor er niet heen, en vindt een redacteur geen uitleg vanuit de beeldmaker.
 
-**Goed gedaan:** Docs krijgt met een briefing de schermnamen, labels en beelden van de redacteursroute: ingang, Portal-tegel (alleen als label), editor, export en het opgeslagen beeld in Mycel en in WordPress, met versie, route, rol en stap per beeld. Voor het beheer van de huisstijl meldt de briefing dat die route nog niet bestaat (item 17).
+**Goed gedaan:** zodra Docs de publicatie meldt, krijgt de editor een onderstreepte tekstlink naar die pagina, op de plek waar een redacteur uitleg zoekt, zonder sessie- of projectgegevens in het adres. Schermnamen en de browserproeven gaan mee.
 
-**Klaar als:** Docs heeft die briefing en het bewijs staat bij DKI-9. De editor linkt naar het helpadres voor redacteuren zodra Docs de pagina heeft gepubliceerd.
+**Klaar als:** de link staat op staging en een browserproef dekt dat hij naar het gepubliceerde adres gaat.
 
 ### 5. De beeldmaker draait alleen besloten, met fictieve organisaties [workhorse]
 
@@ -89,6 +89,7 @@ Oppakken bij de eerste vraag erom, of samen met de opslagkeuze van item 5.
 
 ## Recently done
 
+- 2026-12-17, item 9, run voor de handleiding. 27 beelden met versie, route, rol en stap in `docs/reports/dki-9-handleiding/` (`0b69f82`), één run op staging, acht van acht. DKI-9 geleverd; Docs heeft DKD-46, opruimen via MY-363 en DK-836.
 - 2026-12-17, item 17, [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14). Een beheerder kan per project huisstijlen maken, vergelijken en publiceren, met eigen lettertypen. Nog niet uitgerold; dat wacht op DKA-108.
 - 2026-12-17, item 9, [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13). Het script voor de beelden van de handleiding en de schermnamen staan klaar; de run wacht op MY-355.
 - 2026-12-17, item 16, [PR #12](https://github.com/bolsterdigital/dreamkit-image-creator/pull/12) uitgerold. Een beeld kan niet meer naar de tijdelijke proefsite `beeldproef`. Staging draait `d47ba94`.
