@@ -204,7 +204,15 @@ try {
   const chosen = process.argv.slice(2).filter((name) => !name.startsWith('--'));
   const last = rehearse ? ['rol-weg', 'geen-mediarecht', 'export-mycel'] : [];
   const names = chosen.length ? chosen : Object.keys(steps).filter((x) => !last.includes(x));
-  for (const name of names) if (!(await attempt(name))) failed++;
+  for (const name of names) {
+    // After rol-weg, A cannot open the editor again to repair an earlier step.
+    if (name === 'rol-weg' && failed && !rehearse) {
+      console.log('· rol-weg: wacht tot de eerdere stappen geslaagd zijn');
+      failed++;
+      continue;
+    }
+    if (!(await attempt(name))) failed++;
+  }
   if (failed && !rehearse) {
     console.log('Wacht op .scratch/dki-4/next, met een stapnaam of "klaar".');
     for (const until = Date.now() + 40 * 60_000; Date.now() < until;) {
