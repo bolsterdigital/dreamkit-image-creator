@@ -4,21 +4,19 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 9, mbp, sinds 2026-12-17: script voor de beelden, uitnodigingen bij `mycel` aangevraagd.
+- Item 9, mbp, sinds 2026-12-17: het script staat in [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13) en wacht op review. De run wacht op de uitnodigingen van `mycel` (MY-355, na MY-353).
 
 ## Open werk
 
 ### 9. Dreamkit Docs kan de handleiding voor de beeldmaker nog niet schrijven [workhorse]
 
-Startbaar. Briefing DKI-9: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`. Voor de beelden zijn nodig: nieuwe accounts via het commando van Auth (één Touch-ID), twee nieuwe uitnodigingen van `mycel` voor dezelfde adressen, en nieuwe deelnemerstoegang op de host ([draaiboek § 2](../reference/staging-app.md#2-voorbereiden)). Gebruik voor WordPress `wortelschot`, want `beeldproef` is geen bestemming meer en wordt verwijderd (DK-832).
+Briefing DKI-9: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`. Het script en de labels staan in [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13): `e2e/staging/beelden.ts`, [schermnamen](../reference/schermnamen.md) en [draaiboek § 6](../reference/staging-app.md#6-beelden-voor-de-handleiding). Nog te doen na de merge: één run met nieuwe accounts van Auth (één Touch-ID), twee nieuwe uitnodigingen van `mycel` (MY-355) en nieuwe deelnemerstoegang op de host. De Portal-tegel wordt niet gefotografeerd, want aanmelden bij Portal maakt daar een gebruiker.
 
 **Wat is er aan de hand:** Docs heeft twee helpadressen gereserveerd, een voor de redacteur en een voor de beheerder van de huisstijl. Zonder schermnamen en beelden van de werkende pilot blijven die pagina's leeg, en de beeldmaker linkt er nog niet heen.
 
-**Goed gedaan:** Docs krijgt met een briefing de schermnamen, labels en beelden van de redacteursroute: ingang, Portal-tegel, editor, export en het opgeslagen beeld in Mycel en in WordPress, met versie, route, rol en stap per beeld. Voor het beheer van de huisstijl meldt de briefing dat die route nog niet bestaat (item 17).
+**Goed gedaan:** Docs krijgt met een briefing de schermnamen, labels en beelden van de redacteursroute: ingang, Portal-tegel (alleen als label), editor, export en het opgeslagen beeld in Mycel en in WordPress, met versie, route, rol en stap per beeld. Voor het beheer van de huisstijl meldt de briefing dat die route nog niet bestaat (item 17).
 
 **Klaar als:** Docs heeft die briefing en het bewijs staat bij DKI-9. De editor linkt naar het helpadres voor redacteuren zodra Docs de pagina heeft gepubliceerd.
-
-**Gaat mee als je `e2e/staging/` hiervoor gebruikt** ([review van PR #11](https://github.com/bolsterdigital/dreamkit-image-creator/pull/11#pullrequestreview-6389099399)): een mislukte stap krijgt een andere exitcode dan 1, want 1 betekent bij Auth dat het opruimen niet bevestigd is. Een herstelde stap telt niet meer als mislukt. `rol-weg` kan opnieuw nadat de rol al weg is. `--rehearse` negeert certificaatfouten alleen voor de lokale beeldmaker.
 
 ### 5. De beeldmaker draait alleen besloten, met fictieve organisaties [workhorse]
 
