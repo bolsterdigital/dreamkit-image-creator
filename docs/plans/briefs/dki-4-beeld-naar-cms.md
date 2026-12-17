@@ -19,7 +19,7 @@ Een redacteur klikt in Media op de knop voor een nieuw beeld, maakt het in de be
 | C    | Mycel, Dreamkit | Ieder de eigen CMS-pagina, met de exacte origin en twee proefsites terug aan Image Creator.                   | bij de ontvanger  |
 | D    | Image Creator   | De bestemmingen in Compose, een stagingstart en de [stagingproef](#stagingproef), voor beide CMS'en tegelijk. | `flagship-review` |
 
-**Stand 16 december 2026:** A is gemerged als `529126b` ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9#pullrequestreview-6368405711)). B is gepubliceerd: MY-346 voor Mycel en DK-801 voor Dreamkit. Beide ontvangers hebben hun proefsites gemeld, Mycel in DKI-14 en Dreamkit in DKI-15. D loopt daarom voor beide CMS'en tegelijk. De bestemmingen zijn gemerged in [PR #10](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10) ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10#pullrequestreview-6380690353)). De uitrol en de stagingproef staan open.
+**Stand 16 december 2026:** A is gemerged als `529126b` ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9#pullrequestreview-6368405711)). B is gepubliceerd: MY-346 voor Mycel en DK-801 voor Dreamkit. Beide ontvangers hebben hun proefsites gemeld, Mycel in DKI-14 en Dreamkit in DKI-15. D loopt daarom voor beide CMS'en tegelijk. De bestemmingen zijn gemerged in [PR #10](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10) ([review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/10#pullrequestreview-6380690353)). Staging draait die versie sinds 16 december, 22:13 UTC. De stagingproef wacht op twee accounts met een beeldmakerrol (DKA-107).
 
 ## Stap A: wat je bouwt
 
@@ -90,6 +90,15 @@ Neem in beide briefings het contract en de voorbeeldpagina uit stap A op, met de
 ## Stagingproef
 
 Voor stap D. Zet de bestemmingen van beide projecten in Compose. Dat `pilot-atelier` in Portal geen website heeft, verandert niet: vanuit Portal geopend blijft alleen de download over. Volg het [draaiboek](../../reference/staging-app.md) voor de SHA, de start en een toegang per deelnemer. Vraag Auth om proefaccounts. Leg per proef SHA's, tijd en uitkomst vast, zonder persoonsgegevens.
+
+**Al vastgesteld op 16 december 2026**, op `6afed2a9`, met tien wegwerpaccounts zonder rol uit `proefaccount.sh run`, alle verwijderd en teruggelezen:
+
+- Beide WordPress-sites openen het juiste project, dus `WINGS_IMAGE_CREATOR_PROJECT` klopt met DKI-15.
+- Geen loginpagina van Dreamkit ID stuurt `Cross-Origin-Opener-Policy`, ook niet die met wachtwoord en tweede factor. Het CMS-venster blijft tot het einde bereikbaar.
+- Mediarecht zonder beeldmakerrol, voor WordPress (22:22 UTC): Dreamkit ID weigert na de tweede factor (`APP-m92d`, de organisatie van het account heeft geen toegang tot het project). Iemand zonder rol binnen de juiste organisatie werd in DKA-95 geweigerd met `APP-asb43`. Geen projectinhoud en geen nieuw mediabestand.
+- Portal opent de beeldmaker met `noopener`. De proef "geopend vanuit Portal" kan daarom met het kale projectadres en hoeft geen Portal-gebruikers te maken.
+
+**Het script** staat op de branch `dki-4-stagingproef`, in `e2e/staging/`. `node e2e/staging/run.ts --rehearse` oefent tegen beide echte WordPress-sites met een lokale beeldmaker en een nagemaakte Dreamkit ID. Die oefening slaagde voor export, terugweg, twee projecten naast elkaar, verlopen sessie, verloren antwoord en alleen downloaden. Dat telt niet als stagingproef. Ongetest zijn de Mycel-stappen en het intrekken van de rol.
 
 | Proef                                                                        | Verwacht                                                                                         |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
