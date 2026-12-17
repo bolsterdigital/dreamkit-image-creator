@@ -1,0 +1,17 @@
+{
+  "zitadelProjectId": "404122826379886595",
+  "projects": {
+    "pilot-atelier": {
+      "name": "Proefatelier",
+      "orgId": "404122824265957379",
+      "role": "image-creator:pilot-atelier",
+      "brandRole": "image-creator-brand:pilot-atelier"
+    },
+    "pilot-collectie": {
+      "name": "Proefcollectie",
+      "orgId": "404122824534392835",
+      "role": "image-creator:pilot-collectie",
+      "brandRole": "image-creator-brand:pilot-collectie"
+    }
+  }
+}

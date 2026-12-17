@@ -1,15 +1,26 @@
 // Synthetic Dreamkit ID for the unit tests and the browser tests. Grant rows
 // follow the answer Dreamkit Auth recorded for DKA-87, with the live public ids.
 import { createHash, generateKeyPairSync, randomUUID, sign } from 'node:crypto';
-import { projects, zitadelProjectId } from '../../src/lib/server/projects.ts';
+import { readFileSync } from 'node:fs';
+import { readRegistry } from '../../src/lib/server/projects.ts';
 
 export const clientId = '404122828779028483';
 export const clientSecret = 'synthetic';
 export const zitadelAudience = '373957623235608579';
 
+/** The staging registry, as Compose sets it (tests/staging.test.ts compares them). */
+export const projectsJson = readFileSync(
+  new URL('../../fixtures/projects.json', import.meta.url),
+  'utf8',
+);
+export const registry = readRegistry({ IMAGE_CREATOR_PROJECTS: projectsJson })!;
+export const { zitadelProjectId, projects } = registry;
+
 const orgOf = (key: string) => projects.get(key)!.orgId;
 const roleOf = (key: string) => projects.get(key)!.role;
+const brandRoleOf = (key: string) => projects.get(key)!.brandRole!;
 
+/** A grant with the editor role, and with the brand role too for a manager. */
 export function grant(sub: string, projectKey: string, changes: object = {}) {
   return {
     orgId: orgOf(projectKey),
@@ -21,6 +32,13 @@ export function grant(sub: string, projectKey: string, changes: object = {}) {
     details: { resourceOwner: orgOf(projectKey) },
     ...changes,
   };
+}
+
+export function managerGrant(sub: string, projectKey: string, changes: object = {}) {
+  return grant(sub, projectKey, {
+    roleKeys: [roleOf(projectKey), brandRoleOf(projectKey)],
+    ...changes,
+  });
 }
 
 export function createIssuer(issuer: string, origin: string) {
@@ -44,6 +62,8 @@ export function createIssuer(issuer: string, origin: string) {
         b: [grant('b', 'pilot-collectie')],
         c: [],
         d: [grant('d', 'pilot-atelier'), grant('d', 'pilot-collectie')],
+        // Manages the brand of Proefatelier.
+        e: [managerGrant('e', 'pilot-atelier')],
       },
       lookup: undefined,
       offline: false,
@@ -96,7 +116,7 @@ export function createIssuer(issuer: string, origin: string) {
           keys: [{ ...keys.publicKey.export({ format: 'jwk' }), kid: 'test', use: 'sig' }],
         });
       case '/oauth/v2/authorize': {
-        const links = ['a', 'b', 'c', 'd'].map(
+        const links = ['a', 'b', 'c', 'd', 'e'].map(
           (sub) =>
             `<p><a href="${authorize(url.href, sub).replaceAll('&', '&amp;')}">Account ${sub}</a></p>`,
         );
@@ -141,7 +161,9 @@ export function createIssuer(issuer: string, origin: string) {
       }
       case '/oidc/v1/userinfo': {
         const sub = tokens.get(bearer);
-        return sub ? Response.json({ sub }) : new Response(null, { status: 401 });
+        return sub
+          ? Response.json({ sub, name: 'Account ' + sub, preferred_username: sub + '@example.org' })
+          : new Response(null, { status: 401 });
       }
       case '/auth/v1/usergrants/me/_search': {
         state.lookups++;

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '@fontsource/inter/latin-400.css';
-  import '@fontsource/inter/latin-700.css';
+  // The interface font. Cards load their own fonts (load-fonts.ts).
+  import '@fontsource-variable/inter/wght.css';
   import { nl } from '#lib/i18n/nl.ts';
 
   let { data, children } = $props();
@@ -20,7 +20,7 @@
     color: #191933;
     background: #faf9f6;
     font:
-      1rem/1.5 Inter,
+      1rem/1.5 'Inter Variable',
       sans-serif;
   }
   header {

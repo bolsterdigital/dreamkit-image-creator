@@ -3,17 +3,26 @@ import { randomBytes } from 'node:crypto';
 import { beforeEach, test, type TestContext } from 'node:test';
 import { setFlagsFromString } from 'node:v8';
 import { runInNewContext } from 'node:vm';
-import { projectAccess, requireProject } from '../src/lib/server/access.ts';
-import { projects } from '../src/lib/server/projects.ts';
+import { projectAccess, requireBrandAdmin, requireProject } from '../src/lib/server/access.ts';
 import { createSessions, readSettings, type Cookies } from '../src/lib/server/session.ts';
-import { clientId, clientSecret, createIssuer, grant } from './support/issuer.ts';
+import {
+  clientId,
+  clientSecret,
+  createIssuer,
+  grant,
+  managerGrant,
+  projects,
+  registry,
+  zitadelProjectId,
+} from './support/issuer.ts';
 
 const issuer = 'https://issuer.localhost';
 const origin = 'https://beeldmaker.localhost';
 const settings = { issuer, origin, clientId, clientSecret };
 const id = createIssuer(issuer, origin);
-const atelier = projects.get('pilot-atelier');
-const collection = projects.get('pilot-collectie');
+// What a route gets: the project, and whether the user may manage its brand.
+const atelier = { ...projects.get('pilot-atelier')!, brandAdmin: false };
+const collection = { ...projects.get('pilot-collectie')!, brandAdmin: false };
 const loginCookie = '__Host-image-creator-login-';
 
 beforeEach((t) => {
@@ -44,7 +53,7 @@ function browser() {
 }
 
 async function signedIn(sub: string) {
-  const sessions = createSessions(settings);
+  const sessions = createSessions(settings, zitadelProjectId);
   const { cookies, jar } = browser();
   const address = await sessions.signIn(cookies, '/projects/pilot-atelier');
   const callback = new URL(id.authorize(address, sub));
@@ -54,14 +63,16 @@ async function signedIn(sub: string) {
 
 test('sign-in asks for a code with S256, state, nonce and the agreed scope', async () => {
   const { cookies, jar } = browser();
-  const url = new URL(await createSessions(settings).signIn(cookies, '/projects/pilot-atelier'));
+  const url = new URL(
+    await createSessions(settings, zitadelProjectId).signIn(cookies, '/projects/pilot-atelier'),
+  );
   assert.equal(url.origin, issuer);
   const query = Object.fromEntries(url.searchParams);
   assert.equal(query.response_type, 'code');
   assert.equal(query.client_id, clientId);
   assert.equal(query.redirect_uri, origin + '/auth/callback');
   assert.equal(query.code_challenge_method, 'S256');
-  assert.equal(query.scope, 'openid urn:zitadel:iam:org:project:id:zitadel:aud');
+  assert.equal(query.scope, 'openid profile urn:zitadel:iam:org:project:id:zitadel:aud');
   assert.ok(query.state && query.nonce && query.code_challenge);
   assert.doesNotMatch(url.href, /pilot-atelier/);
   assert.deepEqual([...jar.keys()], [loginCookie + query.state]);
@@ -78,6 +89,8 @@ test('the browser gets an opaque cookie, and a callback works once in its own br
   const { sessions, cookies, jar, callback, destination, session } = await signedIn('a');
   assert.equal(destination, '/projects/pilot-atelier');
   assert.equal(session.sub, 'a');
+  // The name for a published revision; never the login name, which can be an address.
+  assert.equal(session.name, 'Account a');
   const cookie = jar.get('__Host-image-creator-session')!;
   assert.deepEqual(cookie.options, {
     path: '/',
@@ -100,7 +113,7 @@ test('the browser gets an opaque cookie, and a callback works once in its own br
 });
 
 test('two tabs can sign in next to each other, each to its own project', async () => {
-  const sessions = createSessions(settings);
+  const sessions = createSessions(settings, zitadelProjectId);
   const { cookies } = browser();
   const first = await sessions.signIn(cookies, '/projects/pilot-atelier');
   const second = await sessions.signIn(cookies, '/projects/pilot-collectie');
@@ -111,7 +124,7 @@ test('two tabs can sign in next to each other, each to its own project', async (
 });
 
 test('more than 10,000 anonymous attempts leave a running sign-in and the memory alone', async () => {
-  const sessions = createSessions(settings);
+  const sessions = createSessions(settings, zitadelProjectId);
   const { cookies } = browser();
   const address = await sessions.signIn(cookies, '/projects/pilot-atelier');
   const before = heapUsed();
@@ -125,7 +138,7 @@ test('more than 10,000 anonymous attempts leave a running sign-in and the memory
 });
 
 test('a login cookie hides its content and only works unchanged, for its own state', async () => {
-  const sessions = createSessions(settings);
+  const sessions = createSessions(settings, zitadelProjectId);
   const { cookies, jar } = browser();
   const start = async () => {
     const address = await sessions.signIn(cookies, '/projects/pilot-atelier');
@@ -154,7 +167,10 @@ test('a login cookie hides its content and only works unchanged, for its own sta
   }
   jar.set(name, cookie);
   // Another process has another key.
-  await assert.rejects(createSessions(settings).callback(cookies, search), /unknown or expired/);
+  await assert.rejects(
+    createSessions(settings, zitadelProjectId).callback(cookies, search),
+    /unknown or expired/,
+  );
   assert.equal(await sessions.callback(cookies, search), '/projects/pilot-atelier');
   assert.equal(jar.has(name), false);
 
@@ -166,7 +182,7 @@ test('a login cookie hides its content and only works unchanged, for its own sta
 });
 
 test('one browser keeps its ten latest logins, in small cookies', async () => {
-  const sessions = createSessions(settings);
+  const sessions = createSessions(settings, zitadelProjectId);
   const { cookies, jar } = browser();
   jar.set('other', { value: 'stays', options: {} });
   const addresses = [];
@@ -191,10 +207,29 @@ test('a sign-in returns to a project address or to the start page', async () => 
     ['/projects/a%2F..%2F..', '/'],
     ['/projects/pilot-atelier?next=1', '/'],
     ['/projects/pilot-atelier\n', '/'],
+    // The brand pages, so a manager returns where the session ran out.
+    ['/projects/pilot-atelier/huisstijl', '/projects/pilot-atelier/huisstijl'],
+    [
+      '/projects/pilot-atelier/huisstijl/lettertypen',
+      '/projects/pilot-atelier/huisstijl/lettertypen',
+    ],
+    [
+      '/projects/pilot-atelier/huisstijl/pilot-atelier-campagne/publiceren',
+      '/projects/pilot-atelier/huisstijl/pilot-atelier-campagne/publiceren',
+    ],
+    [
+      '/projects/pilot-atelier/huisstijl/x/archiveren',
+      '/projects/pilot-atelier/huisstijl/x/archiveren',
+    ],
+    ['/projects/pilot-atelier/huisstijl/x/anders', '/'],
+    ['/projects/pilot-atelier/huisstijl/' + 'x'.repeat(81), '/'],
+    ['/projects/pilot-atelier/huisstijl/x/publiceren?y=1', '/'],
+    ['/projects/pilot-atelier/huisstijl/..%2F..', '/'],
+    ['/projects/pilot-atelier/fonts/font-0123456789abcdef', '/'],
     ['//elders.example/projects/a', '/'],
     ['https://elders.example/projects/a', '/'],
   ] as const) {
-    const sessions = createSessions(settings);
+    const sessions = createSessions(settings, zitadelProjectId);
     const { cookies } = browser();
     const { search } = new URL(id.authorize(await sessions.signIn(cookies, asked), 'a'));
     assert.equal(await sessions.callback(cookies, search), expected, asked);
@@ -225,7 +260,7 @@ test('refuses tokens for another client, nonce, issuer or lifetime', async () =>
 });
 
 test('a tampered signature is refused', async (t) => {
-  const sessions = createSessions(settings);
+  const sessions = createSessions(settings, zitadelProjectId);
   const { cookies, jar } = browser();
   const { search } = new URL(id.authorize(await sessions.signIn(cookies, '/'), 'a'));
   t.mock.method(globalThis, 'fetch', async (input: string | URL, init?: RequestInit) => {
@@ -245,7 +280,7 @@ test('a tampered signature is refused', async (t) => {
 });
 
 test('a refusal by Dreamkit ID is told apart from a failed sign-in', async () => {
-  const sessions = createSessions(settings);
+  const sessions = createSessions(settings, zitadelProjectId);
   const { cookies } = browser();
   for (const [code, denied] of [
     ['access_denied', true],
@@ -293,17 +328,17 @@ test('A opens only A, B opens only B, and C opens nothing', async () => {
   ] as const) {
     const { session } = await signedIn(sub);
     const answers = ['pilot-atelier', 'pilot-collectie'].map((key) =>
-      projectAccess(issuer, session, key),
+      projectAccess(issuer, session, key, registry),
     );
     assert.deepEqual(await Promise.all(answers), expected, sub);
     for (const key of ['onbekend', '__proto__', '', 'PILOT-ATELIER'])
-      assert.equal(await projectAccess(issuer, session, key), 'denied');
+      assert.equal(await projectAccess(issuer, session, key, registry), 'denied');
   }
 });
 
 test('organisation, project, role and active state must come from one grant', async () => {
   const { session } = await signedIn('a');
-  const read = () => projectAccess(issuer, session, 'pilot-atelier');
+  const read = () => projectAccess(issuer, session, 'pilot-atelier', registry);
   const otherOrg = { orgId: collection!.orgId };
   for (const grants of [
     [grant('a', 'pilot-atelier', otherOrg)],
@@ -327,13 +362,52 @@ test('organisation, project, role and active state must come from one grant', as
     grant('a', 'pilot-atelier', { projectId: '1' }),
     grant('a', 'pilot-atelier'),
   ];
-  assert.equal(await read(), atelier);
+  assert.deepEqual(await read(), atelier);
+});
+
+test('managing a brand needs the editor role and the brand role in one active grant', async () => {
+  const { session } = await signedIn('a');
+  const { role, brandRole } = projects.get('pilot-atelier')!;
+  const elsewhere = projects.get('pilot-collectie')!;
+  const read = async () => {
+    const access = await projectAccess(issuer, session, 'pilot-atelier', registry);
+    return typeof access === 'object' ? access.brandAdmin : access;
+  };
+  for (const [grants, expected] of [
+    [[grant('a', 'pilot-atelier')], false],
+    [[managerGrant('a', 'pilot-atelier')], true],
+    // The brand role alone gives nothing, not even the editor.
+    [[grant('a', 'pilot-atelier', { roleKeys: [brandRole] })], 'denied'],
+    [[grant('a', 'pilot-atelier', { roleKeys: [role, elsewhere.brandRole] })], false],
+    // Both roles, but in a grant of another organisation.
+    [[managerGrant('a', 'pilot-atelier', { orgId: elsewhere.orgId })], 'denied'],
+    [[managerGrant('a', 'pilot-atelier', { state: 'USER_GRANT_STATE_INACTIVE' })], 'denied'],
+    // The brand role from another ZITADEL project does not add up with the editor role here.
+    [
+      [
+        grant('a', 'pilot-atelier'),
+        grant('a', 'pilot-atelier', { projectId: '1', roleKeys: [brandRole] }),
+      ],
+      false,
+    ],
+  ] as const) {
+    id.state.grants.a = [...grants];
+    assert.equal(await read(), expected, JSON.stringify(grants));
+  }
+  // A project without a brand role in the registry has no manager.
+  const { brandRole: _, ...editorOnly } = projects.get('pilot-atelier')!;
+  id.state.grants.a = [managerGrant('a', 'pilot-atelier')];
+  const without = { ...registry, projects: new Map([['pilot-atelier', editorOnly]]) };
+  assert.deepEqual(await projectAccess(issuer, session, 'pilot-atelier', without), {
+    ...editorOnly,
+    brandAdmin: false,
+  });
 });
 
 test('a withdrawn grant closes the same session on the next request', async () => {
   const { session } = await signedIn('a');
-  const read = () => projectAccess(issuer, session, 'pilot-atelier');
-  assert.equal(await read(), atelier);
+  const read = () => projectAccess(issuer, session, 'pilot-atelier', registry);
+  assert.deepEqual(await read(), atelier);
   id.state.grants.a = [];
   assert.equal(await read(), 'denied');
   id.tokens.clear();
@@ -342,7 +416,7 @@ test('a withdrawn grant closes the same session on the next request', async () =
 
 test('an outage or an incomplete answer is unavailable, never access', async () => {
   const { session } = await signedIn('a');
-  const read = () => projectAccess(issuer, session, 'pilot-atelier');
+  const read = () => projectAccess(issuer, session, 'pilot-atelier', registry);
   const row = grant('a', 'pilot-atelier');
   const answer = (totalResult: string | undefined, result: object[]) => () =>
     Response.json({ details: { totalResult }, result });
@@ -366,7 +440,7 @@ test('an outage or an incomplete answer is unavailable, never access', async () 
   id.state.offline = true;
   assert.equal(await read(), 'unavailable');
   id.state.offline = false;
-  assert.equal(await read(), atelier);
+  assert.deepEqual(await read(), atelier);
 });
 
 test('a route only gets the project itself', () => {
@@ -387,14 +461,34 @@ test('a route only gets the project itself', () => {
     );
 });
 
+test('the brand management only opens for a manager, with a refusal of its own', () => {
+  const manager = { ...atelier, brandAdmin: true };
+  assert.equal(requireBrandAdmin({ access: manager }), manager);
+  assert.throws(
+    () => requireBrandAdmin({ access: atelier }),
+    (error: { status?: number; body?: { reason?: string } }) =>
+      error.status === 403 && error.body?.reason === 'brand',
+  );
+  for (const [access, status] of [
+    ['denied', 403],
+    ['signed-out', 401],
+    ['unavailable', 503],
+  ] as const)
+    assert.throws(
+      () => requireBrandAdmin({ access }),
+      (error: { status?: number; body?: { reason?: string } }) =>
+        error.status === status && error.body?.reason === undefined,
+    );
+});
+
 test('logs name a reason without tokens, codes or secrets', async (t) => {
   const lines: string[] = [];
   t.mock.method(console, 'warn', (...parts: unknown[]) => void lines.push(parts.join(' ')));
   const { session, sessions, cookies } = await signedIn('a');
   id.state.lookup = () => Response.json({ token: session.accessToken }, { status: 502 });
-  await projectAccess(issuer, session, 'pilot-atelier');
+  await projectAccess(issuer, session, 'pilot-atelier', registry);
   id.state.offline = true;
-  await projectAccess(issuer, session, 'pilot-atelier');
+  await projectAccess(issuer, session, 'pilot-atelier', registry);
   await sessions.signOut(cookies);
   assert.deepEqual(lines, [
     '[auth] grant lookup failed: HTTP 502',

@@ -14,7 +14,9 @@ Een bevoegde beheerder zet de huisstijl van een organisatie in de beeldmaker zon
 
 Vier keuzes staan met advies in Dash: [Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes). Lees vóór het bouwen de terugkoppeling (`~/.claude/bin/dash-doc terugkoppeling dreamkit-image-creator-item-17-keuzes`). Deze brief volgt het advies. Wijkt Jaaps antwoord af, pas dan de scope aan en noem dat in de PR.
 
-1. **Fonts.** Alleen de catalogus met open fonts (SIL OFL). Geen eigen fontbestanden in deze versie.
+**Terugkoppeling van 17 december 2026:** vraag 2, 3 en 4 volgens advies. Vraag 1 week af: ook eigen fontbestanden met licentie ("zonder fonts in de echt eigen huisstijl heeft het weinig zin"; "gewoon met custom fonts, daar moeten we niet te moeilijk over doen"). Scope-aanpassing bij punt 1.
+
+1. **Fonts.** De catalogus met open fonts (SIL OFL), **plus eigen fontbestanden per project**: WOFF2, WOFF, TTF of OTF, hooguit 2 MB, één per familie en gewicht, met een verplichte licentietekst en een bevestiging dat de licentie gebruik in gedeelde beelden toestaat. Eenvoudig gehouden: de bytes staan in Postgres (`bytea`, tabel `brand_fonts`, onveranderlijk), niet in objectopslag; vervangen of verwijderen kan in deze versie niet. In het profiel is zo'n font `face: { kind: 'asset', asset: { id, sha256 } }`; het schema verandert niet. Bricolage Grotesque en Funnel Sans komen in de catalogus voor Dreamkit zelf.
 2. **Logo.** Niet in deze versie. Het logo komt met de layout die het plaatst (item 18). Daarmee is er nog geen objectopslag nodig.
 3. **Wie beheert.** Bolster kent de beheerrol toe op verzoek van de organisatie, via Dreamkit Auth. Geen zelfbediening, en geen impliciete toegang voor Bolster.
 4. **Eerste echte organisatie.** Advies: Dreamkit zelf (organisatie Bureau Bolster, project `dreamkit`), met Jaap als beheerder. Geen klantcontact nodig.
@@ -25,7 +27,7 @@ Vier keuzes staan met advies in Dash: [Huisstijlbeheer: vier keuzes voor item 17
 - **Beheer is aanvullend.** Beheren mag alleen wie in **dezelfde actieve gebruikerstoekenning** (organisatie en ZITADEL-project van het project) zowel de redacteursrol als de beheerrol heeft. De beheerrol alleen geeft niets: Portal toont dan ook geen link, dus de ingang en de app blijven gelijk. Een beheerrol voor een ander project telt niet.
 - **Portal verandert niet.** De beheerder komt via dezelfde link **Beeldmaker ↗** binnen en vindt in de app de navigatie naar **Huisstijl**. Eén link per project blijft het Portal-contract.
 - **Bron.** Handmatige invoer. Import uit WordPress (Wings-tokens), Mycel en Directus volgt later als eigen item, met dezelfde opslag en hetzelfde publiceerpad.
-- **Contract.** Het gepubliceerde profiel blijft `dreamkit.brand-profile/draft-1` (`src/lib/brand/profile.ts`). Het schema verandert niet. Beperkingen van deze versie (alleen catalogusfonts, geen logo) zijn een publiceerregel naast het schema, zodat latere bronnen hetzelfde contract houden.
+- **Contract.** Het gepubliceerde profiel blijft `dreamkit.brand-profile/draft-1` (`src/lib/brand/profile.ts`). Het schema verandert niet. Beperkingen van deze versie (fonts uit de catalogus of eigen bestanden van hetzelfde project, geen logo) zijn een publiceerregel naast het schema, zodat latere bronnen hetzelfde contract houden.
 
 ## Bouw
 
@@ -158,7 +160,7 @@ Drie actiegroepen: opslaan en publiceren, de publiceerstap, en de archiveerbeves
 | Eigenaar      | Levert                                                                                                                                                                                                                                   | Status                                                                |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | Dreamkit Auth | De rol `image-creator-brand:<projectKey>` in het stagingproject, opgenomen in de projectgrants van beide proeforganisaties, en de beheerrol als optie in `image-creator-proefaccounts.py` voor één proefdeelnemer. Teruggelezen waarden. | DKA-108, `dreamkit-auth--from--dreamkit-image-creator--2026-12-17.md` |
-| Dreamkit Auth | Het project voor de eerste echte organisatie, met beide rollen voor de gekozen beheerder.                                                                                                                                                | Nieuwe briefing na Jaaps keuze (vraag 4)                              |
+| Dreamkit Auth | Het project voor de eerste echte organisatie, met beide rollen voor de gekozen beheerder.                                                                                                                                                | DKA-109 (project `dreamkit`, Jaap), wacht op DKA-108                  |
 | Portal        | Niets. Het register krijgt voor de eerste echte organisatie een regel zoals elk project; dat is configuratie in Portal en gaat met de briefing voor die organisatie mee.                                                                 |                                                                       |
 | Dreamkit      | Registratie van het databasewachtwoord in het sleutelregister.                                                                                                                                                                           | Briefing bij aanmaak (stap B)                                         |
 | Dreamkit Docs | De helppagina voor de beheerder, na de merge, op basis van de bijgewerkte schermnamen en beelden van de stagingproef.                                                                                                                    | Briefing na de stagingproef                                           |
@@ -179,4 +181,4 @@ Daarna, als aparte stap: de beheerder van de eerste echte organisatie zet haar h
 
 ## Buiten deze brief
 
-Logo en eigen fontbestanden met licentie per medium (objectopslag), import uit WordPress, Mycel of Directus, een bronwissel, adapters voor Slides en video, en het bewaren van ontwerpen met profiel-ID en revisie. Elk een eigen item zodra het nodig is.
+Logo, licentie per medium en objectopslag, eigen fontbestanden vervangen of verwijderen, import uit WordPress, Mycel of Directus, een bronwissel, adapters voor Slides en video, en het bewaren van ontwerpen met profiel-ID en revisie. Elk een eigen item zodra het nodig is.

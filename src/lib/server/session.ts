@@ -4,10 +4,10 @@
 // is new for every process: a restart ends every session and every login.
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import * as oidc from 'openid-client';
-import { zitadelProjectId } from './projects.ts';
 
 const zitadelAudience = '373957623235608579';
-const scope = 'openid urn:zitadel:iam:org:project:id:zitadel:aud';
+// `profile` gives the name a published brand revision carries (item 17).
+const scope = 'openid profile urn:zitadel:iam:org:project:id:zitadel:aud';
 const sessionCookie = '__Host-image-creator-session';
 // One cookie per login, named after its state, so tabs cannot overwrite each other.
 const loginCookie = '__Host-image-creator-login-';
@@ -18,8 +18,10 @@ const sessionCapacity = 10_000;
 // Keeps the Cookie header of one browser far below the 16 kB that Node accepts.
 const loginsPerBrowser = 10;
 // The form of a project address, not its existence: the project page gives the
-// same refusal for an unknown project and for one without access.
-const projectAddress = /^\/projects\/[a-z0-9-]{1,64}$/;
+// same refusal for an unknown project and for one without access. The brand
+// pages of a project count too, so a manager returns there after a new sign-in.
+const projectAddress =
+  /^\/projects\/[a-z0-9-]{1,64}(?:\/huisstijl(?:\/[a-z0-9_-]{1,80}(?:\/(?:publiceren|archiveren))?)?)?$/;
 
 export interface Settings {
   issuer: string;
@@ -30,6 +32,8 @@ export interface Settings {
 
 export interface Session {
   sub: string;
+  /** The name claim at sign-in, shown with a published revision. Never an e-mail address. */
+  name?: string;
   accessToken: string;
   idToken: string;
   expiresAt: number;
@@ -100,7 +104,16 @@ function decrypt(key: Buffer, state: string, value: string): Login | undefined {
   }
 }
 
-export function createSessions({ issuer, origin, clientId, clientSecret }: Settings) {
+/** The display name from the ID token, or else from UserInfo; never `preferred_username`. */
+function displayName(...sources: Record<string, unknown>[]) {
+  for (const { name } of sources)
+    if (typeof name === 'string' && name.trim()) return name.trim().slice(0, 200);
+}
+
+export function createSessions(
+  { issuer, origin, clientId, clientSecret }: Settings,
+  zitadelProjectId: string,
+) {
   const loginKey = randomBytes(32);
   const sessions = new Map<string, Session>();
   const allowedAudiences = new Set([clientId, zitadelProjectId, zitadelAudience]);
@@ -202,7 +215,7 @@ export function createSessions({ issuer, origin, clientId, clientSecret }: Setti
         throw new SignInError('unexpected audience ' + audiences.join(' '));
       if ((audiences.length > 1 || claims.azp !== undefined) && claims.azp !== clientId)
         throw new SignInError('unexpected azp');
-      await oidc.fetchUserInfo(client, tokens.access_token, claims.sub);
+      const userInfo = await oidc.fetchUserInfo(client, tokens.access_token, claims.sub);
 
       const lifetime = Math.min(
         sessionLifetime,
@@ -215,6 +228,7 @@ export function createSessions({ issuer, origin, clientId, clientSecret }: Setti
       const id = oidc.randomState();
       sessions.set(id, {
         sub: claims.sub,
+        name: displayName(claims, userInfo),
         accessToken: tokens.access_token,
         idToken: tokens.id_token,
         expiresAt: Date.now() + lifetime * 1000,

@@ -1,4 +1,5 @@
-import type { DraftBrandProfile } from './brand/profile';
+import { faceFamily } from './brand/fonts.ts';
+import type { DraftBrandProfile } from './brand/profile.ts';
 
 export const side = 1080;
 const margin = 84;
@@ -14,7 +15,7 @@ function fit(
 ) {
   const words = text.trim().split(/\s+/);
   for (let size = max; size >= min; size -= 2) {
-    ctx.font = `${font.weight} ${size}px "${font.family}"`;
+    ctx.font = `${font.weight} ${size}px "${faceFamily(font)}"`;
     const lines: string[] = [];
     let line = '';
     for (const word of words) {

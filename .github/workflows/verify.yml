@@ -7,6 +7,22 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    # The tests make their own databases next to this one and drop them again.
+    services:
+      postgres:
+        image: postgres:16.15-alpine
+        env:
+          POSTGRES_USER: image_creator
+          POSTGRES_PASSWORD: image_creator
+          POSTGRES_DB: image_creator
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U image_creator"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://image_creator:image_creator@localhost:5432/image_creator
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
