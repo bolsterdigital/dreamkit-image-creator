@@ -42,7 +42,7 @@ async function stored({ cms }: Desk, editor: Page) {
   await expect(status(editor)).toHaveText(`Het beeld staat in Media van ${cms.name}.`, slow);
 }
 
-/** Export and the way back, with the windows of both projects open at once. */
+/** Export and the way back, with the windows of every site of this kind open at once. */
 async function exportFrom(run: Run, kind: string) {
   const desks = run.desks.filter(({ cms }) => cms.kind === kind);
   const seen = [];
@@ -79,7 +79,7 @@ async function otherProject(run: Run) {
   const seen = [];
   for (const desk of run.desks) {
     const { editor } = await openEditor(run, desk);
-    const other = run.desks.find(({ cms }) => cms.project !== desk.cms.project)!.cms.project;
+    const other = run.projects.find(({ key }) => key !== desk.cms.project)!.key;
     const answer = await editor.goto(`${run.editor}/projects/${other}`);
     expect(answer!.status()).toBe(403);
     await expect(editor.getByRole('heading', { name: refused })).toBeVisible();
@@ -143,9 +143,9 @@ async function answerLost(run: Run) {
 /** Without a CMS window, as from Portal: its link opens the same address. */
 async function downloadOnly(run: Run) {
   const seen = [];
-  for (const { cms, account, context } of run.desks.filter(({ cms }) => cms.kind === 'wordpress')) {
+  for (const { key, account, context } of run.projects) {
     const editor = await context.newPage();
-    await editor.goto(`${run.editor}/projects/${cms.project}`);
+    await editor.goto(`${run.editor}/projects/${key}`);
     await run.signIn(editor, account, () => button(editor, 'Download PNG'));
     await expect(button(editor, 'Download PNG')).toBeEnabled();
     await editor.waitForTimeout(4000); // longer than the editor waits for a CMS page
@@ -156,7 +156,7 @@ async function downloadOnly(run: Run) {
     const size = [png.readUInt32BE(16), png.readUInt32BE(20)];
     expect(size).toEqual([1080, 1080]);
     await editor.close();
-    seen.push({ project: cms.project, size });
+    seen.push({ project: key, size });
   }
   return seen;
 }

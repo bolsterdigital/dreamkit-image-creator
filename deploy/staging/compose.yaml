@@ -20,8 +20,7 @@ services:
       IMAGE_CREATOR_DESTINATIONS: >-
         {
         "pilot-atelier": [
-        {"name": "Proefatelier", "origin": "https://admin.try.dreamkit.eu", "site": "proefatelier"},
-        {"name": "Beeldproef", "origin": "https://beeldproef.staging.dreamkit.eu"}
+        {"name": "Proefatelier", "origin": "https://admin.try.dreamkit.eu", "site": "proefatelier"}
         ],
         "pilot-collectie": [
         {"name": "Proefcollectie", "origin": "https://admin.try.dreamkit.eu", "site": "proefcollectie"},
