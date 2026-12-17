@@ -80,7 +80,7 @@ Het volume `image-creator-db` blijft bij een stop staan. Maak vóór het verwijd
 
 ## 7. Database: eerste vulling, back-up en terugzetten
 
-Coolify noemt de containers naar dienst en app-UUID; zoek de namen op met `docker ps --filter name=9yetlddfnze4ewi8hf65yggw`. Hieronder heten ze `<app>` en `<db>`.
+Coolify noemt de containers naar app-UUID en dienst: `<app>` is `9yetlddfnze4ewi8hf65yggw-app-1`, `<db>` is `9yetlddfnze4ewi8hf65yggw-db-1`. Controleer ze met `docker ps --filter name=9yetlddfnze4ewi8hf65yggw`.
 
 **Eerste vulling.** Na de eerste start is de catalogus leeg. Het image bevat de huisstijlen die tot item 17 in de code stonden (`fixtures/brands/`). Het script migreert eerst en zet dan elk bestand als revisie 1 van een gepubliceerd profiel, in de volgorde van de argumenten; het eerste profiel wordt de standaard in de editor. Een profiel dat al bestaat slaat het over, dus nog een keer draaien verandert niets.
 
