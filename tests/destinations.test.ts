@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readDestinations } from '../src/lib/server/destinations.ts';
+import { projects } from './support/issuer.ts';
 
 const read = (value?: unknown) =>
-  readDestinations({
-    IMAGE_CREATOR_DESTINATIONS: typeof value === 'object' ? JSON.stringify(value) : undefined,
-  });
+  readDestinations(
+    { IMAGE_CREATOR_DESTINATIONS: typeof value === 'object' ? JSON.stringify(value) : undefined },
+    projects,
+  );
 const atelier = { name: 'Atelier', origin: 'https://atelier.example' };
 
 test('each project gets its own destinations, and none without the setting', () => {
@@ -77,7 +79,7 @@ test('a mistake names the variable and the place', () => {
     [JSON.stringify({ 'pilot-atelier': [{ ...atelier, sites: 'a' }] }), 'pilot-atelier.0: '],
   ] as const)
     assert.throws(
-      () => readDestinations({ IMAGE_CREATOR_DESTINATIONS: value }),
+      () => readDestinations({ IMAGE_CREATOR_DESTINATIONS: value }, projects),
       (error: Error) =>
         error.message.startsWith('IMAGE_CREATOR_DESTINATIONS ') && error.message.includes(message),
       value,
