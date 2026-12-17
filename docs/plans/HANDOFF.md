@@ -1,20 +1,20 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Bouwbrief item 17 (eigen huisstijl), tier flagship-review
+# Bouw item 17 (huisstijlbeheer), tier flagship-review
 
-Schrijf de bouwbrief voor [item 17](TODO.md): een bevoegde beheerder zet de huisstijl van een echte organisatie in de beeldmaker, zonder codewijziging. Jaap koos op 17 december dat item 17 vóór item 18 (fotolayout) gaat. Het bouwen zelf is `flagship-review`: de workhorse bouwt, een flagship-sessie reviewt en merget.
+Bouw [item 17](TODO.md) volgens de [bouwbrief](briefs/item-17-huisstijl.md): projectregister uit configuratie, Postgres voor concepten en onveranderlijke revisies, fontcatalogus, beheerrol, publiceerregels en de beheerschermen. De workhorse bouwt; een onafhankelijke flagship-sessie reviewt de exacte SHA en merget.
 
 ## Stand bij vertrek
 
-17 december 2026. [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13) is gemerged als `2e88165` (script en schermnamen voor item 9). De run van item 9 wacht op MY-355 in `mycel`, en dat wacht weer op MY-353. Staging draait ongewijzigd `d47ba94`. `docs/plans/briefs/` is leeg.
+17 december 2026. De bouwbrief staat op `main`. Jaap kreeg vier keuzes met advies in Dash ([Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes)): alleen open fonts, logo later, een aparte beheerrol, Dreamkit als eerste organisatie. Dreamkit Auth maakt de beheerrol voor staging (DKA-108); de code wacht daar niet op, de stagingproef wel. MY-355 is nog niet geleverd, dus de run van item 9 wacht nog. Staging draait ongewijzigd `d47ba94`.
 
 ## Opdracht
 
-1. Lees item 17 in `TODO.md`, het [huisstijlcontract](../reference/brand-profile.md), het [integratieoverzicht](../reference/integrations.md), `fixtures/brands/` en `src/lib/server/projects.ts`. De repo-`CLAUDE.md` zegt: wijzigingen aan auth, tenantgrenzen of credentials krijgen een afzonderlijke briefing en onafhankelijke flagship-review.
-2. Schrijf de bouwbrief in `docs/plans/briefs/item-17-huisstijl.md`. Leg vast: opslag van profielen en gepubliceerde revisies, wie per project een huisstijl mag lezen en wijzigen (welke rol in Dreamkit ID of Portal), fontrechten, en de eerste bron (handmatige invoer of import, met voorbeeld en publiceren). Beschrijf de beheerschermen; laad daarvoor `ui-action-layout`. Die schermen worden later de tweede helppagina van Dreamkit Docs.
-3. Vraagt het beheerrecht een nieuwe rol of grant bij Dreamkit ID of Portal, maak dan per integratie-eigenaar een briefing (`~/.claude/bin/meta briefings.sh new --from dreamkit-image-creator --to <repo> --topic <slug>`, daarna `publish`). Bouw dat deel niet zelf.
-4. Moet Jaap iets beslissen (bijvoorbeeld fontrechten of wie beheerder is bij een klant), zet die vragen met advies in een document in Dash (skill `dash-documenten`) en link het in het slotbericht.
-5. Werk item 17 in `TODO.md` bij met de link naar de brief, en overschrijf deze handoff. Is MY-355 dan geleverd (`~/.claude/bin/briefing-status MY-355`), dan wordt het eerste punt uit het doorgeefblok de opdracht; anders gaat het met de `Wacht op:`-regel mee. Neem het doorgeefblok over.
+1. Claim item 17 op het claimbord in `TODO.md`.
+2. Lees Jaaps antwoorden: `~/.claude/bin/dash-doc stand dreamkit-image-creator-item-17-keuzes` en `~/.claude/bin/dash-doc terugkoppeling dreamkit-image-creator-item-17-keuzes`. Nog geen antwoord: bouw volgens het advies. Wijkt een antwoord af, pas de scope aan volgens § Beslissingen van Jaap in de brief, noem het in de PR en sluit af met `dash-doc verwerkt`.
+3. Bouw op een branch volgens de brief, stap A tot en met F, met de tests en de UI-gate. Laad `ui-action-layout`. Werk [schermnamen](../reference/schermnamen.md) en het [stagingdraaiboek](../reference/staging-app.md) bij (database, eerste vulling, `pg_dump`).
+4. `npm run verify` en `npx playwright test` groen. Open de PR met in de body de UI-gate per actiegroep en de regel "wacht op flagship-review". Niet zelf mergen en niet uitrollen.
+5. Overschrijf deze handoff met de review-en-merge-sessie voor die PR (rol `stuur`, tier `flagship-review`). Neem het doorgeefblok over en zet de uitrol en stagingproef van item 17 er als punt bij.
 
 ## Doorgeefblok
 
@@ -23,8 +23,9 @@ Schrijf de bouwbrief voor [item 17](TODO.md): een bevoegde beheerder zet de huis
   2. Draai één keer volgens [§ 6](../reference/staging-app.md#6-beelden-voor-de-handleiding): `../dreamkit-auth/scripts/image-creator-proefaccounts.py run -- node e2e/staging/run.ts --beelden`. Exit `0` is alles geslaagd, `3` een stap niet, `4` het script zelf, `1` komt van Auth (lees stderr).
   3. Haal beide deelnemers van de host en controleer `401` op hun oude toegang.
   4. Kies de beelden, zet ze met `beelden.md` en `beelden.json` in `docs/reports/dki-9-handleiding/` en commit.
-  5. Lever aan `dreamkit-docs` met een briefing: link naar die map op een vaste commit, naar [schermnamen](../reference/schermnamen.md), en meld dat de Portal-tegel alleen als label komt en dat het beheer van de huisstijl nog niet bestaat (item 17). Registreer daarna het bewijs op DKI-9 (`briefings.sh evidence` en `close --outcome delivered`). Daarna mag Dreamkit het account op `wortelschot` verwijderen (DK-832).
+  5. Lever aan `dreamkit-docs` met een briefing: link naar die map op een vaste commit, naar [schermnamen](../reference/schermnamen.md), en meld dat de Portal-tegel alleen als label komt en dat het beheer van de huisstijl in item 17 gebouwd wordt. Registreer daarna het bewijs op DKI-9 (`briefings.sh evidence` en `close --outcome delivered`). Daarna mag Dreamkit het account op `wortelschot` verwijderen (DK-832).
   6. Meld de nieuwe proefbeelden en lidmaatschappen aan `mycel` en de beelden op `wortelschot` aan `dreamkit`, met de item-id's uit `.scratch/dki-9/uitkomst.json`.
+- **Item 17, uitrol en stagingproef.** Na de merge. Wacht op: DKA-108. Database en geheim op staging, eerste vulling, dan de [stagingproef](briefs/item-17-huisstijl.md#stagingproef). Daarna de briefing aan Dreamkit Auth voor het project van de eerste echte organisatie.
 - **Item 18, bouwbrief fotolayout.** Na item 17 (Jaap, 17 december). Begint met kijken welke beelden drie organisaties de afgelopen maand maakten.
 
 ### Beheer van de host

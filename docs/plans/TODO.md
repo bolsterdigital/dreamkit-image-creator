@@ -30,13 +30,13 @@ Voor een eerste echte organisatie is ook item 17 nodig.
 
 ### 17. Een echte organisatie kan haar huisstijl nog niet in de beeldmaker krijgen [flagship-review]
 
-Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Eerst een bouwbrief. Gaat vóór item 18 (Jaap, 17 december).
+Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Gaat vóór item 18 (Jaap, 17 december). Bouwbrief: [item-17-huisstijl.md](briefs/item-17-huisstijl.md). Vier keuzes met advies staan in Dash ([Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes)); de brief volgt het advies. Dreamkit Auth levert de beheerrol voor de stagingproef (DKA-108).
 
 **Wat is er aan de hand:** de drie huisstijlen staan als fictieve bestanden in de code (`fixtures/brands/`, `src/lib/server/projects.ts`). Een nieuwe organisatie of een andere kleur vraagt nu een codewijziging en een uitrol. Het [huisstijlcontract](../reference/brand-profile.md) beschrijft een catalogus met bronnen en vaste revisies, maar die is niet gebouwd.
 
 **Goed gedaan:** een bevoegde beheerder vult voor een project één profiel in of importeert het, ziet een voorbeeld en publiceert een revisie. De editor leest de gepubliceerde revisie. Begin met handmatige invoer; koppelingen met Mycel, WordPress en Directus volgen apart.
 
-**Klaar als:** een bouwbrief legt opslag, beheerrecht, fontrechten en de eerste bron vast. Daarna is het item af als een tweede echte huisstijl zonder codewijziging in de editor staat.
+**Klaar als:** de brief is gebouwd, gereviewd en op staging beproefd, en de huisstijl van de eerste echte organisatie staat via de beheerschermen in de editor, zonder codewijziging.
 
 ### 18. Een redacteur kan alleen tekst op een kleurvlak maken [workhorse]
 
