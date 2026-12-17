@@ -1,7 +1,5 @@
 **Rol:** uitvoer
 
-Wacht op: DKA-107
-
 # DKI-4 stap D, stagingproef met accounts
 
 Uitvoerwerk voor de workhorse, op de MacBook met Jaap erbij voor één Touch-ID.
@@ -10,7 +8,7 @@ Uitvoerwerk voor de workhorse, op de MacBook met Jaap erbij voor één Touch-ID.
 
 16 december 2026. Staging draait besloten op `6afed2a9a6ef37d56426b94ce8479265c6364da1`, met per project een Mycel- en een WordPress-bestemming. De Compose op de host is gecontroleerd en de probe slaagt voor `beheer`, `deelnemer-a` en `deelnemer-b`.
 
-De proef zelf kan pas met twee accounts die een beeldmakerrol hebben. Auth levert daarvoor één commando (DKA-107). Wat zonder die accounts te bewijzen was, staat in de [bouwbrief](briefs/dki-4-beeld-naar-cms.md#stagingproef).
+De proef zelf kan pas met twee accounts die een beeldmakerrol hebben. Auth heeft daarvoor één commando geleverd (DKA-107, terugbriefing DKI-19). Wat zonder die accounts te bewijzen was, staat in de [bouwbrief](briefs/dki-4-beeld-naar-cms.md#stagingproef).
 
 ## Opdracht
 

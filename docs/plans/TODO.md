@@ -16,7 +16,7 @@ Tier: de export raakt rechten en projectscheiding.
 
 **Goed gedaan:** een redacteur opent de beeldmaker vanuit Media, kiest **Zet in Media** en vindt het beeld met alt-tekst terug in het CMS van het eigen project. Mycel en WordPress gebruiken hetzelfde [berichtcontract](../reference/cms-export.md). De export in de editor is klaar ([PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9)). De CMS-pagina's in Mycel (MY-346) en WordPress (DK-801) zijn klaar, elk met twee proefsites. Staging draait de versie met export en bestemmingen. Nu volgt de stagingproef (stap D).
 
-**Wacht op:** DKA-107, twee proefaccounts met een beeldmakerrol. Het proefscript staat klaar op de branch `dki-4-stagingproef`.
+Auth heeft het commando voor twee proefaccounts met een beeldmakerrol geleverd (DKA-107, terugbriefing DKI-19). Het proefscript staat klaar op de branch `dki-4-stagingproef`.
 
 **Klaar als:** de [stagingproef](briefs/dki-4-beeld-naar-cms.md#stagingproef) is voor beide CMS'en geslaagd: projectscheiding, alt-tekst, terugweg en gedrag bij uitval. De uitkomst staat als bewijs bij `dreamkit-image-creator--from--mycel--2026-12-16.md` (DKI-14) en `dreamkit-image-creator--from--dreamkit--2026-12-16.md` (DKI-15), en `dreamkit` heeft bericht dat de proefaccounts weg kunnen (DK-819). De gebruikersroute voor Docs is item 9.
 
