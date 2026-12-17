@@ -15,6 +15,31 @@ services:
       IMAGE_CREATOR_OIDC_CLIENT_ID: '404122828779028483'
       # Zonder waarde: komt als runtimevariabele uit Coolify.
       IMAGE_CREATOR_OIDC_CLIENT_SECRET:
+      # Welke organisatie, ZITADEL-project en rollen een project openen. De
+      # waarden zijn publiek; een ongeldige waarde stopt de start. Gelijk aan
+      # fixtures/projects.json (tests/projects.test.ts).
+      IMAGE_CREATOR_PROJECTS: >-
+        {
+        "zitadelProjectId": "404122826379886595",
+        "projects": {
+        "pilot-atelier": {
+        "name": "Proefatelier",
+        "orgId": "404122824265957379",
+        "role": "image-creator:pilot-atelier",
+        "brandRole": "image-creator-brand:pilot-atelier"
+        },
+        "pilot-collectie": {
+        "name": "Proefcollectie",
+        "orgId": "404122824534392835",
+        "role": "image-creator:pilot-collectie",
+        "brandRole": "image-creator-brand:pilot-collectie"
+        }
+        }
+        }
+      # De huisstijlcatalogus. Het wachtwoord komt als runtimevariabele uit
+      # Coolify (Build time uit); pg leest het uit PGPASSWORD.
+      DATABASE_URL: 'postgres://image_creator@db:5432/image_creator'
+      PGPASSWORD: ${IMAGE_CREATOR_DB_PASSWORD:?}
       # Waar een beeld van een project heen mag. Mycel-sites delen één adres en
       # hebben `site`, een WordPress-site heeft een eigen adres.
       IMAGE_CREATOR_DESTINATIONS: >-
@@ -27,8 +52,12 @@ services:
         {"name": "Wortelschot", "origin": "https://wortelschot.staging.dreamkit.eu"}
         ]
         }
+    depends_on:
+      db:
+        condition: service_healthy
     networks:
       - proxy
+      - db
     # Lijstvorm: Coolify voegt bij Raw Compose eigen labels als lijst-items toe.
     labels:
       - 'traefik.enable=true'
@@ -45,7 +74,35 @@ services:
       - 'traefik.http.middlewares.image-creator-participants.basicauth.usersfile=/traefik/image-creator-staging.htpasswd'
       - 'traefik.http.middlewares.image-creator-participants.basicauth.removeheader=true'
       - 'traefik.http.services.image-creator-staging.loadbalancer.server.port=3000'
+  # Alleen bereikbaar voor de app: geen poort, geen proxy, geen uitgaand verkeer.
+  db:
+    image: postgres:16.15-alpine
+    read_only: true
+    user: postgres
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: image_creator
+      POSTGRES_DB: image_creator
+      POSTGRES_PASSWORD: ${IMAGE_CREATOR_DB_PASSWORD:?}
+    volumes:
+      - image-creator-db:/var/lib/postgresql/data
+    tmpfs:
+      - /var/run/postgresql:uid=70,gid=70
+      - /tmp:uid=70,gid=70
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'image_creator', '-d', 'image_creator']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - db
+volumes:
+  image-creator-db:
 networks:
+  db:
+    internal: true
   # Coolify maakt dit netwerk (de app-UUID) vlak voor de start, sluit alleen de
   # proxy aan en ruimt het bij stoppen op. De app bereikt hierover Dreamkit ID.
   proxy:

@@ -11,5 +11,7 @@ export default defineConfig({
     env: { PORT: '4289' },
     url: app + '/health',
     ignoreHTTPSErrors: true,
+    // SIGTERM, so e2e/serve.ts can drop its database; without it Playwright sends SIGKILL.
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 20_000 },
   },
 });

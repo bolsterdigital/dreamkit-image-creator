@@ -1,16 +1,24 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import type { Handle } from '@sveltejs/kit/hooks';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
 import { projectAccess, type Access } from '#lib/server/access.ts';
-import { sessions, settings } from '#lib/server/auth.ts';
+import { registry, sessions, settings } from '#lib/server/auth.ts';
+import { database } from '#lib/server/database.ts';
+import { migrate } from '#lib/server/db/index.ts';
 // Loaded here so that invalid destinations stop the app at the start.
 import '#lib/server/destinations.ts';
 import { reason } from '#lib/server/session.ts';
 
+/** Runs before the server listens: no database or a failed migration stops the start. */
+export const init: ServerInit = async () => {
+  if (!database) throw new Error('DATABASE_URL is missing');
+  await migrate(database);
+};
+
 async function readAccess({ cookies }: RequestEvent, projectKey: string): Promise<Access> {
-  if (!sessions || !settings) return 'unavailable';
+  if (!sessions || !settings || !registry) return 'unavailable';
   const session = sessions.current(cookies);
   if (!session) return 'signed-out';
-  const access = await projectAccess(settings.issuer, session, projectKey);
+  const access = await projectAccess(settings.issuer, session, projectKey, registry);
   if (access === 'signed-out') sessions.end(cookies);
   return access;
 }
@@ -27,17 +35,17 @@ export const handle: Handle = async ({ event, resolve }) => {
       request.headers.get('accept')?.includes('text/html');
     if (locals.access === 'signed-out' && opensPage) {
       try {
-        locals.signIn = await sessions?.signIn(
-          cookies,
-          '/projects/' + encodeURIComponent(projectKey),
-        );
+        // session.ts sends anything but a project or brand page to the start page.
+        locals.signIn = await sessions?.signIn(cookies, event.url.pathname);
       } catch (error) {
         console.warn('[auth] sign-in could not start:', reason(error));
         locals.access = 'unavailable';
       }
     }
   }
-  locals.signedIn = !!sessions?.current(cookies);
+  const session = sessions?.current(cookies);
+  locals.signedIn = !!session;
+  locals.author = session && { sub: session.sub, name: session.name };
 
   const response = await resolve(event);
   // Never add Cross-Origin-Opener-Policy, not even same-origin-allow-popups. A
