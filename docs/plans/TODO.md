@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 21, mbp, sinds 2026-12-17: branch `item-21-kapot-lettertype`, PR volgt.
+- Item 21, mbp, sinds 2026-12-17: [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) wacht op review-en-merge.
 - Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), uitrol wacht op DKA-108, project `dreamkit` op DKA-109.
 
 ## Open werk
