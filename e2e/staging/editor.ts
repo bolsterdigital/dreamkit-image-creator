@@ -2,6 +2,7 @@
 // proof sites expect. Only the test browser resolves that name to here, and its
 // Dreamkit ID is synthetic. The CMS pages are the real ones.
 import { execFileSync, spawn } from 'node:child_process';
+import { createHash, X509Certificate } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { request, type RequestListener } from 'node:http';
 import { createServer } from 'node:https';
@@ -32,6 +33,10 @@ export async function startEditor(origin: string) {
     { stdio: 'ignore' },
   );
   const tls = { key: readFileSync(key), cert: readFileSync(cert) };
+  // The browser accepts this one certificate and no other: a certificate error
+  // on the real WordPress sites still stops the rehearsal.
+  const spki = new X509Certificate(tls.cert).publicKey.export({ type: 'spki', format: 'der' });
+  const pin = createHash('sha256').update(spki).digest('base64');
   const issuer = 'https://localhost:' + idp;
   const id = createIssuer(issuer, origin);
   const identity: RequestListener = async (req, res) => {
@@ -80,7 +85,10 @@ export async function startEditor(origin: string) {
   }
   return {
     issuer,
-    args: [`--host-resolver-rules=MAP ${host}:443 127.0.0.1:${front}`],
+    args: [
+      `--host-resolver-rules=MAP ${host}:443 127.0.0.1:${front}`,
+      `--ignore-certificate-errors-spki-list=${pin}`,
+    ],
     stop() {
       child.kill();
       for (const server of servers) server.close().closeAllConnections();

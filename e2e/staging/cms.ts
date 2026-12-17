@@ -15,6 +15,10 @@ export interface Cms {
   /** The name the editor shows for this destination. */
   name: string;
   createPage: string;
+  /** The role of the account on this site, as the CMS gives it. */
+  role(page: Page): Promise<string>;
+  /** The version of the CMS side, where the page shows one. */
+  version(page: Page): Promise<string>;
   /** Opens the CMS and signs in there. The same call works in a second tab. */
   signIn(page: Page): Promise<void>;
   openButton(page: Page): ReturnType<Page['locator']>;
@@ -44,6 +48,21 @@ export function wordpress(
       await page.locator('#user_pass').fill(login.password);
       await page.locator('#wp-submit').click();
       await page.waitForURL(/wp-admin/);
+    },
+    async role(page) {
+      const nonce = await (
+        await page.request.get(origin + '/wp-admin/admin-ajax.php?action=rest-nonce')
+      ).text();
+      const answer = await page.request.get(origin + '/wp-json/wp/v2/users/me?context=edit', {
+        headers: { 'X-WP-Nonce': nonce },
+      });
+      const { roles = [] } = (await answer.json()) as { roles?: string[] };
+      return 'WordPress ' + roles.join(', ');
+    },
+    async version(page) {
+      const script = page.locator('script[src*="wings-image-creator/assets/image-creator.js"]');
+      const src = (await script.getAttribute('src')) ?? '';
+      return 'wings-image-creator ' + (new URL(src, origin).searchParams.get('ver') ?? '?');
     },
     openButton: (page) => page.locator('#wings-image-creator-open'),
     links: (page) => page.locator('#wings-image-creator-stored a'),
@@ -100,6 +119,9 @@ export function mycel(
       await page.locator('main a[href*="start=1"]').click();
       await signInWithId(page, account, () => page.url() === origin + media);
     },
+    // Mycel shows neither the role nor a version. The role is that of the invitation.
+    role: async () => 'Mycel Auteur',
+    version: async () => 'Mycel, zonder versieadres',
     openButton: (page) => page.getByRole('button', { name: 'Beeldmaker openen' }),
     links: (page) => page.locator('[data-results] li a'),
     // Media has no public list. A handful of proof images fits on one page.

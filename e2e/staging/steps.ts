@@ -172,16 +172,34 @@ async function noMediaRight(run: Run) {
   return { site: a.cms.site, status: answer!.status() };
 }
 
-/** Last: the role does not come back. Media stays open, the editor closes. */
+/** Opens the editor from the CMS page once the role is gone: it lands on the refusal. */
+async function openRefused(run: Run, desk: Desk) {
+  const { cms, page, context } = desk;
+  if (!desk.signedIn) await cms.signIn(page);
+  desk.signedIn = true;
+  await page.goto(cms.createPage);
+  const opened = context.waitForEvent('page');
+  await cms.openButton(page).click();
+  const editor = await opened;
+  await run.signIn(editor, desk.account, () => editor.getByRole('heading', { name: refused }));
+  return editor;
+}
+
+/**
+ * Last: the role does not come back. Media stays open, the editor closes. Once
+ * the role is gone, a repair checks the same without asking Auth again.
+ */
 async function roleGone(run: Run) {
   const desk = run.desks[0]!;
-  const { editor } = await openEditor(run, desk);
-  const at = await run.revoke(desk.account);
+  const earlier = await run.revoked(desk.account);
+  const editor = earlier ? await openRefused(run, desk) : (await openEditor(run, desk)).editor;
+  const at = earlier ?? (await run.revoke(desk.account));
   const answer = await editor.reload();
   expect(answer!.status()).toBe(403);
   await expect(editor.getByRole('heading', { name: refused })).toBeVisible();
   expect((await desk.page.goto(desk.cms.createPage))!.status()).toBe(200);
   await expect(desk.cms.openButton(desk.page)).toBeVisible();
+  await editor.close();
   return { site: desk.cms.site, revoked: at, editor: 403, media: 200 };
 }
 
