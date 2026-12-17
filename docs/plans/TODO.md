@@ -14,15 +14,15 @@ Tier: de export raakt rechten en projectscheiding.
 
 **Wat is er aan de hand:** een redacteur kan een beeld alleen downloaden en moet het zelf in de mediabibliotheek zetten. De alt-tekst gaat daarbij verloren.
 
-**Goed gedaan:** een redacteur opent de beeldmaker vanuit Media, kiest **Zet in Media** en vindt het beeld met alt-tekst terug in het CMS van het eigen project. Mycel en WordPress gebruiken hetzelfde [berichtcontract](../reference/cms-export.md). De export in de editor is klaar ([PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9)). De CMS-pagina's in Mycel (MY-346) en WordPress (DK-801) zijn klaar, elk met twee proefsites. Staging draait de versie met export en bestemmingen. Nu volgt de stagingproef (stap D).
+**Goed gedaan:** een redacteur opent de beeldmaker vanuit Media, kiest **Zet in Media** en vindt het beeld met alt-tekst terug in het CMS van het eigen project. Mycel en WordPress gebruiken hetzelfde [berichtcontract](../reference/cms-export.md). De export in de editor is klaar ([PR #9](https://github.com/bolsterdigital/dreamkit-image-creator/pull/9)). De CMS-pagina's in Mycel (MY-346) en WordPress (DK-801) zijn klaar, elk met twee proefsites. Staging draait de versie met export en bestemmingen. De stagingproef (stap D) is op 17 december voor beide CMS'en geslaagd, acht van acht.
 
-Auth heeft het commando voor twee proefaccounts met een beeldmakerrol geleverd (DKA-107, terugbriefing DKI-19). Het proefscript staat klaar op de branch `dki-4-stagingproef`.
+**Rest:** [PR #11](https://github.com/bolsterdigital/dreamkit-image-creator/pull/11) met het proefscript en de uitkomst wacht op flagship-review. Het bewijs staat bij DKI-14 en DKI-15. Dreamkit ruimt op met DK-832, Mycel met MY-353.
 
-**Klaar als:** de [stagingproef](briefs/dki-4-beeld-naar-cms.md#stagingproef) is voor beide CMS'en geslaagd: projectscheiding, alt-tekst, terugweg en gedrag bij uitval. De uitkomst staat als bewijs bij `dreamkit-image-creator--from--mycel--2026-12-16.md` (DKI-14) en `dreamkit-image-creator--from--dreamkit--2026-12-16.md` (DKI-15), en `dreamkit` heeft bericht dat de proefaccounts weg kunnen (DK-819). De gebruikersroute voor Docs is item 9.
+**Klaar als:** de [stagingproef](briefs/dki-4-beeld-naar-cms.md#stagingproef) is voor beide CMS'en geslaagd: projectscheiding, alt-tekst, terugweg en gedrag bij uitval. De uitkomst staat als bewijs bij `dreamkit-image-creator--from--mycel--2026-12-16.md` (DKI-14) en `dreamkit-image-creator--from--dreamkit--2026-12-16.md` (DKI-15), en `dreamkit` heeft bericht dat de proefaccounts weg kunnen (DK-832, voor hun DK-819). De gebruikersroute voor Docs is item 9.
 
 ### 16. Een opgeruimde proefsite blijft geregistreerd als plek waar een beeld heen mag [flagship-review]
 
-Nog niet starten. Wacht op een geslaagde stagingproef van item 4.
+Startbaar sinds de geslaagde stagingproef van item 4. Zet na de uitrol een `note` met de SHA op DK-832 (`dreamkit--from--dreamkit-image-creator--2026-12-17.md`). Pas dan verwijdert Dreamkit de site.
 
 Tier: de bestemmingen bepalen waar een beeld heen mag.
 
@@ -34,7 +34,7 @@ Tier: de bestemmingen bepalen waar een beeld heen mag.
 
 ### 9. Dreamkit Docs kan de handleiding voor de beeldmaker nog niet schrijven [workhorse]
 
-Wacht op een geslaagde stagingproef van item 4. Briefing DKI-9: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`.
+Startbaar sinds de geslaagde stagingproef van item 4. Briefing DKI-9: `dreamkit-image-creator--from--dreamkit-docs--2026-12-15.md`. Voor de beelden zijn nodig: nieuwe accounts via het commando van Auth (één Touch-ID), twee nieuwe uitnodigingen van `mycel` voor dezelfde adressen, en nieuwe deelnemerstoegang op de host ([draaiboek § 2](../reference/staging-app.md#2-voorbereiden)). Gebruik voor WordPress `wortelschot`, want `beeldproef` verdwijnt na item 16.
 
 **Wat is er aan de hand:** Docs heeft twee helpadressen gereserveerd, een voor de redacteur en een voor de beheerder van de huisstijl. Zonder schermnamen en beelden van de werkende pilot blijven die pagina's leeg, en de beeldmaker linkt er nog niet heen.
 
@@ -44,7 +44,7 @@ Wacht op een geslaagde stagingproef van item 4. Briefing DKI-9: `dreamkit-image-
 
 ### 5. De beeldmaker draait alleen besloten, met fictieve organisaties [workhorse]
 
-Wacht op een geslaagde stagingproef van item 4. Voor een eerste echte organisatie is ook item 17 nodig.
+De stagingproef van item 4 is geslaagd. Voor een eerste echte organisatie is ook item 17 nodig.
 
 **Wat is er aan de hand:** staging zit achter een extra wachtwoord en kent alleen twee synthetische projecten. Er is geen productieadres, geen productieclient bij Dreamkit ID en geen meting van gebruik. De [hostproef](../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026) en de loginproef (DKI-3) zijn geslaagd, dus de techniek staat de livegang niet in de weg.
 
@@ -74,7 +74,7 @@ Eerst een bouwbrief.
 
 ### 13. Een Mycel-redacteur moet het CMS uit om een beeld te maken [workhorse]
 
-Nog niet starten. Wacht op een geslaagde proef van item 4 en op de fotolayout van item 18.
+Nog niet starten. Wacht op de fotolayout van item 18. De proef van item 4 is geslaagd.
 
 **Wat is er aan de hand:** DKI-4 opent de beeldmaker in een tweede venster. Het [productplan](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creation-kit) wil dat de redacteur in Mycel blijft en een foto uit de eigen bibliotheek kiest. Nu vraagt het ook een rol in Dreamkit ID per redacteur.
 
