@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Vrij.
+- Item 16, uitvoer (mbp), 17 december 2026. Branch `item-16-beeldproef-weg`.
 
 ## Open werk
 
