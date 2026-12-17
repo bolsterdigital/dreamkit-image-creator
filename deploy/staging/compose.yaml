@@ -17,7 +17,7 @@ services:
       IMAGE_CREATOR_OIDC_CLIENT_SECRET:
       # Welke organisatie, ZITADEL-project en rollen een project openen. De
       # waarden zijn publiek; een ongeldige waarde stopt de start. Gelijk aan
-      # fixtures/projects.json (tests/projects.test.ts).
+      # fixtures/projects.json (tests/compose.test.ts).
       IMAGE_CREATOR_PROJECTS: >-
         {
         "zitadelProjectId": "404122826379886595",

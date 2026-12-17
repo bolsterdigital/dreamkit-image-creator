@@ -14,9 +14,7 @@ import { createServer } from 'node:https';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { sql } from 'kysely';
-import { seedProfiles } from '../src/lib/server/brands.ts';
-import type { DraftBrandProfile } from '../src/lib/brand/profile.ts';
-import { createFreshDatabase } from '../tests/support/db.ts';
+import { createFreshDatabase, fillCatalogue } from '../tests/support/db.ts';
 import {
   clientId,
   clientSecret,
@@ -38,22 +36,7 @@ const appPort = https ? Number(port) + 3 : port;
 const cmsOrigin = 'http://localhost:' + cmsPort;
 const cms = createCms(cmsOrigin, origin);
 const database = await createFreshDatabase('image_creator_e2e');
-const fixture = (name: string): DraftBrandProfile =>
-  JSON.parse(readFileSync(new URL(`../fixtures/brands/${name}.json`, import.meta.url), 'utf8'));
-
-/** The catalogue as staging has it after its first fill. */
-async function seed() {
-  const { db } = database;
-  // TRUNCATE passes the row triggers that keep revisions and fonts unchanged.
-  await sql`TRUNCATE brand_profile_revisions, brand_profile_drafts, brand_profiles, brand_fonts`.execute(
-    db,
-  );
-  await seedProfiles(db, 'pilot-atelier', [
-    fixture('pilot-atelier'),
-    fixture('pilot-atelier-campagne'),
-  ]);
-  await seedProfiles(db, 'pilot-collectie', [fixture('pilot-collectie')]);
-}
+const seed = () => fillCatalogue(database.db);
 await seed();
 
 // Test scenarios, set through /test/<name>.

@@ -1,8 +1,12 @@
 // A fresh database per test file: created next to the one DATABASE_URL names,
 // migrated, and dropped afterwards. Start Postgres as the README says.
 import { randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { after } from 'node:test';
+import { sql } from 'kysely';
 import pg from 'pg';
+import type { DraftBrandProfile } from '../../src/lib/brand/profile.ts';
+import { seedProfiles } from '../../src/lib/server/brands.ts';
 import { createDatabase, migrate, type Db } from '../../src/lib/server/db/index.ts';
 
 export function adminUrl() {
@@ -44,4 +48,20 @@ export async function freshDatabase(): Promise<Db> {
   const { db, drop } = await createFreshDatabase();
   after(drop);
   return db;
+}
+
+const fixture = (name: string): DraftBrandProfile =>
+  JSON.parse(readFileSync(new URL(`../../fixtures/brands/${name}.json`, import.meta.url), 'utf8'));
+
+/** The catalogue as staging has it after its first fill (staging-app.md § 7). */
+export async function fillCatalogue(db: Db) {
+  // TRUNCATE passes the row triggers that keep revisions and fonts unchanged.
+  await sql`TRUNCATE brand_profile_revisions, brand_profile_drafts, brand_profiles, brand_fonts`.execute(
+    db,
+  );
+  await seedProfiles(db, 'pilot-atelier', [
+    fixture('pilot-atelier'),
+    fixture('pilot-atelier-campagne'),
+  ]);
+  await seedProfiles(db, 'pilot-collectie', [fixture('pilot-collectie')]);
 }

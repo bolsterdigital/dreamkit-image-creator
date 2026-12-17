@@ -47,7 +47,9 @@ export function wordpress(
       await page.locator('#user_login').fill(login.user);
       await page.locator('#user_pass').fill(login.password);
       await page.locator('#wp-submit').click();
-      await page.waitForURL(/wp-admin/);
+      // The first admin page after a quiet spell can take longer than a step
+      // waits by default: the rehearsal of 17 December stopped here once.
+      await page.waitForURL(/wp-admin/, { timeout: 60_000 });
     },
     async role(page) {
       const nonce = await (

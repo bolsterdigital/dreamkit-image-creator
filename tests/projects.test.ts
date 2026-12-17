@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseStrictJson } from '../src/lib/server/json.ts';
 import { readRegistry } from '../src/lib/server/projects.ts';
@@ -30,12 +29,6 @@ test('a valid registry gives each project with its key, roles and the ZITADEL pr
   assert.equal(without.projects.get('pilot-atelier')!.brandRole, undefined);
   // No setting, no projects: every project route answers as unavailable.
   assert.equal(readRegistry({}), undefined);
-});
-
-test('Compose on staging carries the same registry as the tests', () => {
-  const compose = readFileSync(new URL('../deploy/staging/compose.yaml', import.meta.url), 'utf8');
-  const block = compose.match(/^ {6}IMAGE_CREATOR_PROJECTS: >-\n((?: {8}.*\n)+)/m)?.[1] ?? '';
-  assert.deepEqual(JSON.parse(block.replace(/\n/g, ' ')), valid);
 });
 
 test('unknown fields, odd keys and an id that is not ZITADEL stop the start', () => {

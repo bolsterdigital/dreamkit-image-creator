@@ -69,15 +69,15 @@ export interface Run {
 }
 
 // Also before the steps: an error there must not end with the 1 of Node.
-const stops: (() => void)[] = [];
-process.on('uncaughtException', (error) => {
+const stops: (() => unknown)[] = [];
+process.on('uncaughtException', async (error) => {
   // Before the accounts are read, nothing can be redacted, so nothing is shown.
   let reason = 'reden niet getoond';
   try {
     reason = redact(String(error.message)).slice(0, 900);
   } catch {}
   console.error('✗ het script stopte: ' + reason);
-  for (const stop of stops) stop();
+  await Promise.allSettled(stops.map((stop) => stop()));
   process.exit(4);
 });
 
@@ -307,6 +307,6 @@ try {
   process.exitCode = 4;
 } finally {
   await browser.close();
-  local?.stop();
+  await local?.stop();
   closeControl();
 }
