@@ -5,7 +5,6 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 ## Claimbord
 
 - Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), uitrol wacht op DKA-108, project `dreamkit` op DKA-109.
-- Item 20, mbp, sinds 2026-12-17: [PR #15](https://github.com/bolsterdigital/dreamkit-image-creator/pull/15) wacht op review.
 
 ## Open werk
 
@@ -59,14 +58,6 @@ Nog niet starten. Wacht op de fotolayout van item 18.
 
 **Klaar als:** er ligt een bouwbrief met gekozen licentie en pakketgrens, op basis van wat redacteuren in de [stagingproef van DKI-4](done/dki-4-beeld-naar-cms.md#uitkomst-17-december-2026) hinderde.
 
-### 20. De oefenrun voor de stagingproef start niet meer [workhorse]
-
-**Wat is er aan de hand:** sinds [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) faalt `node e2e/staging/run.ts --rehearse`. `e2e/staging/editor.ts` leest de bestemmingen uit Compose tot aan `networks:`, maar daar staat nu `depends_on:` tussen. De lokale app krijgt ook geen database en geen projectregister, en start daarom niet. De beeldenroute van item 9 is nog nooit geoefend, en een echte run kost twee uitnodigingen en een Touch-ID. De echte run zelf gebruikt deze code niet.
-
-**Goed gedaan:** de oefenrun krijgt een verse, gevulde database zoals `e2e/serve.ts` die maakt, en leest bestemmingen en register uit Compose zonder op de volgorde van de velden te leunen. Een unit-test leest beide waarden uit de echte Compose, zodat een volgende wijziging daar in CI opvalt.
-
-**Klaar als:** `node e2e/staging/run.ts --rehearse --beelden` eindigt met `0`, en die unit-test draait in `npm run verify`.
-
 ### 21. Een kapot eigen lettertype legt de editor van een heel project stil [workhorse]
 
 Vóór de eerste klantorganisatie. Uit de review van PR #14.
@@ -89,9 +80,8 @@ Oppakken bij de eerste vraag erom, of samen met de opslagkeuze van item 5.
 
 ## Recently done
 
+- 2026-12-17, item 20, [PR #15](https://github.com/bolsterdigital/dreamkit-image-creator/pull/15). De oefenrun van de stagingproef start weer, met register, bestemmingen en een gevulde catalogus zoals staging; een unit-test leest beide waarden uit de echte Compose.
 - 2026-12-17, item 9, run voor de handleiding. 27 beelden met versie, route, rol en stap in `docs/reports/dki-9-handleiding/` (`0b69f82`), één run op staging, acht van acht. DKI-9 geleverd; Docs heeft DKD-46, opruimen via MY-363 en DK-836.
 - 2026-12-17, item 17, [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14). Een beheerder kan per project huisstijlen maken, vergelijken en publiceren, met eigen lettertypen. Nog niet uitgerold; dat wacht op DKA-108.
 - 2026-12-17, item 9, [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13). Het script voor de beelden van de handleiding en de schermnamen staan klaar; de run wacht op MY-355.
 - 2026-12-17, item 16, [PR #12](https://github.com/bolsterdigital/dreamkit-image-creator/pull/12) uitgerold. Een beeld kan niet meer naar de tijdelijke proefsite `beeldproef`. Staging draait `d47ba94`.
-- 2026-12-17, DKI-4 afgerond, [PR #11](https://github.com/bolsterdigital/dreamkit-image-creator/pull/11). Een redacteur zet een beeld met alt-tekst vanuit de beeldmaker in Media van het eigen project, op Mycel en WordPress.
-- 2026-12-16, reorg-audit na tien merges. Geshipte claims kloppen. Items 9, 17 en 18 zijn nieuw opgenomen, item 5 is herschreven.

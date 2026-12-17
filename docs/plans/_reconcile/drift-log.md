@@ -63,3 +63,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-17 - Merge-housekeeping PR #14 (item 17, huisstijlbeheer)
 
 [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) is geregistreerd. Eén open signaal, een `[ESCAPE]` over de oefenrun (item 20). Geen conflict. Vierde merge sinds de audit van 16 december, onder de auditdrempel. Item 17 blijft geclaimd voor de uitrol, die op DKA-108 wacht. Restwerk staat als item 20, 21 en 22 en bij item 5.
+
+### 2026-12-17 - Merge-housekeeping PR #15 (item 20, oefenrun)
+
+[PR #15](https://github.com/bolsterdigital/dreamkit-image-creator/pull/15) is geregistreerd. Geen nieuwe signalen of conflict. De check die het open `[ESCAPE]` noemt, staat nu in `npm run verify` (`tests/compose.test.ts`); het signaal blijft staan tot de audit. Vijfde merge sinds de audit van 16 december, onder de auditdrempel. Geen restwerk: de twee kleine punten uit de review zijn lokaal of cosmetisch, en de wachttijd van zestig seconden bij het aanmelden op WordPress is een vangnet in de proeftooling.
