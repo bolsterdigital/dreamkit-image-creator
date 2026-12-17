@@ -4,13 +4,13 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 16, uitvoer (mbp), 17 december 2026. Branch `item-16-beeldproef-weg`.
+- Item 16, [PR #12](https://github.com/bolsterdigital/dreamkit-image-creator/pull/12) wacht op flagship-review, daarna uitrol en `note` op DK-832.
 
 ## Open werk
 
 ### 16. Een opgeruimde proefsite blijft geregistreerd als plek waar een beeld heen mag [flagship-review]
 
-Startbaar. Zet na de uitrol een `note` met de SHA op DK-832 (`dreamkit--from--dreamkit-image-creator--2026-12-17.md`). Pas dan verwijdert Dreamkit de site.
+PR #12 wacht op flagship-review. Zet na de uitrol een `note` met de SHA op DK-832 (`dreamkit--from--dreamkit-image-creator--2026-12-17.md`). Pas dan verwijdert Dreamkit de site.
 
 Tier: de bestemmingen bepalen waar een beeld heen mag.
 
