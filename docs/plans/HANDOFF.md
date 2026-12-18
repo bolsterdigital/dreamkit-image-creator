@@ -1,16 +1,16 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Bouw DKI-23, gedeelde editor, tier workhorse
+# Review-en-merge PR #18, tier workhorse
 
 ## Stand bij vertrek
 
-Item 13 is afgerond met de [bouwbrief](briefs/item-13-mycel-editor.md). Mycel heeft MY-367 voor intake en wacht voor de bouw op de pakketversie. Staging draait nog `d47ba94`. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
+DKI-23 is gebouwd in [PR #18](https://github.com/bolsterdigital/dreamkit-image-creator/pull/18), head `9b1bc48ecc1a5ccaea661b8146392d55a0ee233a`. De [acceptatie en archiefinspectie](https://github.com/bolsterdigital/dreamkit-image-creator/blob/9b1bc48ecc1a5ccaea661b8146392d55a0ee233a/docs/reports/dki-23/acceptatie.md) zijn in de PR vastgelegd. De lokale verify, 65 Chromium-app-proeven, vier exportproeven in zowel Firefox als WebKit, de schone pakketproef in alle drie browsers en de lokale containerbuild zijn groen. Staging draait nog `d47ba94`. Mycel wacht op de openbare pakketversie bij MY-367. MY-368 meldt de Vite-auditbevinding aan Mycel. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
 
 ## Opdracht
 
-1. Claim DKI-23 in [TODO](TODO.md). Lees [bouwbrief stap A](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator) en de acceptatie. Bouw het zelfstandige MIT-pakket en gebruik het vanuit de bestaande app. Laad de skills `ui-action-layout` en `beeld-in-frontends`.
-2. Bewijs de huidige app-route en de schone pakketconsument, inclusief beide talen en het bestaande Mycel-CSP. Maak één PR met acceptatiebewijs, UI-gate en de inspectie van het pakketarchief. De openbare pakketpublicatie en kennisgeving aan Mycel volgen na de onafhankelijke merge; controleer daarvoor de bestaande publicatieroute en autorisatie.
-3. Overschrijf deze handoff voor onafhankelijke review-en-merge, tier workhorse, en behoud de wachtende punten hieronder. De reviewer draagt de pakketpublicatie en de aanvullende briefing met versie/SHA bij MY-367 aan Mycel over.
+1. Review PR #18 onafhankelijk tegen [stap A van de bouwbrief](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator), inclusief pakketgrens, herkomst, licentie, app-adapter, brongebonden fontnamen, loskoppeling bij contextwissel, CSP, UI-gate en acceptatiebewijs. Laad `ui-action-layout`. Inspecteer head-SHA en verplichte CI-checks, draai de relevante proeven zelf en leg het oordeel met beoordeelde SHA vast in de PR. Merge bij akkoord alleen de goedgekeurde SHA en volg `merge-housekeeping`. DKI-23 blijft open totdat ook de pakketpublicatie en kennisgeving zijn geleverd.
+2. Verpak `@dreamkit/image-editor@0.1.0` opnieuw vanuit de gemergede bron. Controleer scope, pakketnaam, bron, MIT-licentie en tarball-integriteit. Vraag Jaap expliciete autorisatie voor de eerste openbare npm-publicatie als die nog ontbreekt. `npm view` gaf E404 en `npm whoami` E401. De bevoegde npm-account en het schrijfrecht op scope `@dreamkit` zijn nog niet bevestigd. Volg `sleutels` als toegang moet worden geregeld. Maak de vervolgactie voor Jaap zo nodig concreet in Dash en draag de publicatie over. Publiceer pas de geïnspecteerde tarball na autorisatie. Controleer daarna `npm view @dreamkit/image-editor@0.1.0 dist.integrity` en installatie uit het openbare register. Brief Mycel met versie, integriteit en gemergede bron-SHA als aanvulling op MY-367. Sluit DKI-23 na die levering, met bewijs.
+3. Overschrijf deze handoff voor het volgende startbare werk of de wachtende publicatiestap en behoud het doorgeefblok hieronder.
 
 ## Doorgeefblok
 
