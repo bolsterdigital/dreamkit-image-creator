@@ -38,15 +38,15 @@ Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Moest gemerge
 
 **Klaar als:** de brief is gebouwd, gereviewd en op staging beproefd, en de huisstijl van de eerste echte organisatie staat via de beheerschermen in de editor, zonder codewijziging.
 
-### 18. Een redacteur kan alleen tekst op een kleurvlak maken [workhorse]
+### 18. Een redacteur kan alleen tekst op een kleurvlak maken [flagship-review]
 
-Eerst een bouwbrief.
+Bouwbrief: [item-18-fotolayout.md](briefs/item-18-fotolayout.md). Tier vanwege projectgebonden logobestanden en de nieuwe beheer- en leesroutes. De bouw kan vóór DKA-108 met synthetische projecten.
 
-**Wat is er aan de hand:** de editor heeft één vierkante kaart zonder foto, logo of ander formaat. Het [productplan](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creation-kit) noemt foto met tekstlaag en een staande versie (4:5) als basis van de eerste versie. Zonder fotolayout heeft de ingebouwde editor in Mycel (item 13) weinig zin, want die draait om foto's uit de eigen bibliotheek.
+**Wat is er aan de hand:** de editor heeft één vierkante kaart zonder foto, logo of ander formaat. Zonder fotolayout heeft de ingebouwde editor in Mycel (item 13) weinig zin. De praktijkverkenning van Republiek, Vers Beton en CIIIC in de brief ondersteunt een foto met vaste contrasterende tekstlaag en ruimte voor een optioneel logo.
 
-**Goed gedaan:** eerst kijken welke beelden drie organisaties de afgelopen maand maakten, zoals het productplan voorstelt. Daarna één fotolayout met eigen uitsnede en een melding bij een te kleine foto, in dezelfde renderer als voorbeeld en export.
+**Goed gedaan:** één fotolayout, vierkant en staand 4:5, lokale foto met eigen uitsnede per formaat en resolutiewaarschuwing. Beheer publiceert een optioneel logo als projectgebonden onveranderlijk asset. Voorbeeld en PNG-export gebruiken dezelfde renderer, met contrastcontrole en behoud van de bestaande kaart en CMS-export.
 
-**Klaar als:** een redacteur kiest een foto van de eigen computer, stelt de uitsnede in en exporteert een PNG waarvan de tekst leesbaar is volgens de contrastcontrole. De browserproeven dekken dat.
+**Klaar als:** een redacteur kiest een lokale foto, past de uitsnede aan, ziet een waarschuwing bij te weinig pixels en exporteert beide formaten met leesbare tekst en het gepubliceerde logo. Bestaande profielen zonder logo en de kleurkaart blijven werken. De tests in de bouwbrief zijn groen, inclusief projectgrenzen, beheerpublicatie, daadwerkelijke PNG- en CMS-export en de UI-gate op 320 CSS px en 200% tekst. Onafhankelijke flagship-review en merge zijn voltooid; stagingproef volgt bij de uitrol met item 17.
 
 ### 13. Een Mycel-redacteur moet het CMS uit om een beeld te maken [workhorse]
 

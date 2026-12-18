@@ -1,19 +1,19 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Bouwbrief fotolayout (item 18), tier workhorse
+# Uitvoer fotolayout (item 18), tier flagship-review
 
-Werk item 18 uit tot een interne bouwbrief. Item 17 is gemerged; de uitrol en stagingproef wachten op DKA-108. De volgorde die Jaap op 17 december koos laat de fotolayout nu toe.
+Bouw de [bouwbrief van item 18](briefs/item-18-fotolayout.md). De praktijkverkenning en layoutkeuze staan erin; de workhorse bouwt, een onafhankelijke flagship-sessie reviewt en merget vanwege de projectgebonden logo-opslag en -levering.
 
 ## Stand bij vertrek
 
-18 december 2026. [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) is onafhankelijk goedgekeurd en gemerged als `c839abb8d2750beb522a86e1f6f6454d4c9388af`. Verify 71/71, browserproeven 54/54, vier publiceerproeven driemaal herhaald (12/12). Item 21 is gesloten, claim vrij. Staging draait `d47ba94`; item 17 blijft geclaimd voor uitrol en stagingproef. DKA-108, DKA-109 en DKD-46 zijn nog open. Geen open PR.
+18 december 2026. Item 17 is gemerged, staging draait `d47ba94`; de goedgekeurde uitrol-SHA is `c839abb8d2750beb522a86e1f6f6454d4c9388af`. DKA-108, DKA-109 en DKD-46 zijn nog open. Item 17 blijft geclaimd voor uitrol en stagingproef. Geen open PR. De fotolayout kan los met synthetische projecten gebouwd worden.
 
 ## Opdracht
 
-1. Lees [item 18 in TODO](TODO.md#18-een-redacteur-kan-alleen-tekst-op-een-kleurvlak-maken-workhorse), het [productplan](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creation-kit), [huisstijlcontract](../reference/brand-profile.md) en keuze 2 over het logo in [item 17](briefs/item-17-huisstijl.md). Bekijk eerst welke beelden drie organisaties de afgelopen maand maakten. Gebruik de uitkomst om te kiezen welke fotolayout de eerste versie krijgt.
-2. Laad `ui-action-layout` en `beeld-in-frontends`. Beschrijf de fotolayout, keuze van lokale foto, uitsnede, melding bij te kleine foto, plaatsing van het logo, tekstcontrast en PNG-export via dezelfde renderer als het voorbeeld. Leg de grenzen van het huisstijlcontract en de opslag van het logo vast. Neem de UI-gate en toetsbare browserproeven op, ook bij 320 CSS px en 200% tekst. Houd een latere integratie in Mycel (item 13) mogelijk.
-3. Schrijf `docs/plans/briefs/item-18-fotolayout.md`, werk item 18 bij met de verwijzing en de klaar-als. Bepaal de tier van de uitvoer op basis van de gekozen contracten. Leg eventuele keuzes die Jaap moet maken in Dash voor volgens `dash-documenten`. De bouwbrief zelf is voor de uitvoerende sessie.
-4. Overschrijf deze handoff inclusief het doorgeefblok. Als DKA-108 dan geleverd is, geef item 17 voor uitrol en stagingproef voorrang; anders de startbare uitvoer van item 18 (of een concrete vraag aan Jaap als de keuze die tegenhoudt).
+1. Claim item 18 op het claimbord vóór bouw. Lees de [bouwbrief](briefs/item-18-fotolayout.md), het huisstijlcontract en CMS-exportcontract. Laad `ui-action-layout` en `beeld-in-frontends`.
+2. Bouw de brief op een branch, met de bestaande synthetische fixtures. Behoud de projectautorisatie, het publicatiecontract, de kleurkaart en de eerdere CMS-export. Werk de schermnamen en het huisstijlcontract bij.
+3. Draai `npm run verify` en alle Playwright-proeven, inclusief de nieuwe browserproeven en UI-gate op 320 CSS px en 200% tekst. Open één PR, met testbewijs, screenshotpaden en tier `flagship-review`. Wacht op onafhankelijke flagship-review vóór merge en uitrol.
+4. Overschrijf deze handoff voor review-en-merge van die PR; behoud het doorgeefblok. Is DKA-108 geleverd, dan krijgt de uitrol en stagingproef van item 17 voorrang na review-en-merge. Rol alleen onafhankelijk goedgekeurde appcode uit.
 
 ## Doorgeefblok
 
