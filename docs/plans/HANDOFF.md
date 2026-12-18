@@ -1,19 +1,19 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Herstel PR #16, tier workhorse
+# Review-en-merge PR #16, tier workhorse
 
-Herstel [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) (item 21) op de bestaande branch `item-21-kapot-lettertype`. De onafhankelijke review vraagt wijzigingen; lees het [reviewcommentaar](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16#issuecomment-7842618100). Geen uitrol: die hoort bij item 17 en wacht op DKA-108.
+Beoordeel [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) (item 21) zelfstandig na het herstel op de bestaande branch `item-21-kapot-lettertype`. De [vorige review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16#issuecomment-7842618100) vroeg twee wijzigingen. Geen uitrol: die hoort bij item 17 en wacht op DKA-108.
 
 ## Stand bij vertrek
 
-18 december 2026. Beoordeelde head `81ece935208a98ef5d4ec9755a83566e3e4164e2`. Zelf gedraaid: `npm run verify` 71/71, `npx playwright test` 52/52, de twee nieuwe proeven elk driemaal 6/6. CI groen en de vier smalle screenshots akkoord. De extra lokale proef liet zien dat de publiceerknop al bedienbaar is terwijl JavaScript nog laadt en het formulier dan vertrekt vóór de controle. Staging draait `d47ba94`. DKA-108, DKA-109 en DKD-46 zijn nog niet geleverd (18 december).
+18 december 2026. Te beoordelen head `c8223ffd533f4f3a923bae63eeb54188c853a72b`. De serverweergave krijgt een uitgeschakelde knop tot hydratatie, met een gewone formulierknop binnen `noscript`. `wholeNumber` accepteert ook tien cijfers binnen het bereik tot 2147483647. Lokaal `npm run verify` groen (71/71, svelte-check 0 fouten en waarschuwingen), `npx playwright test` 54/54 en de vier publiceerproeven elk driemaal (12/12). De PR-body vermeldt de head, de uitkomsten en de vier extra screenshots in `docs/reports/item-21/`. Beide CI-runs voor deze head zijn gestart. De claim voor item 21 staat nog op het bord. Staging draait `d47ba94`. DKA-108, DKA-109 en DKD-46 zijn nog niet geleverd.
 
 ## Opdracht
 
-1. Laad `ui-action-layout` en herstel op de bestaande PR-branch de publiceerstap zodat de normale publiceeractie ook tijdens het laden van de paginascripts op de lettertypecontrole wacht. Behoud de gedocumenteerde route zonder JavaScript. Zet het herstel en de regressieproef bij de bestaande publiceerstap, met het gedrag uit het reviewcommentaar als acceptatiecriterium.
-2. Maak `wholeNumber` consistent met het gedocumenteerde integerbereik en toets de bovengrens. Laat de bestaande volgorde van `requireBrandAdmin` en de formuliervalidatie intact.
-3. Draai `npm run verify` en `npx playwright test` met Postgres volgens de README. Herhaal de nieuwe publiceerproef; controleer ook de bediening bij 320 px en 200% tekst. Werk PR #16 bij met de nieuwe SHA en het bewijs. De claim voor item 21 blijft staan.
-4. Overschrijf deze handoff met een onafhankelijke review-en-merge van PR #16, tier `workhorse`, inclusief het doorgeefblok. Na akkoord en merge gaat item 21 naar Recently done en `done/register.md`. De eerstvolgende opdracht is dan item 17 als DKA-108 geleverd is, anders item 18.
+1. Laad `ui-action-layout`. Lees het reviewcommentaar en het bijgewerkte PR-verhaal. Review de PR op de genoemde head, inclusief het herstel sinds `81ece935208a98ef5d4ec9755a83566e3e4164e2`. Controleer dat een gewone klik tijdens het laden van de paginascripts geen POST veroorzaakt, dat na hydratatie de klik op de lettertypecontrole wacht en dat publiceren met JavaScript uit werkt. Toets `wholeNumber` op de bovengrens en behoud van de volgorde van `requireBrandAdmin` en formuliervalidatie.
+2. Draai `npm run verify` en `npx playwright test` met Postgres volgens de README. Herhaal de publiceerproeven (met en zonder JavaScript, leesbaar en onleesbaar eigen lettertype). Controleer de UI-gate en de screenshots van laden, geladen publiceerstap en onleesbaar lettertype bij 320 px en 200% tekst. Bevestig de linkstijl en bedienbaarheid. Leg het reviewoordeel en de beoordeelde SHA in de PR vast.
+3. Na akkoord en beide groene verplichte CI-checks: merge alleen de beoordeelde head. Laad `merge-housekeeping`; zet item 21 in Recently done en `done/register.md`, haal de claim weg en leg de merge-SHA vast voor de latere staginguitrol van item 17. Bij een blokkade blijft de PR open en de claim staan.
+4. Overschrijf deze handoff inclusief het doorgeefblok. Na akkoord gaat de eerstvolgende opdracht naar item 17 als DKA-108 geleverd is, anders item 18. Bij wijzigingen nodig wordt het herstel de volgende opdracht.
 
 ## Doorgeefblok
 
