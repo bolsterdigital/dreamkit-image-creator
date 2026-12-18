@@ -4,7 +4,6 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 21, mbp, sinds 2026-12-17: [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) wacht op review-en-merge.
 - Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), uitrol wacht op DKA-108, project `dreamkit` op DKA-109.
 
 ## Open werk
@@ -31,9 +30,9 @@ Voor een eerste echte organisatie is ook item 17 nodig.
 
 ### 17. Een echte organisatie kan haar huisstijl nog niet in de beeldmaker krijgen [flagship-review]
 
-Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Gaat vóór item 18 (Jaap, 17 december). Bouwbrief: [item-17-huisstijl.md](briefs/item-17-huisstijl.md). Jaap koos in Dash ([Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes)) het advies, plus eigen fontbestanden met licentie. Dreamkit Auth levert de beheerrol voor de stagingproef (DKA-108) en het project `dreamkit` met Jaap als beheerder (DKA-109).
+Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Moest gemerged zijn vóór item 18 (Jaap, 17 december). Bouwbrief: [item-17-huisstijl.md](briefs/item-17-huisstijl.md). Jaap koos in Dash ([Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes)) het advies, plus eigen fontbestanden met licentie. Dreamkit Auth levert de beheerrol voor de stagingproef (DKA-108) en het project `dreamkit` met Jaap als beheerder (DKA-109).
 
-**Wat is er aan de hand:** de catalogus en de beheerschermen zijn gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14), maar niet uitgerold. Staging draait nog `d47ba94`, met drie fictieve huisstijlen in de code. Zonder de beheerrol uit DKA-108 opent niemand het beheer.
+**Wat is er aan de hand:** de catalogus en de beheerschermen zijn gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14), maar niet uitgerold. Staging draait nog `d47ba94`, met drie fictieve huisstijlen in de code. [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) is ook gemerged en gereviewd: de goedgekeurde versie voor de uitrol is nu `c839abb8d2750beb522a86e1f6f6454d4c9388af`. Zonder de beheerrol uit DKA-108 opent niemand het beheer.
 
 **Goed gedaan:** een bevoegde beheerder vult voor een project één profiel in of importeert het, ziet een voorbeeld en publiceert een revisie. De editor leest de gepubliceerde revisie. Begin met handmatige invoer; koppelingen met Mycel, WordPress en Directus volgen apart.
 
@@ -59,30 +58,20 @@ Nog niet starten. Wacht op de fotolayout van item 18.
 
 **Klaar als:** er ligt een bouwbrief met gekozen licentie en pakketgrens, op basis van wat redacteuren in de [stagingproef van DKI-4](done/dki-4-beeld-naar-cms.md#uitkomst-17-december-2026) hinderde.
 
-### 21. Een kapot eigen lettertype legt de editor van een heel project stil [workhorse]
-
-Vóór de eerste klantorganisatie. Uit de review van PR #14.
-
-**Wat is er aan de hand:** de server controleert van een lettertypebestand alleen de eerste vier bytes; de echte leestest zit in de browser. Komt een onleesbaar bestand er toch in, dan laat de publiceerstap het door. De editor laadt alle lettertypen van het project samen (`Editor.svelte`), dus daarna werkt geen enkel profiel, tot een beheerder een ander lettertype publiceert. Verwante kleinigheid: een verminkt formulier (`version=abc`, een NUL-teken in de naam) geeft 500 in plaats van een melding.
-
-**Goed gedaan:** kan de browser een lettertype niet laden, dan heeft de publiceerstap geen publiceerknop. In de editor valt alleen het profiel met dat lettertype uit, met een melding. Verminkte formulierwaarden geven 400.
-
-**Klaar als:** browserproeven met een bestand dat alleen de juiste eerste bytes heeft dekken de publiceerstap en de editor met een tweede, gezond profiel, en een test dekt de 400.
-
 ### 22. Een eigen lettertype kan niet meer weg [workhorse]
 
 Oppakken bij de eerste vraag erom, of samen met de opslagkeuze van item 5.
 
-**Wat is er aan de hand:** een verkeerd geüpload bestand of een verlopen licentie blijft staan, want een trigger weigert wijzigen en verwijderen. De combinatie van naam en gewicht blijft daarmee ook bezet.
+**Wat is er aan de hand:** een verkeerd geüpload bestand of een verlopen licentie blijft staan, want een trigger weigert wijzigen en verwijderen. De combinatie van naam en gewicht blijft daarmee ook bezet. Het scherm Eigen lettertypen laat nog niet zien welk bestand de browser niet kan lezen.
 
-**Goed gedaan:** een beheerder verwijdert een eigen lettertype dat in geen enkel concept en geen enkele revisie staat. Wordt het wel gebruikt, dan zegt het scherm in welk profiel.
+**Goed gedaan:** een beheerder verwijdert een eigen lettertype dat in geen enkel concept en geen enkele revisie staat. Wordt het wel gebruikt, dan zegt het scherm in welk profiel. Toon bij een onleesbaar bestand welke upload het betreft.
 
-**Klaar als:** tests dekken verwijderen, weigeren bij gebruik en weigeren via een ander project.
+**Klaar als:** tests dekken de melding bij een onleesbaar lettertype, verwijderen, weigeren bij gebruik en weigeren via een ander project.
 
 ## Recently done
 
+- 2026-12-18, item 21, [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16). Een onleesbaar eigen lettertype schakelt alleen het betrokken profiel uit. De publiceerstap wacht op de browsercontrole en verminkte formulieren geven 400. Goedgekeurde stagingversie `c839abb`, uitrol via item 17.
 - 2026-12-17, item 20, [PR #15](https://github.com/bolsterdigital/dreamkit-image-creator/pull/15). De oefenrun van de stagingproef start weer, met register, bestemmingen en een gevulde catalogus zoals staging; een unit-test leest beide waarden uit de echte Compose.
 - 2026-12-17, item 9, run voor de handleiding. 27 beelden met versie, route, rol en stap in `docs/reports/dki-9-handleiding/` (`0b69f82`), één run op staging, acht van acht. DKI-9 geleverd; Docs heeft DKD-46, opruimen via MY-363 en DK-836.
 - 2026-12-17, item 17, [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14). Een beheerder kan per project huisstijlen maken, vergelijken en publiceren, met eigen lettertypen. Nog niet uitgerold; dat wacht op DKA-108.
 - 2026-12-17, item 9, [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13). Het script voor de beelden van de handleiding en de schermnamen staan klaar; de run wacht op MY-355.
-- 2026-12-17, item 16, [PR #12](https://github.com/bolsterdigital/dreamkit-image-creator/pull/12) uitgerold. Een beeld kan niet meer naar de tijdelijke proefsite `beeldproef`. Staging draait `d47ba94`.
