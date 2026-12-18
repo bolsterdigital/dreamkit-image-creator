@@ -1,23 +1,23 @@
 **Rol:** stuur
 
-# Review-en-merge PR #17, tier flagship-review
+# Bouwbrief item 13, Mycel-editor, tier workhorse
 
 ## Stand bij vertrek
 
-18 december 2026. [PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17) is hersteld op `eac3a8a5eb0147c79383baa9a143e5e71fed53fc` (`item-18-fotolayout`). De [eerdere onafhankelijke review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17#pullrequestreview-6417330403) van `3ca4daa48a58fd02fcd711428bc6599a5e557b5c` vroeg wijzigingen. De regressieproef faalde vóór de fix; de renderer wist nu het volledige kader vóór de fototekening. `npm run verify` 75/75, Chromium 65/65, Firefox en WebKit 11/11 foto- en exportproeven; de test voor vertraagde publicatie is na de synchronisatiecorrectie ook herhaald in Chromium en Firefox. PR-body en smalle screenshots bijgewerkt. Staging ongewijzigd. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
+Item 18 is afgerond met PR #17. Staging draait nog `d47ba94`. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
 
 ## Opdracht
 
-1. Review [PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17) onafhankelijk op flagship, tier `flagship-review`. Lees de [brief](briefs/item-18-fotolayout.md), eerdere review en herstelcommits. Toets elk reviewpunt en alle acceptatiecriteria, inclusief de verse-canvasvergelijking, beide PNG-formaten, logo- en publicatieproeven, CMS-sleutel bij weigering en hernieuwde uitsnede, de smalle UI-gate in laad- en foutstatus, projectgrenzen en revisieherstel. Beoordeel de actuele head en controleer de verplichte verify-runs.
-2. Leg het reviewoordeel met de beoordeelde SHA vast in de PR. Merge bij akkoord uitsluitend die SHA met groene verplichte checks en doe merge-housekeeping. Bij een blokkade geef je de PR met bevindingen terug voor herstel.
-3. Overschrijf deze handoff voor het vervolg en behoud het doorgeefblok. Na akkoord sluit item 18 volgens de brief en TODO; leg de goedgekeurde app-SHA vast voor uitrol item 17/18. Controleer de doelarchitectuur en sharp vóór uitrol. Brief Docs pas na de echte stagingproef. Uitrol en stagingproef blijven afhankelijk van DKA-108.
+1. Lees [item 13](TODO.md), de [stagingproef](done/dki-4-beeld-naar-cms.md#uitkomst-17-december-2026), het actuele Mycel-contract en de frontend- en ADR-afspraken in Mycel. Onderscheid waargenomen hinder van aannames.
+2. Schrijf de bouwbrief voor een ingebouwde editor met gekozen licentie en pakketgrens. Beschrijf foto uit Media, profielsnapshot, lettertypen, export, CSP en toetsbare acceptatiecriteria. Baken het werk per repo af. Geen implementatie in deze ronde.
+3. Werk TODO bij en overschrijf deze handoff voor het vervolg. Behoud de wachtende punten hieronder.
 
 ## Doorgeefblok
 
-- **Item 17, uitrol en stagingproef. Wacht op: DKA-108.** [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) is gemerged als `5beb0a1`. Uitvoer, tier `flagship-review`. De goedgekeurde SHA voor de uitrol is `c839abb8d2750beb522a86e1f6f6454d4c9388af` (merge van [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16), [onafhankelijke herreview](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16#issuecomment-7844093421)). Deze bevat de flagship-goedgekeurde appcode van PR #14 en de workhorse-goedgekeurde wijziging van PR #16. Latere appcode vraagt een eigen goedkeuring voordat zij mee uitgerold wordt.
+- **Item 17, uitrol en stagingproef. Wacht op: DKA-108.** [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) is gemerged als `5beb0a1`. Uitvoer, tier `flagship-review`. De goedgekeurde uitrolversie voor items 17 en 18 is `e4d2dd7a6ceb247879e8c703c095e7e013e7240a` ([PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17), [herreview](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17#issuecomment-7853824808)). Controleer vóór uitrol de doelarchitectuur en laat sharp in het doelimage een PNG maken. Alleen Linux/arm64 is al getest. Latere appcode vraagt een eigen goedkeuring voordat zij mee uitgerold wordt.
   1. Maak het databasewachtwoord aan als 1Password-item in `Dreamkit-Infra`, zet het als runtimevariabele `IMAGE_CREATOR_DB_PASSWORD` (Build time uit) en brief `dreamkit` in dezelfde sessie (`--topic sleutelregister-image-creator-db --size S`). Zie [stagingdraaiboek § 2](../reference/staging-app.md#2-voorbereiden), stap 6 en 7.
   2. Rol de goedgekeurde SHA uit, controleer de migratielog en het interne netwerk (§ 3, stap 5) en vul de catalogus volgens [§ 7](../reference/staging-app.md#7-database-eerste-vulling-back-up-en-terugzetten). Maak meteen een eerste `pg_dump`.
-  3. Doe de [stagingproef](briefs/item-17-huisstijl.md#stagingproef) met de proefaccounts van Auth (één Touch-ID) en leg haar vast in `done/item-17-huisstijl.md`. Hergebruik je `e2e/staging/run.ts` hiervoor of voor de beheerbeelden: het leest bij de start altijd `~/.local/state/dk801-proef/wortelschot-redacteur.toegang`, en dat account verdwijnt met DK-836. Maak de WordPress-site dan eerst optioneel, of vraag `dreamkit` om een nieuw account.
+  3. Doe de [stagingproef](briefs/item-17-huisstijl.md#stagingproef) met de proefaccounts van Auth (één Touch-ID) en leg haar vast in `done/item-17-huisstijl.md`. Leg ook buildversie, logobeheer, preview en beide exportformaten vast. Brief Docs pas na de echte proef. Hergebruik je `e2e/staging/run.ts` hiervoor of voor de beheerbeelden: het leest bij de start altijd `~/.local/state/dk801-proef/wortelschot-redacteur.toegang`, en dat account verdwijnt met DK-836. Maak de WordPress-site dan eerst optioneel, of vraag `dreamkit` om een nieuw account.
   4. Daarna, zodra DKA-109 het organisatie-ID geeft: project `dreamkit` in `IMAGE_CREATOR_PROJECTS` (PR, flagship-review), dan zet Jaap de huisstijl van Dreamkit erin. Dat sluit item 17. Brief daarna `dreamkit-docs` voor de helppagina van de beheerder, met [schermnamen § Huisstijlbeheer](../reference/schermnamen.md#huisstijlbeheer).
 - **Item 9, link in de editor. Wacht op: DKD-46.** Zodra Docs de pagina voor redacteuren meldt, zie [TODO](TODO.md). Uitvoer, tier `workhorse`.
 

@@ -4,8 +4,6 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 18, mbp, sinds 2026-12-18: fotolayout en logobeheer, tier flagship-review.
-
 - Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), uitrol wacht op DKA-108, project `dreamkit` op DKA-109.
 
 ## Open werk
@@ -34,25 +32,15 @@ Voor een eerste echte organisatie is ook item 17 nodig.
 
 Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Moest gemerged zijn vóór item 18 (Jaap, 17 december). Bouwbrief: [item-17-huisstijl.md](briefs/item-17-huisstijl.md). Jaap koos in Dash ([Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes)) het advies, plus eigen fontbestanden met licentie. Dreamkit Auth levert de beheerrol voor de stagingproef (DKA-108) en het project `dreamkit` met Jaap als beheerder (DKA-109).
 
-**Wat is er aan de hand:** de catalogus en de beheerschermen zijn gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14), maar niet uitgerold. Staging draait nog `d47ba94`, met drie fictieve huisstijlen in de code. [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) is ook gemerged en gereviewd: de goedgekeurde versie voor de uitrol is nu `c839abb8d2750beb522a86e1f6f6454d4c9388af`. Zonder de beheerrol uit DKA-108 opent niemand het beheer.
+**Wat is er aan de hand:** de catalogus en de beheerschermen zijn gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14), maar niet uitgerold. Staging draait nog `d47ba94`, met drie fictieve huisstijlen in de code. De goedgekeurde versie met lettertypen en fotolayout is `e4d2dd7a6ceb247879e8c703c095e7e013e7240a` ([PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17)). Test vóór uitrol sharp op de doelarchitectuur en controleer bij de stagingproef ook logobeheer, preview en beide PNG-formaten. Zonder de beheerrol uit DKA-108 opent niemand het beheer.
 
 **Goed gedaan:** een bevoegde beheerder vult voor een project één profiel in of importeert het, ziet een voorbeeld en publiceert een revisie. De editor leest de gepubliceerde revisie. Begin met handmatige invoer; koppelingen met Mycel, WordPress en Directus volgen apart.
 
 **Klaar als:** de brief is gebouwd, gereviewd en op staging beproefd, en de huisstijl van de eerste echte organisatie staat via de beheerschermen in de editor, zonder codewijziging.
 
-### 18. Een redacteur kan alleen tekst op een kleurvlak maken [flagship-review]
-
-Bouwbrief: [item-18-fotolayout.md](briefs/item-18-fotolayout.md). Tier vanwege projectgebonden logobestanden en de nieuwe beheer- en leesroutes. De bouw kan vóór DKA-108 met synthetische projecten.
-
-**Wat is er aan de hand:** de editor heeft één vierkante kaart zonder foto, logo of ander formaat. Zonder fotolayout heeft de ingebouwde editor in Mycel (item 13) weinig zin. De praktijkverkenning van Republiek, Vers Beton en CIIIC in de brief ondersteunt een foto met vaste contrasterende tekstlaag en ruimte voor een optioneel logo.
-
-**Goed gedaan:** één fotolayout, vierkant en staand 4:5, lokale foto met eigen uitsnede per formaat en resolutiewaarschuwing. Beheer publiceert een optioneel logo als projectgebonden onveranderlijk asset. Voorbeeld en PNG-export gebruiken dezelfde renderer, met contrastcontrole en behoud van de bestaande kaart en CMS-export.
-
-**Klaar als:** een redacteur kiest een lokale foto, past de uitsnede aan, ziet een waarschuwing bij te weinig pixels en exporteert beide formaten met leesbare tekst en het gepubliceerde logo. Bestaande profielen zonder logo en de kleurkaart blijven werken. De tests in de bouwbrief zijn groen, inclusief projectgrenzen, beheerpublicatie, daadwerkelijke PNG- en CMS-export en de UI-gate op 320 CSS px en 200% tekst. Onafhankelijke flagship-review en merge zijn voltooid; stagingproef volgt bij de uitrol met item 17.
-
 ### 13. Een Mycel-redacteur moet het CMS uit om een beeld te maken [workhorse]
 
-Nog niet starten. Wacht op de fotolayout van item 18.
+De fotolayout is beschikbaar sinds PR #17. De bouwbrief kan nu worden geschreven.
 
 **Wat is er aan de hand:** DKI-4 opent de beeldmaker in een tweede venster. Het [productplan](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creation-kit) wil dat de redacteur in Mycel blijft en een foto uit de eigen bibliotheek kiest. Nu vraagt het ook een rol in Dreamkit ID per redacteur.
 
@@ -60,20 +48,20 @@ Nog niet starten. Wacht op de fotolayout van item 18.
 
 **Klaar als:** er ligt een bouwbrief met gekozen licentie en pakketgrens, op basis van wat redacteuren in de [stagingproef van DKI-4](done/dki-4-beeld-naar-cms.md#uitkomst-17-december-2026) hinderde.
 
-### 22. Een eigen lettertype kan niet meer weg [workhorse]
+### 22. Een eigen lettertype of logo kan niet meer weg [workhorse]
 
 Oppakken bij de eerste vraag erom, of samen met de opslagkeuze van item 5.
 
 **Wat is er aan de hand:** een verkeerd geüpload bestand of een verlopen licentie blijft staan, want een trigger weigert wijzigen en verwijderen. De combinatie van naam en gewicht blijft daarmee ook bezet. Het scherm Eigen lettertypen laat nog niet zien welk bestand de browser niet kan lezen.
 
-**Goed gedaan:** een beheerder verwijdert een eigen lettertype dat in geen enkel concept en geen enkele revisie staat. Wordt het wel gebruikt, dan zegt het scherm in welk profiel. Toon bij een onleesbaar bestand welke upload het betreft.
+**Goed gedaan:** een beheerder verwijdert een eigen lettertype of logo dat in geen enkel concept en geen enkele revisie staat. Wordt het wel gebruikt, dan zegt het scherm in welk profiel. Toon bij een onleesbaar bestand welke upload het betreft.
 
-**Klaar als:** tests dekken de melding bij een onleesbaar lettertype, verwijderen, weigeren bij gebruik en weigeren via een ander project.
+**Klaar als:** tests dekken voor beide soorten bestanden de melding bij een onleesbaar lettertype, verwijderen, weigeren bij gebruik en weigeren via een ander project.
 
 ## Recently done
 
-- 2026-12-18, item 21, [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16). Een onleesbaar eigen lettertype schakelt alleen het betrokken profiel uit. De publiceerstap wacht op de browsercontrole en verminkte formulieren geven 400. Goedgekeurde stagingversie `c839abb`, uitrol via item 17.
+- 2026-12-18, item 18, [PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17). Foto met tekst en projectlogo in twee formaten. Uitrol met item 17 op `e4d2dd7`.
+- 2026-12-18, item 21, [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16). Een onleesbaar eigen lettertype schakelt alleen het betrokken profiel uit. De publiceerstap wacht op de browsercontrole en verminkte formulieren geven 400.
 - 2026-12-17, item 20, [PR #15](https://github.com/bolsterdigital/dreamkit-image-creator/pull/15). De oefenrun van de stagingproef start weer, met register, bestemmingen en een gevulde catalogus zoals staging; een unit-test leest beide waarden uit de echte Compose.
 - 2026-12-17, item 9, run voor de handleiding. 27 beelden met versie, route, rol en stap in `docs/reports/dki-9-handleiding/` (`0b69f82`), één run op staging, acht van acht. DKI-9 geleverd; Docs heeft DKD-46, opruimen via MY-363 en DK-836.
 - 2026-12-17, item 17, [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14). Een beheerder kan per project huisstijlen maken, vergelijken en publiceren, met eigen lettertypen. Nog niet uitgerold; dat wacht op DKA-108.
-- 2026-12-17, item 9, [PR #13](https://github.com/bolsterdigital/dreamkit-image-creator/pull/13). Het script voor de beelden van de handleiding en de schermnamen staan klaar; de run wacht op MY-355.

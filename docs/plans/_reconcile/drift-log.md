@@ -2,6 +2,7 @@
 
 ## Open signalen
 
+- [STARTABLE] De fotolayout van PR #17 maakt de Mycel-bouwbrief van item 13 mogelijk.
 - [ESCAPE] De oefenrun van het stagingscript brak door PR #14 en de review zag het pas na de merge; check: unit-test die bestemmingen en register uit de echte Compose leest zoals het script dat doet (item 20).
 
 ## Laatste diepe audit
@@ -71,3 +72,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-18 - Merge-housekeeping PR #16 (item 21)
 
 [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) is geregistreerd en de claim is vrij. Geen nieuwe signalen of conflict. Zesde merge sinds de audit van 16 december, één open signaal, onder de auditdrempel. Restwerk voor onleesbare uploads staat bij item 22; de goedgekeurde stagingversie is vastgelegd bij item 17.
+
+### 2026-12-18 - Merge-housekeeping PR #17 (item 18)
+
+[PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17) geregistreerd, claim vrij. Item 13 is startbaar. Uitrol en sharp-proef bij item 17, opslag bij 5 en 22. Zevende merge sinds de audit, twee open signalen, geen conflict. Geen auditdrempel bereikt.
