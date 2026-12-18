@@ -81,3 +81,17 @@
     </a>
   </li>
 </ul>
+
+<h2>Logo’s</h2>
+<ul class="rows">
+  <li>
+    <a class="row" href="{base}/logos">
+      <span class="text"><span class="title">Logo’s</span></span><span
+        class="chevron"
+        aria-hidden="true"
+      >
+        ›
+      </span>
+    </a>
+  </li>
+</ul>

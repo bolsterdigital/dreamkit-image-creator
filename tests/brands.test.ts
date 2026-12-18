@@ -21,7 +21,7 @@ import {
   seedProfiles,
   useRevision,
 } from '../src/lib/server/brands.ts';
-import { freshDatabase } from './support/db.ts';
+import { createFreshDatabase, freshDatabase } from './support/db.ts';
 
 const db = await freshDatabase();
 const fixture = (name: string): DraftBrandProfile =>
@@ -30,7 +30,7 @@ const jaap = { sub: 'user-1', name: 'Beheerder Een' };
 const woff2 = Buffer.concat([Buffer.from('wOF2'), Buffer.alloc(60, 1)]);
 
 beforeEach(async () => {
-  await sql`TRUNCATE brand_profile_revisions, brand_profile_drafts, brand_profiles, brand_fonts`.execute(
+  await sql`TRUNCATE brand_profile_revisions, brand_profile_drafts, brand_profiles, brand_fonts, brand_logos`.execute(
     db,
   );
   await seedProfiles(db, 'pilot-atelier', [
@@ -307,4 +307,71 @@ test('a profile uses an uploaded font of its own project only', async () => {
     kind: 'published',
     revision: 4,
   });
+});
+
+test('logos stay project-bound and immutable across revision restore', async () => {
+  const { addLogo, listLogos, logoFile, normalizeLogo } =
+    await import('../src/lib/server/logos.ts');
+  const sharp = (await import('sharp')).default;
+  const bytes = await sharp({
+    create: { width: 100, height: 50, channels: 4, background: '#ff00ff80' },
+  })
+    .png()
+    .toBuffer();
+  const normalized = await normalizeLogo(bytes);
+  const id = await addLogo(db, 'pilot-atelier', normalized, 'Toestemming', jaap);
+  const { sha256 } = (await listLogos(db, 'pilot-atelier'))[0]!;
+  assert.equal(sha256, createHash('sha256').update(normalized.bytes).digest('hex'));
+  assert.equal(await logoFile(db, 'pilot-collectie', id), undefined);
+  const { draft } = (await getProfile(db, 'pilot-atelier', 'pilot-atelier'))!;
+  await saveDraft(
+    db,
+    'pilot-atelier',
+    'pilot-atelier',
+    { ...draft.content, logo: { id, sha256 } },
+    1,
+    jaap,
+  );
+  assert.deepEqual(await publish(db, 'pilot-atelier', 'pilot-atelier', 2, jaap), {
+    kind: 'published',
+    revision: 2,
+  });
+  await useRevision(db, 'pilot-atelier', 'pilot-atelier', 1, 2, jaap);
+  assert.deepEqual(await publish(db, 'pilot-atelier', 'pilot-atelier', 3, jaap), {
+    kind: 'published',
+    revision: 3,
+  });
+  await useRevision(db, 'pilot-atelier', 'pilot-atelier', 2, 3, jaap);
+  assert.deepEqual((await getProfile(db, 'pilot-atelier', 'pilot-atelier'))!.draft.content.logo, {
+    id,
+    sha256,
+  });
+  assert.deepEqual((await logoFile(db, 'pilot-atelier', id))!.bytes, normalized.bytes);
+});
+
+test('migration 002 preserves a catalogue created by migration 001', async () => {
+  const { Migrator } = await import('kysely/migration');
+  const { migrations } = await import('../src/lib/server/db/migrations.ts');
+  const { migrate } = await import('../src/lib/server/db/index.ts');
+  const old = await createFreshDatabase('image_creator_upgrade', async (db) => {
+    const migrator = new Migrator({
+      db,
+      provider: {
+        getMigrations: async () => ({ '001_brand_catalogue': migrations['001_brand_catalogue']! }),
+      },
+    });
+    const result = await migrator.migrateToLatest();
+    assert.equal(result.error, undefined);
+  });
+  try {
+    const document = fixture('pilot-atelier');
+    await seedProfiles(old.db, 'pilot-atelier', [document]);
+    await migrate(old.db, () => {});
+    assert.deepEqual(await publishedProfiles(old.db, 'pilot-atelier'), [document]);
+    assert.deepEqual(await old.db.selectFrom('brand_logos').selectAll().execute(), []);
+    const { draft } = (await getProfile(old.db, 'pilot-atelier', document.profileId))!;
+    assert.equal(draft.content.logo, undefined);
+  } finally {
+    await old.drop();
+  }
 });

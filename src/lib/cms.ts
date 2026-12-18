@@ -133,10 +133,10 @@ export type Link = ReturnType<typeof createLink>;
 export function createExportKeys(design: string) {
   let revision = 0;
   let previous: string | undefined;
-  return (content: string) => {
+  return (content: string, format: 'vierkant' | 'staand' = 'vierkant') => {
     if (content !== previous) revision++;
     previous = content;
-    return `${design}.${revision}.vierkant`;
+    return `${design}.${revision}.${format}`;
   };
 }
 

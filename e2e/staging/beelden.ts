@@ -223,7 +223,7 @@ async function standalone(run: Run, project: Project, order: string) {
     ...about,
     stap: 'De editor na aanmelden, met de voorbeeldtekst',
   });
-  const choices = editor.getByRole('radio');
+  const choices = editor.getByRole('group', { name: 'Huisstijl' }).getByRole('radio');
   if ((await choices.count()) > 1) {
     await choices.nth(1).check();
     await shoot(run, editor, `${prefix}-2-huisstijl`, {

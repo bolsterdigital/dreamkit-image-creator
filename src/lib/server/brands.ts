@@ -7,6 +7,7 @@
 // it never reaches a query.
 import { createHash, randomBytes } from 'node:crypto';
 import { sql } from 'kysely';
+import { listLogos, logoFile } from './logos.ts';
 import type { UploadedFont } from '../brand/fonts.ts';
 import { draftBrandProfile, isIdentifier, type DraftBrandProfile } from '../brand/profile.ts';
 import { compose, publishProblems, sameContent, type Problem } from '../brand/publish.ts';
@@ -228,8 +229,8 @@ export async function useRevision(
   const profile = await getProfile(db, projectKey, profileId);
   const found = profile?.revisions.find((row) => row.revision === revision);
   if (!found) return 'missing';
-  const { name, colors, typography } = found.document;
-  return saveDraft(db, projectKey, profileId, { name, colors, typography }, version, author);
+  const { name, colors, typography, logo } = found.document;
+  return saveDraft(db, projectKey, profileId, { name, colors, typography, logo }, version, author);
 }
 
 export type Published =
@@ -269,7 +270,13 @@ export async function publish(
     const revision = (previous?.document.revision ?? 0) + 1;
     const document = compose(profileId, revision, profile.content);
     const uploads = await listUploads(trx, projectKey);
-    const problems = publishProblems(document, { uploads, previous: previous?.document });
+    const logos = await listLogos(trx, projectKey);
+    const problems = publishProblems(document, { uploads, logos, previous: previous?.document });
+    if (document.logo && !(await logoFile(trx, projectKey, document.logo.id, document.logo.sha256)))
+      return {
+        kind: 'refused',
+        problems: [{ field: 'logo', label: 'Logo', text: 'Dit logo is niet beschikbaar.' }],
+      };
     if (problems.length) return { kind: 'refused', problems };
     await trx
       .insertInto('brand_profile_revisions')
@@ -444,12 +451,12 @@ export async function seedProfiles(db: Db, projectKey: string, documents: DraftB
         .returning('id')
         .executeTakeFirst();
       if (!inserted) return false;
-      const { name, colors, typography } = document;
+      const { name, colors, typography, logo } = document;
       await trx
         .insertInto('brand_profile_drafts')
         .values({
           profile_id: document.profileId,
-          content: JSON.stringify({ name, colors, typography }),
+          content: JSON.stringify({ name, colors, typography, logo }),
           version: 1,
           updated_by: 'seed',
         })

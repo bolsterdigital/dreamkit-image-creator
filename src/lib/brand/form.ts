@@ -2,6 +2,7 @@
 // the server (which decides). Field names: name, primary.background,
 // primary.foreground, useSecondary, secondary.*, heading.font, heading.weight,
 // body.font, body.weight. A font is `catalog:<key>` or `upload:<family>`.
+import type { LogoChoice } from './logo.ts';
 import { FONTS, isFontKey, weightsOf, type Font, type UploadedFont } from './fonts.ts';
 import { nl } from '../i18n/nl.ts';
 import { compose, problem, schemaProblems, type BrandContent } from './publish.ts';
@@ -78,6 +79,7 @@ export function valuesOf(content: BrandContent): FormValues {
   const { heading, body } = content.typography;
   return {
     name: content.name,
+    logo: content.logo?.id ?? '',
     'primary.background': primary.background,
     'primary.foreground': primary.foreground,
     ...(secondary
@@ -94,7 +96,11 @@ export function valuesOf(content: BrandContent): FormValues {
   };
 }
 
-export function readContent(values: FormValues, uploads: readonly UploadedFont[]) {
+export function readContent(
+  values: FormValues,
+  uploads: readonly UploadedFont[],
+  logos: readonly LogoChoice[] = [],
+) {
   const pair = (prefix: string) => ({
     background: hex(values[prefix + '.background']),
     foreground: hex(values[prefix + '.foreground']),
@@ -109,6 +115,10 @@ export function readContent(values: FormValues, uploads: readonly UploadedFont[]
     },
     typography: { heading: font('heading'), body: font('body') },
   };
+  if (values.logo) {
+    const logo = logos.find(({ id }) => id === values.logo);
+    content.logo = logo ? { id: logo.id, sha256: logo.sha256 } : { id: '-', sha256: '-' };
+  }
   const problems = schemaProblems(compose('profile', 1, content));
   if (hasControl(content.name) && !problems.some(({ field }) => field === 'naam'))
     problems.unshift(problem('naam', nl.brand.problems.control));

@@ -4,7 +4,7 @@ import type { ColumnType, Generated } from 'kysely';
 import type { DraftBrandProfile } from '../../brand/profile.ts';
 
 /** What a manager edits: the published document without its identity. */
-export type BrandContent = Pick<DraftBrandProfile, 'name' | 'colors' | 'typography'>;
+export type BrandContent = Pick<DraftBrandProfile, 'name' | 'colors' | 'typography' | 'logo'>;
 
 /** jsonb comes back parsed and goes in as JSON text. */
 type Json<T> = ColumnType<T, string, string>;
@@ -32,6 +32,18 @@ export interface Database {
     published_by: string;
     published_by_name: string | null;
     published_at: Timestamp;
+  };
+  brand_logos: {
+    id: string;
+    project_key: string;
+    sha256: string;
+    width: number;
+    height: number;
+    bytes: Buffer;
+    license: string;
+    uploaded_by: string;
+    uploaded_by_name: string | null;
+    uploaded_at: Timestamp;
   };
   brand_fonts: {
     id: string;

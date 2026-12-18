@@ -64,4 +64,26 @@ export const migrations: Record<string, Migration> = {
       `.execute(db);
     },
   },
+  '002_brand_logos': {
+    async up(db: Kysely<any>) {
+      await sql`
+        CREATE TABLE brand_logos (
+          id text PRIMARY KEY CHECK (id ~ '^logo-[0-9a-f]{16}$'),
+          project_key text NOT NULL,
+          sha256 text NOT NULL CHECK (sha256 ~ '^[0-9a-f]{64}$'),
+          width integer NOT NULL CHECK (width BETWEEN 1 AND 512),
+          height integer NOT NULL CHECK (height BETWEEN 1 AND 512),
+          bytes bytea NOT NULL CHECK (octet_length(bytes) <= 1048576),
+          license text NOT NULL CHECK (length(license) BETWEEN 1 AND 500),
+          uploaded_by text NOT NULL,
+          uploaded_by_name text,
+          uploaded_at timestamptz NOT NULL DEFAULT now()
+        );
+        CREATE INDEX brand_logos_project ON brand_logos (project_key);
+        CREATE TRIGGER brand_logos_unchanging
+          BEFORE UPDATE OR DELETE ON brand_logos
+          FOR EACH ROW EXECUTE FUNCTION refuse_change();
+      `.execute(db);
+    },
+  },
 };

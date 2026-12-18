@@ -290,7 +290,7 @@ test('proef 6: elke weigering is uitgelegd en het ontwerp blijft staan', async (
     await expect(send(editor)).toHaveAttribute('aria-disabled', 'true');
     await expect(send(editor)).toBeFocused();
     const fields = editor.locator('textarea, input');
-    expect(await fields.count()).toBe(5);
+    expect(await fields.count()).toBe(7);
     for (const field of await fields.all()) await expect(field).toBeDisabled();
 
     await answer(code, body);
@@ -404,6 +404,7 @@ test('proef 8: de hele route met alleen het toetsenbord', async ({ page, context
     editor.getByRole('button', { name: 'Afmelden' }),
     editor.getByLabel('Titel', { exact: true }),
     editor.getByLabel('Bijtekst (optioneel)'),
+    editor.getByLabel('Tekst op kleurvlak'),
     editor.getByLabel('Proefatelier', { exact: true }),
     editor.getByLabel('Alt-tekst'),
   ]) {
@@ -572,4 +573,71 @@ test('een ongeldige bestemming stopt de start', () => {
   });
   expect(status).toBe(1);
   expect(stderr).toContain('IMAGE_CREATOR_DESTINATIONS is invalid. onbekend: ');
+});
+
+test('fotokaart naar beide CMS-bestemmingen met formaat en gewijzigde uitsnede', async ({
+  page,
+  context,
+}, info) => {
+  const sharp = (await import('sharp')).default;
+  const bytes = await sharp({
+    create: { width: 1600, height: 1400, channels: 3, background: '#c4aa80' },
+  })
+    .png()
+    .toBuffer();
+  const second = await context.newPage();
+  const one = await openEditor(page, 'site-1', 'd');
+  const two = await openEditor(second, 'site-2');
+  for (const [site, editor] of [
+    ['site-1', one],
+    ['site-2', two],
+  ] as const) {
+    await editor.getByRole('radio', { name: 'Foto met tekst' }).check();
+    await editor
+      .getByLabel('Foto kiezen')
+      .setInputFiles({ name: 'foto.png', mimeType: 'image/png', buffer: bytes });
+    await editor.getByRole('radio', { name: 'Staand (4:5)' }).check();
+    await editor
+      .getByLabel('Alt-tekst', { exact: false })
+      .fill('Een zandkleurige synthetische foto');
+    if (site === 'site-1') {
+      await editor.setViewportSize({ width: 320, height: 900 });
+      for (const size of ['', '200%']) {
+        await editor.evaluate((value) => (document.documentElement.style.fontSize = value), size);
+        expect(await editor.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+        for (const button of [send(editor), download(editor)]) {
+          expect(
+            await button.evaluate(
+              (el) =>
+                el.clientWidth >= 44 &&
+                el.clientHeight >= 44 &&
+                el.scrollWidth <= el.clientWidth &&
+                el.scrollHeight <= el.clientHeight,
+            ),
+          ).toBe(true);
+        }
+        await editor.screenshot({
+          path: info.outputPath(`foto-export-320${size ? '-200' : ''}.png`),
+          fullPage: true,
+        });
+      }
+      await editor.evaluate(() => (document.documentElement.style.fontSize = ''));
+    }
+    await send(editor).click();
+    await expect(back(editor)).toBeVisible();
+    const [item] = await items(page, site);
+    expect(item!.exportKey).toMatch(/\.1\.staand$/);
+    expect(item!.alt).toBe('Een zandkleurige synthetische foto');
+    expect(
+      await editor.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL()),
+    ).toBe('data:image/png;base64,' + item!.png);
+    await editor.getByRole('radio', { name: 'Vierkant (1:1)' }).check();
+    await send(editor).click();
+    await expect(back(editor)).toBeVisible();
+    const outputs = await items(page, site);
+    expect(outputs.map(({ exportKey }) => exportKey.split('.').slice(1))).toEqual([
+      ['1', 'staand'],
+      ['2', 'vierkant'],
+    ]);
+  }
 });

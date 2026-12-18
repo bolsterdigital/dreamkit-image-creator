@@ -2,6 +2,16 @@
   import { onMount } from 'svelte';
   import { failureOf, loadFonts, type FontFailure } from '#lib/brand/load-fonts.ts';
   import type { DraftBrandProfile } from '#lib/brand/profile.ts';
+  import {
+    centered,
+    decodePhoto,
+    dimensions,
+    geometry,
+    type Format,
+    type Crop,
+  } from '#lib/photo.ts';
+  import { contrastNote } from '#lib/brand/publish.ts';
+  import { loadLogo } from '#lib/brand/logo.ts';
   import { render, side } from '#lib/card.ts';
   import {
     altText,
@@ -40,9 +50,110 @@
     fonts[choice.profileId] === 'unreadable'
       ? nl.editor.unreadable(choice.name)
       : nl.editor.unavailable(choice.name);
+  let layout = $state<'color' | 'photo'>('color');
+  let format = $state<Format>('vierkant');
+  let photo = $state.raw<{ bitmap: ImageBitmap; name: string; id: number }>();
+  let crops = $state<Record<Format, Crop>>({ vierkant: centered(), staand: centered() });
+  let photoError = $state('');
+  let loading = $state(false);
+  let generation = 0;
+  let dragging = $state(false);
+  let dragDepth = 0;
+  let picker = $state<HTMLInputElement>();
+  let logos = $state.raw<Record<string, ImageBitmap | 'failed'>>({});
+  const logo = $derived(logos[profile.profileId]);
+  const crop = $derived(crops[format]);
+  const size = $derived(dimensions(layout === 'photo' ? format : 'vierkant'));
+  const cropGeometry = $derived(
+    photo ? geometry(photo.bitmap.width, photo.bitmap.height, format, crop) : undefined,
+  );
+  const contrast = $derived(
+    contrastNote(profile.colors.primary.background, profile.colors.primary.foreground),
+  );
   let drawn = $state('');
+  let renderedContent = $state('');
+  const photoProblem = $derived(
+    layout === 'photo'
+      ? loading
+        ? 'Foto laden…'
+        : !photo
+          ? 'Kies een foto.'
+          : profile.logo && !(logo instanceof ImageBitmap)
+            ? logo === 'failed'
+              ? 'Het logo kan niet worden gelezen. Kies een andere huisstijl of vraag de beheerder.'
+              : 'Logo laden…'
+            : ''
+      : '',
+  );
+  async function select(files: FileList | File[]) {
+    const current = ++generation;
+    loading = false;
+    photoError = '';
+    if (files.length !== 1) {
+      photoError = 'Kies één foto.';
+      return;
+    }
+    loading = true;
+    try {
+      const file = files[0]!;
+      const bitmap = await decodePhoto(file);
+      if (current !== generation) {
+        bitmap.close();
+        return;
+      }
+      photo?.bitmap.close();
+      photo = { bitmap, name: file.name, id: current };
+      crops = { vierkant: centered(), staand: centered() };
+    } catch (cause) {
+      if (current === generation)
+        photoError =
+          cause instanceof Error && cause.name === 'Error'
+            ? cause.message
+            : 'De foto kan niet worden gelezen.';
+    } finally {
+      if (current === generation) loading = false;
+    }
+  }
+  function remove() {
+    generation++;
+    photo?.bitmap.close();
+    photo = undefined;
+    loading = false;
+    photoError = '';
+  }
+  function fileDrag(event: DragEvent) {
+    return event.dataTransfer?.types.includes('Files');
+  }
+  function enter(event: DragEvent) {
+    if (!fileDrag(event)) return;
+    event.preventDefault();
+    if (layout === 'photo' && !busy) {
+      dragDepth++;
+      dragging = true;
+    }
+  }
+  function leave(event: DragEvent) {
+    if (!fileDrag(event)) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) dragging = false;
+  }
+  function resetDrag() {
+    dragDepth = 0;
+    dragging = false;
+  }
+  function drop(event: DragEvent) {
+    if (!fileDrag(event)) return;
+    event.preventDefault();
+    resetDrag();
+    if (layout === 'photo' && !busy && event.dataTransfer) {
+      void select(event.dataTransfer.files);
+      picker?.focus();
+    }
+  }
   // With one profile its problem is the editor's; with more, it stands at the choice.
-  const error = $derived(profiles.length === 1 && failed(profile) ? unusable(profile) : drawn);
+  const error = $derived(
+    profiles.length === 1 && failed(profile) ? unusable(profile) : photoProblem || drawn,
+  );
 
   let link: Link;
   let exportKey: ReturnType<typeof createExportKeys>;
@@ -54,10 +165,17 @@
 
   const alt = $derived(ownAlt ?? altText(title, caption));
   const content = $derived(
-    JSON.stringify([profile.profileId, ...[title, caption, alt].map(oneLine)]),
+    JSON.stringify([
+      profile.profileId,
+      profile.revision,
+      layout,
+      ...(layout === 'photo' ? [format, photo?.id, crop, profile.logo] : []),
+      ...[title, caption, alt].map(oneLine),
+    ]),
   );
   // An outcome is about the version that was sent, so it goes once that changes.
   const outcome = $derived(last?.content === content ? last.outcome : undefined);
+  const exportable = $derived(ready && !error && renderedContent === content);
   const stored = $derived(outcome?.kind === 'stored');
   const status = $derived.by(() => {
     if (error || !destination) return error;
@@ -81,11 +199,31 @@
   onMount(() => {
     // Only the families and weights these profiles name, per profile: a font that
     // does not load takes only the profiles that use it out of the choice.
-    for (const choice of profiles)
+    let active = true;
+    for (const choice of profiles) {
+      if (choice.logo)
+        loadLogo(projectKey, choice.logo).then(
+          (bitmap) => {
+            if (active) logos = { ...logos, [choice.profileId]: bitmap };
+            else bitmap.close();
+          },
+          () => {
+            if (active) logos = { ...logos, [choice.profileId]: 'failed' };
+          },
+        );
       loadFonts(projectKey, Object.values(choice.typography)).then(
         () => (fonts[choice.profileId] = 'ready'),
         (cause) => (fonts[choice.profileId] = failureOf(cause)),
       );
+    }
+    return () => {
+      active = false;
+      generation++;
+      photo?.bitmap.close();
+      Object.values(logos).forEach((value) => {
+        if (value !== 'failed') value.close();
+      });
+    };
   });
 
   // A chosen profile that cannot be used gives way to the first one that can.
@@ -96,10 +234,32 @@
   });
 
   $effect(() => {
-    if (ready) drawn = render(canvas, profile, title, caption);
+    const current = content;
+    if (ready && !photoProblem) {
+      drawn = render(
+        canvas,
+        profile,
+        title,
+        caption,
+        layout === 'photo' && photo
+          ? {
+              format,
+              image: photo.bitmap,
+              crop,
+              logo: logo instanceof ImageBitmap ? logo : undefined,
+            }
+          : undefined,
+      );
+      renderedContent = current;
+    } else {
+      canvas.width = size.width;
+      canvas.height = size.height;
+      renderedContent = '';
+    }
   });
 
   function download() {
+    if (!exportable) return;
     const link = document.createElement('a');
     link.href = canvas.toDataURL('image/png');
     link.download = profile.profileId + '.png';
@@ -114,11 +274,11 @@
 
   async function send() {
     // The button keeps the focus while it is busy, so it is not disabled.
-    if (busy || !destination) return;
+    if (busy || !destination || !exportable) return;
     busy = true;
     const sent = content;
     const outcome = await link.send(destination, {
-      exportKey: exportKey(sent),
+      exportKey: exportKey(sent, layout === 'photo' ? format : 'vierkant'),
       file: new File([png()], fileName(title), { type: 'image/png' }),
       title: oneLine(title),
       alt: oneLine(alt),
@@ -128,15 +288,140 @@
   }
 </script>
 
+<svelte:window
+  ondragenter={enter}
+  ondragleave={leave}
+  ondragover={(event) => {
+    if (fileDrag(event)) event.preventDefault();
+  }}
+  ondrop={drop}
+  ondragend={resetDrag}
+  onblur={resetDrag}
+/>
+{#if dragging}<div class="drop-overlay" aria-hidden="true">Laat de foto hier los</div>{/if}
 <main>
   <section>
     <h1>Maak een socialkaart</h1>
+    <noscript><p>Schakel JavaScript in om lokaal een beeld te maken.</p></noscript>
     <label>
       Titel<textarea rows="3" maxlength="240" disabled={busy} bind:value={title}></textarea>
     </label>
     <label>
       Bijtekst (optioneel)<input maxlength="100" disabled={busy} bind:value={caption} />
     </label>
+    <fieldset>
+      <legend>Layout</legend>
+      <div>
+        <label class="choice">
+          <input
+            type="radio"
+            name="layout"
+            value="color"
+            bind:group={layout}
+            disabled={busy}
+          />Tekst op kleurvlak
+        </label>
+        <label class="choice">
+          <input type="radio" name="layout" value="photo" bind:group={layout} disabled={busy} />Foto
+          met tekst
+        </label>
+      </div>
+    </fieldset>
+    {#if layout === 'photo'}
+      <fieldset>
+        <legend>Formaat</legend>
+        <div>
+          <label class="choice">
+            <input
+              type="radio"
+              name="format"
+              value="vierkant"
+              bind:group={format}
+              disabled={busy}
+            />Vierkant (1:1)
+          </label>
+          <label class="choice">
+            <input
+              type="radio"
+              name="format"
+              value="staand"
+              bind:group={format}
+              disabled={busy}
+            />Staand (4:5)
+          </label>
+        </div>
+      </fieldset>
+      <label for="photo">Foto kiezen</label>
+      <p>
+        Eén JPEG, PNG of WebP, maximaal 20 MiB en 40 megapixel. Sleep de foto ook naar deze pagina.
+      </p>
+      <input
+        id="photo"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        bind:this={picker}
+        disabled={busy}
+        onchange={() => {
+          if (picker?.files?.length) void select(picker?.files);
+          if (picker) picker.value = '';
+        }}
+      />
+      <p role="status" class="filename calm">
+        {loading ? 'Foto laden…' : (photo?.name ?? 'Geen foto gekozen')}
+      </p>
+      {#if photoError}<p role="alert">{photoError}</p>{/if}
+      {#if photo || loading}
+        <div class="actions">
+          <button type="button" disabled={busy} onclick={() => picker?.click()}>
+            Foto vervangen
+          </button>
+          <button type="button" disabled={busy} onclick={remove}>Foto verwijderen</button>
+        </div>
+      {/if}
+      {#if photo}
+        <fieldset>
+          <legend>Uitsnede aanpassen</legend>
+          <label>
+            Horizontale positie<input
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              bind:value={crops[format].x}
+              disabled={busy || (cropGeometry?.sw ?? 0) >= photo.bitmap.width - 0.01}
+            />
+          </label>
+          <label>
+            Verticale positie<input
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              bind:value={crops[format].y}
+              disabled={busy || (cropGeometry?.sh ?? 0) >= photo.bitmap.height - 0.01}
+            />
+          </label>
+          <label>
+            Zoom<input
+              type="range"
+              min="1"
+              max="3"
+              step="0.01"
+              bind:value={crops[format].zoom}
+              disabled={busy}
+            />
+          </label>
+          <button type="button" disabled={busy} onclick={() => (crops[format] = centered())}>
+            Uitsnede herstellen
+          </button>
+        </fieldset>
+        {#if cropGeometry && cropGeometry.scale > 1}<p role="status">
+            Deze uitsnede bevat te weinig pixels voor {size.width} × {size.height}. Het beeld kan
+            onscherp worden.
+          </p>{/if}
+      {/if}
+      <p>{contrast.text}</p>
+    {/if}
     {#if profiles.length > 1}
       <fieldset>
         <legend>Huisstijl</legend>
@@ -161,22 +446,25 @@
         {/each}
       </fieldset>
     {/if}
-    {#if destination}
+    {#if destination || layout === 'photo'}
       <label class="alt">
-        {nl.export.alt}<textarea
+        {nl.export.alt}
+        {#if layout === 'photo'}<span>
+            Beschrijf ook de relevante inhoud van de foto.
+          </span>{/if}<textarea
           rows="3"
           maxlength="500"
           disabled={busy}
           bind:value={() => alt, (value) => (ownAlt = value)}></textarea>
       </label>
-      <p id="public">{nl.export.public(destination.name)}</p>
+      {#if destination}<p id="public">{nl.export.public(destination.name)}</p>{/if}
     {/if}
     <p role="status" class:calm={!error && (busy || stored)}>{status}</p>
     <div class="actions">
       {#if destination}
         <!-- One button, so the focus stays on it when the image is stored. -->
         <button
-          disabled={!ready || !!error || !oneLine(alt)}
+          disabled={!exportable || !oneLine(alt)}
           aria-disabled={busy}
           aria-describedby={stored ? undefined : 'public'}
           onclick={stored ? () => window.close() : send}
@@ -184,7 +472,7 @@
           {stored ? nl.export.close : nl.export.send}
         </button>
       {/if}
-      <button class:second={destination} disabled={!ready || !!error} onclick={download}>
+      <button class:second={destination} disabled={!exportable} onclick={download}>
         Download PNG
       </button>
     </div>
@@ -196,7 +484,7 @@
       height={side}
       aria-label={error || title + ' ' + caption}
     ></canvas>
-    <figcaption>Voorbeeld · 1080 × 1080 px</figcaption>
+    <figcaption>Voorbeeld · {size.width} × {size.height} px</figcaption>
   </figure>
 </main>
 
@@ -226,6 +514,8 @@
   button,
   .choice {
     box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
     border: 1px solid #858594;
     background: white;
     color: inherit;
@@ -289,7 +579,7 @@
     background: #4831ba;
     border: none;
     color: white;
-    padding-inline: 1.5rem;
+    padding-inline: clamp(0.5rem, 3vw, 1.5rem);
     cursor: pointer;
     font-weight: 700;
   }
@@ -339,6 +629,27 @@
   }
   [role='status'].calm {
     color: inherit;
+  }
+  fieldset {
+    margin-bottom: 1.4rem;
+  }
+  input[type='file'] {
+    font-size: 1rem;
+  }
+  .filename {
+    overflow-wrap: anywhere;
+  }
+  .drop-overlay {
+    position: fixed;
+    inset: 1rem;
+    z-index: 20;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    border: 4px dashed #4831ba;
+    background: #eeeaffed;
+    border-radius: 1rem;
+    font-size: 1.5rem;
   }
   canvas {
     width: 100%;

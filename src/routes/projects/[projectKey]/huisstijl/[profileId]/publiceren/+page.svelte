@@ -19,11 +19,15 @@
   let publishForm = $state<HTMLFormElement>();
   const problems = $derived([...(form?.problems ?? data.problems), ...(fonts ?? [])]);
 
-  function checked(failures: { role: 'heading' | 'body'; kind: FontFailure }[]) {
+  function checked(failures: { role: 'heading' | 'body' | 'logo'; kind: FontFailure }[]) {
     fonts = failures.map(({ role, kind }) =>
       problem(
-        `${role}-font`,
-        kind === 'unreadable' ? t.problems.fontUnreadable : t.problems.fontUnavailable,
+        role === 'logo' ? 'logo' : `${role}-font`,
+        role === 'logo'
+          ? 'Het logo kan niet worden gelezen.'
+          : kind === 'unreadable'
+            ? t.problems.fontUnreadable
+            : t.problems.fontUnavailable,
       ),
     );
     if (waiting && !fonts.length) publishForm?.requestSubmit();

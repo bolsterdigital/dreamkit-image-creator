@@ -427,7 +427,7 @@ test('een lettertype met alleen de juiste eerste bytes krijgt geen publiceerknop
   for (const size of ['', '200%']) {
     await page.evaluate((value) => (document.documentElement.style.fontSize = value), size);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-    await page.locator('fieldset').screenshot({
+    await page.getByRole('group', { name: 'Huisstijl' }).screenshot({
       path: info.outputPath(`editor-kapot-320${size ? '-tekst-200' : ''}.png`),
     });
   }
@@ -489,7 +489,7 @@ test('een verminkt formulier geeft 400, ook een NUL-teken in een naam', async ({
   // Nothing changed.
   await page.goto(brand);
   // Two profiles, as published, and the row of the own fonts.
-  await expect(page.locator('.rows .row')).toHaveCount(3);
+  await expect(page.locator('.rows .row')).toHaveCount(4);
   await expect(page.locator('.rows .row').first()).toContainText('Gepubliceerd: revisie 1');
   await page.goto(brand + '/lettertypen');
   await expect(page.locator('.fonts li')).toHaveCount(0);
@@ -499,6 +499,7 @@ const addresses = [
   brand,
   brand + '/nieuw',
   brand + '/lettertypen',
+  brand + '/logos',
   brand + '/pilot-atelier',
   brand + '/pilot-atelier/publiceren',
   brand + '/pilot-atelier/archiveren',
@@ -507,6 +508,7 @@ const actions = [
   brand + '?/restore',
   brand + '/nieuw',
   brand + '/lettertypen',
+  brand + '/logos',
   brand + '/pilot-atelier?/save',
   brand + '/pilot-atelier?/review',
   brand + '/pilot-atelier?/revision',
@@ -561,7 +563,12 @@ test('een redacteur ziet geen navigatierij en krijgt 403 op elk beheeradres, ook
   }
   // Nothing changed: both profiles, as published.
   await page.reload();
-  await expect(page.locator('.choice')).toHaveText(['Proefatelier', 'Proefatelier campagne']);
+  await expect(
+    page
+      .locator('fieldset')
+      .filter({ has: page.getByText('Huisstijl', { exact: true }) })
+      .locator('.choice'),
+  ).toHaveText(['Proefatelier', 'Proefatelier campagne']);
   // Without the project there is no brand either.
   for (const path of [collection + '/huisstijl', collection + '/huisstijl/pilot-collectie']) {
     expect((await page.goto(path))?.status(), path).toBe(403);
@@ -638,7 +645,12 @@ test('archiveren vraagt een bevestiging en laat het laatste gepubliceerde profie
   await expect(page.locator('summary')).toHaveText('Gearchiveerd (1)');
 
   await page.goto(atelier);
-  await expect(page.locator('.choice')).toHaveCount(0);
+  await expect(
+    page
+      .locator('fieldset')
+      .filter({ has: page.getByText('Huisstijl', { exact: true }) })
+      .locator('.choice'),
+  ).toHaveCount(0);
   await page.goto(brand + '/pilot-atelier/archiveren');
   await expect(page.getByText(/Dit is het laatste gepubliceerde profiel/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Archiveer profiel' })).toHaveCount(0);
@@ -653,7 +665,12 @@ test('archiveren vraagt een bevestiging en laat het laatste gepubliceerde profie
   await page.getByRole('button', { name: 'Terugzetten' }).click();
   await expect(notice(page)).toHaveText('Proefatelier campagne staat weer bij de profielen.');
   await page.goto(atelier);
-  await expect(page.locator('.choice')).toHaveText(['Proefatelier', 'Proefatelier campagne']);
+  await expect(
+    page
+      .locator('fieldset')
+      .filter({ has: page.getByText('Huisstijl', { exact: true }) })
+      .locator('.choice'),
+  ).toHaveText(['Proefatelier', 'Proefatelier campagne']);
 });
 
 test('een gelijktijdige wijziging overschrijft niets', async ({ page, context }) => {
@@ -871,7 +888,7 @@ test('UI-gate: navigatierij en bloklinks met Tab en Enter, op 320 CSS px', async
   await expect(nav.last()).toHaveCSS('border-bottom-style', 'solid');
 
   const rows = page.locator('.rows .row');
-  await expect(rows).toHaveCount(3);
+  await expect(rows).toHaveCount(4);
   for (const row of await rows.all()) {
     await expect(row).toHaveCSS('text-decoration-line', 'none');
     await expect(row.locator('.chevron')).toBeVisible();
