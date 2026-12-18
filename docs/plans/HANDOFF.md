@@ -4,13 +4,13 @@
 
 ## Stand bij vertrek
 
-Item 13 is afgerond met de [bouwbrief](briefs/item-13-mycel-editor.md). Staging draait nog `d47ba94`. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
+Item 13 is afgerond met de [bouwbrief](briefs/item-13-mycel-editor.md). Mycel heeft MY-367 voor intake en wacht voor de bouw op de pakketversie. Staging draait nog `d47ba94`. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
 
 ## Opdracht
 
 1. Claim DKI-23 in [TODO](TODO.md). Lees [bouwbrief stap A](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator) en de acceptatie. Bouw het zelfstandige MIT-pakket en gebruik het vanuit de bestaande app. Laad de skills `ui-action-layout` en `beeld-in-frontends`.
 2. Bewijs de huidige app-route en de schone pakketconsument, inclusief beide talen en het bestaande Mycel-CSP. Maak één PR met acceptatiebewijs, UI-gate en de inspectie van het pakketarchief. De openbare pakketpublicatie en kennisgeving aan Mycel volgen na de onafhankelijke merge; controleer daarvoor de bestaande publicatieroute en autorisatie.
-3. Overschrijf deze handoff voor onafhankelijke review-en-merge, tier workhorse, en behoud de wachtende punten hieronder. De reviewer draagt de pakketpublicatie en de briefing met versie/SHA aan Mycel over.
+3. Overschrijf deze handoff voor onafhankelijke review-en-merge, tier workhorse, en behoud de wachtende punten hieronder. De reviewer draagt de pakketpublicatie en de aanvullende briefing met versie/SHA bij MY-367 aan Mycel over.
 
 ## Doorgeefblok
 

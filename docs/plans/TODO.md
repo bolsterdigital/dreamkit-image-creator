@@ -40,7 +40,7 @@ Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Moest gemerge
 
 ### DKI-23. De Mycel-editor kan de renderfuncties en bediening nog niet hergebruiken [workhorse]
 
-Bouwbrief: [item 13, stap A](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator). Mycel bouwt zijn eigen adapter zodra de pakketversie beschikbaar is.
+Bouwbrief: [item 13, stap A](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator). Mycel heeft MY-367 voor intake en bouwt zijn eigen adapter zodra de pakketversie beschikbaar is.
 
 **Wat is er aan de hand:** de zelfstandige editor is gekoppeld aan de projectroutes en het CMS-berichtprotocol. Mycel heeft een editor nodig die met eigen huisstijlassets, mediakiezer, sessie en uploadroute werkt.
 
