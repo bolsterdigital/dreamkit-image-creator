@@ -38,15 +38,15 @@ Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Moest gemerge
 
 **Klaar als:** de brief is gebouwd, gereviewd en op staging beproefd, en de huisstijl van de eerste echte organisatie staat via de beheerschermen in de editor, zonder codewijziging.
 
-### 13. Een Mycel-redacteur moet het CMS uit om een beeld te maken [workhorse]
+### DKI-23. De Mycel-editor kan de renderfuncties en bediening nog niet hergebruiken [workhorse]
 
-De fotolayout is beschikbaar sinds PR #17. De bouwbrief kan nu worden geschreven.
+Bouwbrief: [item 13, stap A](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator). Mycel bouwt zijn eigen adapter zodra de pakketversie beschikbaar is.
 
-**Wat is er aan de hand:** DKI-4 opent de beeldmaker in een tweede venster. Het [productplan](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creation-kit) wil dat de redacteur in Mycel blijft en een foto uit de eigen bibliotheek kiest. Nu vraagt het ook een rol in Dreamkit ID per redacteur.
+**Wat is er aan de hand:** de zelfstandige editor is gekoppeld aan de projectroutes en het CMS-berichtprotocol. Mycel heeft een editor nodig die met eigen huisstijlassets, mediakiezer, sessie en uploadroute werkt.
 
-**Goed gedaan:** de editor is een gedeeld pakket dat in de Mycel-pagina onder Media draait, met de huisstijl en foto's van de site. Het pakket heeft een licentie die bij AGPL past, kent de lettertypen uit de Mycel-catalogus en werkt binnen het beveiligingsbeleid van het beheer. De eisen staan in het [Mycel-contract](https://github.com/bolsterdigital/mycel-planning/blob/5bee4add2f93c18608b81358816e24fc5a61ad5a/reference/beeldmaker-contract.md).
+**Goed gedaan:** één MIT-gelicenseerd Svelte-pakket bevat de generieke editor en rendering. De zelfstandige app gebruikt het pakket via haar hostadapter. Een schone pakketconsument bewijst lokale rendering met de Mycel-CSP, in beide talen. Mycel krijgt een exact vastgepinde openbare pakketversie met bron en licentie.
 
-**Klaar als:** er ligt een bouwbrief met gekozen licentie en pakketgrens, op basis van wat redacteuren in de [stagingproef van DKI-4](done/dki-4-beeld-naar-cms.md#uitkomst-17-december-2026) hinderde.
+**Klaar als:** stap A is gebouwd, onafhankelijk gereviewd en gemerged, de pakketproef en regressieproeven zijn groen, de versie is beschikbaar voor Mycel en de ontvanger heeft versie, integriteit en SHA. De Mycel-aansluiting loopt in de ontvangende repo.
 
 ### 22. Een eigen lettertype of logo kan niet meer weg [workhorse]
 
@@ -59,6 +59,8 @@ Oppakken bij de eerste vraag erom, of samen met de opslagkeuze van item 5.
 **Klaar als:** tests dekken voor beide soorten bestanden de melding bij een onleesbaar lettertype, verwijderen, weigeren bij gebruik en weigeren via een ander project.
 
 ## Recently done
+
+- 2026-12-18, item 13, [bouwbrief ingebouwde Mycel-editor](briefs/item-13-mycel-editor.md). MIT-pakket en hostadapters gekozen; bouw volgt in DKI-23 en Mycel.
 
 - 2026-12-18, item 18, [PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17). Foto met tekst en projectlogo in twee formaten. Uitrol met item 17 op `e4d2dd7`.
 - 2026-12-18, item 21, [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16). Een onleesbaar eigen lettertype schakelt alleen het betrokken profiel uit. De publiceerstap wacht op de browsercontrole en verminkte formulieren geven 400.

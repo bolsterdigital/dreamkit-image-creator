@@ -20,3 +20,4 @@
 - 2026-12-17 Item 20 De oefenrun van de stagingproef start weer, met register, bestemmingen en catalogus zoals staging, en een unit-test op de Compose. [PR #15](https://github.com/bolsterdigital/dreamkit-image-creator/pull/15) · `405fbc4`. Geen uitrol nodig.
 - 2026-12-18 Item 21 Een onleesbaar eigen lettertype schakelt alleen het betrokken profiel uit; de publiceerstap wacht op de browsercontrole en verminkte formulieren geven 400. [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) · `c839abb`. Uitrol via item 17 na DKA-108.
 - 2026-12-18, item 18, [PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17). Foto met tekst en projectlogo in twee formaten. Uitrol met item 17 op `e4d2dd7`.
+- 2026-12-18 Item 13 Bouwbrief voor een ingebouwde Mycel-editor, licentie, pakketgrens en acceptatie per repo. [Bouwbrief](../briefs/item-13-mycel-editor.md). Vervolg DKI-23 en Mycel.

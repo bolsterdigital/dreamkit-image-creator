@@ -1,16 +1,16 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Bouwbrief item 13, Mycel-editor, tier workhorse
+# Bouw DKI-23, gedeelde editor, tier workhorse
 
 ## Stand bij vertrek
 
-Item 18 is afgerond met PR #17. Staging draait nog `d47ba94`. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
+Item 13 is afgerond met de [bouwbrief](briefs/item-13-mycel-editor.md). Staging draait nog `d47ba94`. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
 
 ## Opdracht
 
-1. Lees [item 13](TODO.md), de [stagingproef](done/dki-4-beeld-naar-cms.md#uitkomst-17-december-2026), het actuele Mycel-contract en de frontend- en ADR-afspraken in Mycel. Onderscheid waargenomen hinder van aannames.
-2. Schrijf de bouwbrief voor een ingebouwde editor met gekozen licentie en pakketgrens. Beschrijf foto uit Media, profielsnapshot, lettertypen, export, CSP en toetsbare acceptatiecriteria. Baken het werk per repo af. Geen implementatie in deze ronde.
-3. Werk TODO bij en overschrijf deze handoff voor het vervolg. Behoud de wachtende punten hieronder.
+1. Claim DKI-23 in [TODO](TODO.md). Lees [bouwbrief stap A](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator) en de acceptatie. Bouw het zelfstandige MIT-pakket en gebruik het vanuit de bestaande app. Laad de skills `ui-action-layout` en `beeld-in-frontends`.
+2. Bewijs de huidige app-route en de schone pakketconsument, inclusief beide talen en het bestaande Mycel-CSP. Maak één PR met acceptatiebewijs, UI-gate en de inspectie van het pakketarchief. De openbare pakketpublicatie en kennisgeving aan Mycel volgen na de onafhankelijke merge; controleer daarvoor de bestaande publicatieroute en autorisatie.
+3. Overschrijf deze handoff voor onafhankelijke review-en-merge, tier workhorse, en behoud de wachtende punten hieronder. De reviewer draagt de pakketpublicatie en de briefing met versie/SHA aan Mycel over.
 
 ## Doorgeefblok
 
