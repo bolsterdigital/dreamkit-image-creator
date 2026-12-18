@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { loadFonts } from '#lib/brand/load-fonts.ts';
+  import { failureOf, loadFonts, type FontFailure } from '#lib/brand/load-fonts.ts';
   import type { DraftBrandProfile } from '#lib/brand/profile.ts';
   import { render, side } from '#lib/card.ts';
   import {
@@ -31,8 +31,18 @@
   let title = $state('Geef de buurt meer groen');
   let caption = $state('Plant mee op zaterdag 12 juni');
   let canvas: HTMLCanvasElement;
-  let ready = $state(false);
-  let error = $state('');
+  /** Per profile: its fonts are in document.fonts, or why they are not. */
+  let fonts = $state<Record<string, 'ready' | FontFailure>>({});
+  const ready = $derived(fonts[profile.profileId] === 'ready');
+  const failed = (choice: DraftBrandProfile) =>
+    fonts[choice.profileId] !== undefined && fonts[choice.profileId] !== 'ready';
+  const unusable = (choice: DraftBrandProfile) =>
+    fonts[choice.profileId] === 'unreadable'
+      ? nl.editor.unreadable(choice.name)
+      : nl.editor.unavailable(choice.name);
+  let drawn = $state('');
+  // With one profile its problem is the editor's; with more, it stands at the choice.
+  const error = $derived(profiles.length === 1 && failed(profile) ? unusable(profile) : drawn);
 
   let link: Link;
   let exportKey: ReturnType<typeof createExportKeys>;
@@ -69,21 +79,24 @@
   });
 
   onMount(() => {
-    // Only the families and weights these profiles name.
-    loadFonts(
-      projectKey,
-      profiles.flatMap((p) => Object.values(p.typography)),
-    )
-      .then(() => {
-        ready = true;
-      })
-      .catch(() => {
-        error = nl.brand.edit.fontsFailed;
-      });
+    // Only the families and weights these profiles name, per profile: a font that
+    // does not load takes only the profiles that use it out of the choice.
+    for (const choice of profiles)
+      loadFonts(projectKey, Object.values(choice.typography)).then(
+        () => (fonts[choice.profileId] = 'ready'),
+        (cause) => (fonts[choice.profileId] = failureOf(cause)),
+      );
+  });
+
+  // A chosen profile that cannot be used gives way to the first one that can.
+  $effect(() => {
+    if (!failed(profile)) return;
+    const usable = profiles.find((choice) => fonts[choice.profileId] === 'ready');
+    if (usable) profile = usable;
   });
 
   $effect(() => {
-    if (ready) error = render(canvas, profile, title, caption);
+    if (ready) drawn = render(canvas, profile, title, caption);
   });
 
   function download() {
@@ -134,14 +147,18 @@
                 type="radio"
                 name="profile"
                 value={choice.profileId}
-                disabled={busy}
+                disabled={busy || failed(choice)}
                 checked={profile.profileId === choice.profileId}
+                aria-describedby={failed(choice) ? 'unusable-' + choice.profileId : undefined}
                 onchange={() => (profile = choice)}
               />
               {choice.name}
             </label>
           {/each}
         </div>
+        {#each profiles.filter(failed) as choice (choice.profileId)}
+          <p class="unusable" id="unusable-{choice.profileId}">{unusable(choice)}</p>
+        {/each}
       </fieldset>
     {/if}
     {#if destination}
@@ -311,6 +328,10 @@
   .choice:has(:focus-visible) {
     outline: 3px solid #11728d;
     outline-offset: 3px;
+  }
+  .unusable {
+    color: #a12520;
+    margin: 0.75rem 0 0;
   }
   [role='status'] {
     color: #a12520;

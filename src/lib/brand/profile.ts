@@ -6,6 +6,12 @@ const identifier = z
   .string()
   .regex(/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/)
   .max(80);
+
+/** Whether a value can be a profile or file id: lower case, digits and single dashes. */
+export function isIdentifier(value: string) {
+  return identifier.safeParse(value).success;
+}
+
 const color = z.string().regex(/^#[0-9a-f]{6}$/i);
 const assetRef = z.strictObject({
   id: identifier,

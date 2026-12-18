@@ -97,6 +97,8 @@ const brand = {
       `Revisie ${revision} staat in het concept. Publiceer om haar weer te gebruiken.`,
     archive: 'Profiel archiveren',
     fontsFailed: 'De lettertypen laden niet. Vernieuw de pagina.',
+    fontUnreadable: (fonts: string) =>
+      `De browser kan ${fonts} niet lezen. Kies een ander lettertype.`,
   },
   archive: {
     title: (name: string) => `${name} archiveren`,
@@ -183,6 +185,9 @@ const brand = {
     fontUnknown: 'Dit lettertype staat niet in de lijst.',
     fontForeign: 'Dit lettertype hoort niet bij dit project.',
     weightMissing: (weight: number) => `Dit lettertype heeft geen gewicht ${weight}.`,
+    fontUnreadable: 'De browser kan dit lettertype niet lezen. Kies een ander lettertype.',
+    fontUnavailable: 'Dit lettertype laadt niet. Vernieuw de pagina.',
+    control: 'Deze tekst bevat een onzichtbaar teken. Typ hem opnieuw.',
     logo: 'Een logo kan nog niet in deze versie.',
     invalid: 'Deze waarde klopt niet.',
     unchanged: (revision: number) => `Er is niets veranderd sinds revisie ${revision}.`,
@@ -202,6 +207,11 @@ export const nl = {
     text: 'Kies in Portal je project en daarna Beeldmaker. Je komt dan meteen in de juiste huisstijl.',
   },
   retry: 'Probeer opnieuw',
+  editor: {
+    unreadable: (name: string) =>
+      `${name} is niet te gebruiken: de browser kan een lettertype ervan niet lezen. Vraag de beheerder van de huisstijl om het te vervangen.`,
+    unavailable: (name: string) => `De lettertypen van ${name} laden niet. Vernieuw de pagina.`,
+  },
   export: {
     alt: 'Alt-tekst',
     altMissing: 'Vul een alt-tekst in.',
@@ -224,6 +234,11 @@ export const nl = {
   },
   otherAccount: 'Heb je nog een ander account? Meld je dan eerst af.',
   failed,
+  /** A form no page of this app sends, such as a version that is no number. */
+  malformed: {
+    title: 'Het formulier kwam niet goed aan',
+    text: 'Ga terug, vernieuw de pagina en probeer het opnieuw.',
+  },
   errors: {
     400: {
       title: 'Aanmelden is niet gelukt',

@@ -3,11 +3,12 @@
 // authorised (requireProject, requireBrandAdmin) and puts it in every query, so a
 // profile or font of another project is never found, saved, published or served.
 // An id from the address of another project gives the same answer as one that
-// does not exist.
+// does not exist, and so does one that cannot be an id (`%00` in an address):
+// it never reaches a query.
 import { createHash, randomBytes } from 'node:crypto';
 import { sql } from 'kysely';
 import type { UploadedFont } from '../brand/fonts.ts';
-import { draftBrandProfile, type DraftBrandProfile } from '../brand/profile.ts';
+import { draftBrandProfile, isIdentifier, type DraftBrandProfile } from '../brand/profile.ts';
 import { compose, publishProblems, sameContent, type Problem } from '../brand/publish.ts';
 import type { Db } from './db/index.ts';
 import type { BrandContent, FontFormat } from './db/schema.ts';
@@ -103,6 +104,7 @@ export async function getProfile(
   projectKey: string,
   profileId: string,
 ): Promise<ProfileDetail | undefined> {
+  if (!isIdentifier(profileId)) return;
   const profile = await profilesOf(db, projectKey)
     .innerJoin('brand_profile_drafts as draft', 'draft.profile_id', 'brand_profiles.id')
     .where('id', '=', profileId)
@@ -194,6 +196,7 @@ export async function saveDraft(
   version: number,
   author: Author,
 ): Promise<Saved> {
+  if (!isIdentifier(profileId)) return 'missing';
   const live = profilesOf(db, projectKey)
     .where('id', '=', profileId)
     .where('archived_at', 'is', null)
@@ -246,6 +249,7 @@ export async function publish(
   version: number,
   author: Author,
 ): Promise<Published> {
+  if (!isIdentifier(profileId)) return { kind: 'missing' };
   return db.transaction().execute(async (trx) => {
     const profile = await profilesOf(trx, projectKey)
       .innerJoin('brand_profile_drafts as draft', 'draft.profile_id', 'brand_profiles.id')
@@ -290,6 +294,7 @@ export async function canArchive(db: Db, projectKey: string, profileId: string) 
 
 /** Editors stop seeing the profile. The last live published profile stays. */
 export async function archive(db: Db, projectKey: string, profileId: string): Promise<Archived> {
+  if (!isIdentifier(profileId)) return 'missing';
   return db.transaction().execute(async (trx) => {
     await sql`SELECT pg_advisory_xact_lock(hashtext(${'brand:' + projectKey}))`.execute(trx);
     const found = await profilesOf(trx, projectKey)
@@ -310,6 +315,7 @@ export async function archive(db: Db, projectKey: string, profileId: string): Pr
 }
 
 export async function restore(db: Db, projectKey: string, profileId: string) {
+  if (!isIdentifier(profileId)) return 'missing';
   const { numUpdatedRows } = await db
     .updateTable('brand_profiles')
     .set({ archived_at: null })
@@ -406,7 +412,8 @@ export async function addFont(
   return inserted ? { kind: 'added', id } : { kind: 'duplicate' };
 }
 
-export function fontFile(db: Db, projectKey: string, id: string) {
+export async function fontFile(db: Db, projectKey: string, id: string) {
+  if (!isIdentifier(id)) return;
   return db
     .selectFrom('brand_fonts')
     .where('project_key', '=', projectKey)

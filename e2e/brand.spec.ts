@@ -7,6 +7,15 @@ const brand = atelier + '/huisstijl';
 const forbidden = 'Je mag de huisstijl van dit project niet beheren';
 const denied = 'Je hebt geen toegang tot dit project';
 const ownFont = 'node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2';
+/** The first four bytes of a WOFF2 file and nothing else: the server lets it in, no browser reads it. */
+const brokenFont = Buffer.concat([Buffer.from('wOF2'), Buffer.alloc(60, 1)]);
+
+/** Holds back the uploaded font files, so a click can come before the browser has read them. */
+const slowFonts = (page: Page) =>
+  page.route(/\/fonts\/font-[0-9a-f]{16}$/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
 
 test.beforeEach(({ page }) => scenario(page, 'reset').then(() => {}));
 
@@ -102,6 +111,82 @@ test('een beheerder publiceert revisie 2 na de vergelijkstap; de editor toont ha
   expect(await corner(editor)).toBe('#123547');
   await editor.reload();
   expect(await corner(editor)).toBe('#0E2A38');
+});
+
+test('de publiceerknop wacht op de paginascripts, ook bij een klik op de serverweergave', async ({
+  page,
+}, info) => {
+  await signIn(page, 'e', brand + '/pilot-atelier');
+  await ready(page);
+  await page.getByLabel('Naam').fill('Proefatelier zomer');
+  await page.getByRole('button', { name: 'Concept opslaan' }).click();
+  await expect(notice(page)).toHaveText('Het concept is opgeslagen.');
+
+  const path = brand + '/pilot-atelier/publiceren';
+  const scripts = Promise.withResolvers<void>();
+  let held = 0;
+  let posts = 0;
+  await page.route('**/_app/immutable/**/*.js', async (route) => {
+    held++;
+    await scripts.promise;
+    await route.continue();
+  });
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && request.url() === app + path) posts++;
+  });
+  const button = page.getByRole('button', { name: 'Publiceer revisie 2' });
+  try {
+    await page.goto(path, { waitUntil: 'commit' });
+    await expect.poll(() => held).toBeGreaterThan(0);
+    await expect(button).toBeVisible();
+    await expect(button).toBeDisabled();
+    await expect(page.locator('main.admin[data-ready]')).toHaveCount(0);
+    await page.setViewportSize({ width: 320, height: 900 });
+    for (const size of ['', '200%']) {
+      await page.evaluate((value) => (document.documentElement.style.fontSize = value), size);
+      await fits(page, page.locator('.actions').last().locator('a, button'), !size);
+      await button.hover();
+      await expect(button).toHaveCSS('background-color', 'rgb(100, 100, 117)');
+      // Send a real pointer click, even though Playwright normally waits for enabled controls.
+      await button.click({ force: true });
+      await expect(button).toBeDisabled();
+      expect(posts).toBe(0);
+      await expect(page).toHaveURL(path);
+      await page.screenshot({
+        path: info.outputPath(`publiceerstap-laden-320${size ? '-tekst-200' : ''}.png`),
+        fullPage: true,
+      });
+    }
+  } finally {
+    scripts.resolve();
+  }
+  await expect(button).toBeEnabled();
+  await ready(page);
+  expect(posts).toBe(0);
+  await button.click();
+  await expect(notice(page)).toHaveText(/^Revisie 2 is gepubliceerd/);
+  expect(posts).toBe(1);
+});
+
+test.describe('zonder JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('een beheerder kan via het gewone formulier publiceren', async ({ page }) => {
+    await signIn(page, 'e', brand + '/pilot-atelier');
+    await page.getByLabel('Naam').fill('Proefatelier zomer');
+    await page.getByRole('button', { name: 'Publiceren…' }).click();
+    await expect(page.locator('main.admin[data-ready]')).toHaveCount(0);
+    const button = page.getByRole('button', { name: 'Publiceer revisie 2' });
+    await expect(button).toHaveCount(1);
+    await expect(button).toBeEnabled();
+    await page.setViewportSize({ width: 320, height: 900 });
+    for (const size of ['', '200%']) {
+      await page.evaluate((value) => (document.documentElement.style.fontSize = value), size);
+      await fits(page, page.locator('.actions').last().locator('a:visible, button:visible'), !size);
+    }
+    await button.click();
+    await expect(notice(page)).toHaveText(/^Revisie 2 is gepubliceerd/);
+  });
 });
 
 test('een nieuw profiel met te weinig contrast wacht op een betere kleur en krijgt het gekozen font', async ({
@@ -235,11 +320,17 @@ test('een eigen lettertype met licentie komt in een profiel en in de editor', as
 
   await page.goto(brand + '/pilot-atelier');
   await chooseFont(page, 'Titel', 'Merk Sans', '700');
+  // A press before the browser has read the file waits for it, then publishes.
+  await slowFonts(page);
   await page.getByRole('button', { name: 'Publiceren…' }).click();
   await expect(page.locator('.changes li')).toHaveText([
     'Lettertype titel: Inter 700 → Merk Sans 700 (eigen bestand)',
   ]);
   await page.getByRole('button', { name: 'Publiceer revisie 2' }).click();
+  await expect(notice(page)).toHaveText(
+    'Revisie 2 is gepubliceerd. Redacteuren zien haar bij hun volgende beeld.',
+  );
+  await page.unrouteAll();
 
   const file = page.waitForResponse(/\/projects\/pilot-atelier\/fonts\/font-[0-9a-f]{16}$/);
   await page.getByRole('link', { name: 'Beeld maken' }).click();
@@ -258,6 +349,150 @@ test('een eigen lettertype met licentie komt in een profiel en in de editor', as
   await signIn(page, 'b', collection);
   expect((await page.request.get(`${atelier}/fonts/${id}`)).status()).toBe(403);
   expect((await page.request.get(`${collection}/fonts/${id}`)).status()).toBe(404);
+});
+
+test('een lettertype met alleen de juiste eerste bytes krijgt geen publiceerknop en legt alleen zijn eigen profiel stil', async ({
+  page,
+}, info) => {
+  await signIn(page, 'e', brand);
+  // The server checks the first bytes only; a script that skips the browser gets it in.
+  const added = await page.request.post(brand + '/lettertypen', {
+    headers: { origin: app, accept: 'text/html' },
+    multipart: {
+      file: { name: 'kapot.woff2', mimeType: 'font/woff2', buffer: brokenFont },
+      family: 'Kapot Sans',
+      weight: '700',
+      license: 'Proef',
+      confirm: 'on',
+    },
+  });
+  expect(added.url()).toContain('?toegevoegd=font-');
+
+  // The edit page says it under the preview, the publish step has no button.
+  await page.goto(brand + '/pilot-atelier');
+  await chooseFont(page, 'Titel', 'Kapot Sans', '700');
+  await expect(page.locator('figure + .problem')).toHaveText(
+    'De browser kan Kapot Sans 700 niet lezen. Kies een ander lettertype.',
+  );
+  // A press before the browser has read the file waits, and then sends nothing.
+  await slowFonts(page);
+  await page.getByRole('button', { name: 'Publiceren…' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Revisie 2 publiceren');
+  await page.getByRole('button', { name: 'Publiceer revisie 2' }).click();
+  const summary = page.locator('.summary');
+  await expect(summary).toContainText('Dit kan nog niet worden gepubliceerd');
+  await expect(summary.getByRole('link')).toHaveText([
+    'Lettertype titel: De browser kan dit lettertype niet lezen. Kies een ander lettertype.',
+  ]);
+  await expect(summary.getByRole('link')).toHaveAttribute(
+    'href',
+    brand + '/pilot-atelier#heading-font',
+  );
+  await expect(page.getByRole('button', { name: /Publiceer revisie/ })).toHaveCount(0);
+  await expect(page).toHaveURL(brand + '/pilot-atelier/publiceren');
+  await page.unrouteAll();
+  await expect(page.locator('.actions').last().locator('a, button')).toHaveText([
+    'Terug naar bewerken',
+  ]);
+  await page.setViewportSize({ width: 320, height: 900 });
+  for (const size of ['', '200%']) {
+    await page.evaluate((value) => (document.documentElement.style.fontSize = value), size);
+    await fits(page, page.locator('.actions').last().locator('a'), !size);
+    await page.screenshot({
+      path: info.outputPath(`publiceerstap-kapot-320${size ? '-tekst-200' : ''}.png`),
+      fullPage: true,
+    });
+  }
+  await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+  await page.setViewportSize({ width: 1280, height: 900 });
+
+  // Published without the browser, the editor drops only that profile.
+  const forced = await page.request.post(brand + '/pilot-atelier/publiceren', {
+    headers: { origin: app, accept: 'text/html' },
+    form: { version: '2' },
+  });
+  expect(forced.url()).toContain('?gepubliceerd=2');
+  await page.context().clearCookies();
+  await signIn(page, 'a', atelier);
+  const broken = page.getByRole('radio', { name: 'Proefatelier', exact: true });
+  await expect(broken).toBeDisabled();
+  await expect(page.getByRole('radio', { name: 'Proefatelier campagne' })).toBeChecked();
+  const note =
+    'Proefatelier is niet te gebruiken: de browser kan een lettertype ervan niet lezen. Vraag de beheerder van de huisstijl om het te vervangen.';
+  await expect(page.locator('.unusable')).toHaveText(note);
+  await expect(broken).toHaveAccessibleDescription(note);
+  expect(await corner(page)).toBe('#7A1F3D');
+  await expect(page.getByRole('status')).toHaveText('');
+  await page.setViewportSize({ width: 320, height: 900 });
+  for (const size of ['', '200%']) {
+    await page.evaluate((value) => (document.documentElement.style.fontSize = value), size);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.locator('fieldset').screenshot({
+      path: info.outputPath(`editor-kapot-320${size ? '-tekst-200' : ''}.png`),
+    });
+  }
+});
+
+test('een verminkt formulier geeft 400, ook een NUL-teken in een naam', async ({ page }) => {
+  await signIn(page, 'e', brand);
+  const post = (path: string, values: Record<string, string>) =>
+    page.request.post(path, { headers: { origin: app, accept: 'text/html' }, form: values });
+  // Hidden values that no page sends: a page of their own.
+  for (const [path, values] of [
+    [brand + '/pilot-atelier?/save', { ...form, version: 'abc' }],
+    [brand + '/pilot-atelier?/review', { ...form, version: '99999999999' }],
+    [brand + '/pilot-atelier?/revision', { revision: 'abc', version: '1' }],
+    [brand + '/pilot-atelier?/revision', { revision: '1', version: '1.5' }],
+    [brand + '/pilot-atelier/publiceren', { version: 'abc' }],
+    [brand + '/pilot-atelier/publiceren', { version: '2147483648' }],
+    [brand + '?/restore', { profileId: 'pilot-atelier\0' }],
+  ] as const) {
+    const response = await post(path, values);
+    expect(response.status(), path).toBe(400);
+    expect(await response.text(), path).toContain('Het formulier kwam niet goed aan');
+  }
+  // A name or licence with a NUL: a message at the field.
+  const control = 'Deze tekst bevat een onzichtbaar teken. Typ hem opnieuw.';
+  for (const [path, values] of [
+    [brand + '/pilot-atelier?/save', { ...form, name: 'Atelier\0' }],
+    [brand + '/nieuw', { name: 'Nieuw\0profiel' }],
+  ] as const) {
+    const response = await post(path, values);
+    expect(response.status(), path).toBe(400);
+    expect(await response.text(), path).toContain(control);
+  }
+  for (const [field, value] of [
+    ['family', 'Merk\0Sans'],
+    ['license', 'Gekocht\0'],
+  ] as const) {
+    const response = await page.request.post(brand + '/lettertypen', {
+      headers: { origin: app },
+      multipart: {
+        file: { name: 'merk.woff2', mimeType: 'font/woff2', buffer: await readFile(ownFont) },
+        family: 'Merk Sans',
+        weight: '700',
+        license: 'Eigen',
+        confirm: 'on',
+        [field]: value,
+      },
+    });
+    expect(response.status(), field).toBe(400);
+    expect(await response.text(), field).toContain(control);
+  }
+  // An address with a NUL is an address that does not exist.
+  for (const path of [
+    brand + '/%00',
+    brand + '/pilot-atelier%00/publiceren',
+    atelier + '/fonts/%00',
+  ])
+    expect((await page.goto(path))?.status(), path).toBe(404);
+  // Nothing changed.
+  await page.goto(brand);
+  // Two profiles, as published, and the row of the own fonts.
+  await expect(page.locator('.rows .row')).toHaveCount(3);
+  await expect(page.locator('.rows .row').first()).toContainText('Gepubliceerd: revisie 1');
+  await page.goto(brand + '/lettertypen');
+  await expect(page.locator('.fonts li')).toHaveCount(0);
 });
 
 const addresses = [
@@ -597,6 +832,7 @@ for (const { name, path, labels } of groups)
     await page.goto(path);
     const actions = page.locator('.actions').last().locator('a, button');
     await expect(actions).toHaveText(labels);
+    if (name === 'publiceerstap') await expect(actions.first()).toBeEnabled();
     await focusable(page, actions);
     for (const width of [320, 1280]) {
       await page.setViewportSize({ width, height: 900 });
