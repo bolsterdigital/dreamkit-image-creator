@@ -65,3 +65,8 @@ Alleen voor wie in Dreamkit ID naast de redacteursrol ook de beheerrol van het p
 Meldingen bovenaan na een actie: "Het concept is opgeslagen.", "Revisie N is gepubliceerd. Redacteuren zien haar bij hun volgende beeld.", "<profiel> is gearchiveerd.", "<profiel> staat weer bij de profielen.", "Revisie N staat in het concept. Publiceer om haar weer te gebruiken." en "<naam> <gewicht> is toegevoegd. Je kunt het nu kiezen bij een profiel." Heeft iemand anders het concept intussen opgeslagen: "Iemand anders heeft dit concept net gewijzigd. Herlaad de pagina; je eigen wijzigingen gaan dan verloren." met de knop **Herlaad**. De veldmeldingen staan in `nl.ts` onder `brand.problems` en `brand.fonts.problems`.
 
 Een redacteur ziet een gepubliceerde revisie bij het volgende beeld: een editor die al open staat houdt de revisie die hij laadde tot de pagina opnieuw laadt. Beelden voor deze tweede helppagina komen pas na de stagingproef van item 17.
+
+## Foto met tekst en logo’s (item 18)
+
+- Editor: **Layout** met **Tekst op kleurvlak** en **Foto met tekst**. In de fotolayout **Formaat**, **Vierkant (1:1)**, **Staand (4:5)**, **Foto kiezen**, **Foto vervangen**, **Foto verwijderen**, **Uitsnede aanpassen**, **Horizontale positie**, **Verticale positie**, **Zoom** en **Uitsnede herstellen**. Een waarschuwing meldt te weinig pixels. De alt-tekst vraagt ook om de foto-inhoud.
+- Huisstijlbeheer: rij **Logo’s**, scherm **Logo’s**, **Beschikbare logo’s**, **Logo toevoegen**, **Bestand**, **Gebruiksrechten** en toestemming. In het profiel staat **Logo** met **Geen logo** en beschikbare bestanden. De vergelijking noemt toegevoegd, gewijzigd of verwijderd logo.

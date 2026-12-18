@@ -78,9 +78,11 @@ test('an uploaded font must be a file of this project, with its own family and w
   ]);
 });
 
-test('no logo yet, and nothing to publish without a change', () => {
+test('unknown logo, and nothing to publish without a change', () => {
   const logo = { id: 'logo', sha256: 'a'.repeat(64) };
-  assert.deepEqual(problems(next({ logo })), ['logo: Een logo kan nog niet in deze versie.']);
+  assert.deepEqual(problems(next({ logo })), [
+    'logo: Dit logo is niet beschikbaar voor dit project.',
+  ]);
   assert.deepEqual(problems(next({})), ['profile: Er is niets veranderd sinds revisie 1.']);
   // Key order is not a change: jsonb keeps its own order.
   const reverse = (value: unknown): unknown =>

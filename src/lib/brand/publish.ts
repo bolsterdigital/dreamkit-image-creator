@@ -1,13 +1,14 @@
 // The rules for publishing a brand revision. The form uses them to answer at once,
 // the server to decide. Limits of this version (open catalogue fonts or the
-// project's own uploaded files, no logo) live here, next to the schema, so later
+// project's own uploaded files and logos) live here, next to the schema, so later
 // sources keep the same contract.
 import { nl } from '../i18n/nl.ts';
 import { contrast, formatRatio, minimumContrast } from './contrast.ts';
 import { FONTS, hasWeight, isFontKey, type Font, type UploadedFont } from './fonts.ts';
+import type { LogoRef } from './logo.ts';
 import { draftBrandProfile, type DraftBrandProfile } from './profile.ts';
 
-export type BrandContent = Pick<DraftBrandProfile, 'name' | 'colors' | 'typography'>;
+export type BrandContent = Pick<DraftBrandProfile, 'name' | 'colors' | 'typography' | 'logo'>;
 
 /** A problem at a form field: `field` is the id of its input. */
 export interface Problem {
@@ -108,7 +109,11 @@ function fontProblem(font: Font, uploads: readonly UploadedFont[]) {
  */
 export function publishProblems(
   document: unknown,
-  { uploads, previous }: { uploads: readonly UploadedFont[]; previous?: DraftBrandProfile },
+  {
+    uploads,
+    previous,
+    logos = [],
+  }: { uploads: readonly UploadedFont[]; previous?: DraftBrandProfile; logos?: readonly LogoRef[] },
 ): Problem[] {
   const invalid = schemaProblems(document);
   if (invalid.length) return invalid;
@@ -124,7 +129,11 @@ export function publishProblems(
     const message = fontProblem(profile.typography[role], uploads);
     if (message) problems.push(problem(`${role}-font`, message));
   }
-  if (profile.logo) problems.push(problem('logo', text.logo));
+  if (
+    profile.logo &&
+    !logos.some((logo) => logo.id === profile.logo?.id && logo.sha256 === profile.logo?.sha256)
+  )
+    problems.push(problem('logo', text.logo));
   if (previous && sameContent(profile, previous))
     problems.push(problem('profile', text.unchanged(previous.revision)));
   return problems;
@@ -156,5 +165,9 @@ export function changes(before: BrandContent, after: BrandContent): string[] {
     if (name[0] === name[1] && canonical(from) !== canonical(to)) name[1] += nl.brand.otherFile;
     add(`${role}-font`, name[0], name[1]);
   }
+  if (before.logo?.id !== after.logo?.id)
+    lines.push(
+      after.logo ? (before.logo ? 'Logo gewijzigd' : 'Logo toegevoegd') : 'Logo verwijderd',
+    );
   return lines;
 }

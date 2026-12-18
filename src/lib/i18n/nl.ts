@@ -188,7 +188,7 @@ const brand = {
     fontUnreadable: 'De browser kan dit lettertype niet lezen. Kies een ander lettertype.',
     fontUnavailable: 'Dit lettertype laadt niet. Vernieuw de pagina.',
     control: 'Deze tekst bevat een onzichtbaar teken. Typ hem opnieuw.',
-    logo: 'Een logo kan nog niet in deze versie.',
+    logo: 'Dit logo is niet beschikbaar voor dit project.',
     invalid: 'Deze waarde klopt niet.',
     unchanged: (revision: number) => `Er is niets veranderd sinds revisie ${revision}.`,
   },

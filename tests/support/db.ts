@@ -26,13 +26,16 @@ async function admin(statement: string) {
 }
 
 /** Creates and migrates an empty database; `drop` removes it again. */
-export async function createFreshDatabase(prefix = 'image_creator_test') {
+export async function createFreshDatabase(
+  prefix = 'image_creator_test',
+  initialize = (db: Db) => migrate(db, () => {}),
+) {
   const name = `${prefix}_${randomBytes(6).toString('hex')}`;
   await admin(`CREATE DATABASE ${name}`);
   const url = new URL(adminUrl());
   url.pathname = '/' + name;
   const db = createDatabase(url.href);
-  await migrate(db, () => {});
+  await initialize(db);
   return {
     db,
     url: url.href,
@@ -56,7 +59,7 @@ const fixture = (name: string): DraftBrandProfile =>
 /** The catalogue as staging has it after its first fill (staging-app.md § 7). */
 export async function fillCatalogue(db: Db) {
   // TRUNCATE passes the row triggers that keep revisions and fonts unchanged.
-  await sql`TRUNCATE brand_profile_revisions, brand_profile_drafts, brand_profiles, brand_fonts`.execute(
+  await sql`TRUNCATE brand_profile_revisions, brand_profile_drafts, brand_profiles, brand_fonts, brand_logos`.execute(
     db,
   );
   await seedProfiles(db, 'pilot-atelier', [

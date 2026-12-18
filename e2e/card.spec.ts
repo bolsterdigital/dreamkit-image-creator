@@ -22,7 +22,11 @@ test('Kaart via toetsenbord en PNG per profiel', async ({ page }) => {
   await press('ControlOrMeta+a');
   await press('Backspace');
   await press('Tab');
-  const choices = page.locator('.choice');
+  const choices = page
+    .locator('fieldset')
+    .filter({ has: page.getByText('Huisstijl', { exact: true }) })
+    .locator('.choice');
+  await press('Tab');
   const previews = [];
   for (const [i, key] of [
     [1, 'ArrowRight'],
@@ -55,7 +59,10 @@ test('Kaart via toetsenbord en PNG per profiel', async ({ page }) => {
 });
 
 test('Huisstijlkeuze op 320 CSS px (640 bij 200% zoom)', async ({ page }, info) => {
-  const choices = page.locator('.choice');
+  const choices = page
+    .locator('fieldset')
+    .filter({ has: page.getByText('Huisstijl', { exact: true }) })
+    .locator('.choice');
   await expect(page.getByRole('button', { name: 'Download PNG' })).toBeEnabled();
   const stacked = () =>
     choices.evaluateAll(

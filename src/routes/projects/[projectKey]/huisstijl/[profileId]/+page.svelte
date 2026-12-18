@@ -34,7 +34,7 @@
 
   const problems = $derived<Problem[]>(form?.problems ?? []);
   const problemAt = (field: string) => problems.find((problem) => problem.field === field);
-  const read = $derived(readContent(values, data.uploads));
+  const read = $derived(readContent(values, data.uploads, data.logos));
   const preview = $derived(
     read.problems.length ? undefined : compose(data.profile.id, 1, read.content),
   );
@@ -204,6 +204,16 @@
       {t.edit.ownHint} <a href="{base}/lettertypen">{t.overview.fonts}</a>.
     </p>
 
+    <div class="field">
+      <label for="logo">Logo</label>
+      <select id="logo" name="logo" bind:value={values.logo}>
+        <option value="">Geen logo</option>
+        {#each data.logos as logo}
+          <option value={logo.id}>{logo.id} ({logo.width} × {logo.height})</option>
+        {/each}
+      </select>
+      <p><a href="{base}/logos">Logo toevoegen</a></p>
+    </div>
     <div class="actions">
       <button class="button">{t.edit.save}</button>
       <button class="button primary" formaction="?/review">{t.edit.publish}</button>

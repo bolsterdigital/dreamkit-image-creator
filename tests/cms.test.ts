@@ -160,7 +160,7 @@ test('without a page nothing is sent, and without an answer the outcome is unkno
 test('the key keeps its revision until something changes, in the form WordPress stores', () => {
   const design = crypto.randomUUID();
   const key = createExportKeys(design);
-  const keys = ['a', 'a', 'b', 'a', 'a'].map(key);
+  const keys = ['a', 'a', 'b', 'a', 'a'].map((value) => key(value));
   assert.deepEqual(
     keys,
     [1, 1, 2, 3, 3].map((revision) => `${design}.${revision}.vierkant`),

@@ -1,7 +1,7 @@
 // The numbers follow "Proeven bij stap A" in docs/plans/done/dki-4-beeld-naar-cms.md.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
-import { app, atelier, collection, issuer, scenario, signIn } from './support.ts';
+import { app, atelier, collection, issuer, scenario, signIn, uploadLogo } from './support.ts';
 
 const cms = 'http://localhost:4291';
 const schema = 'dreamkit.image-export/draft-1';
@@ -290,7 +290,7 @@ test('proef 6: elke weigering is uitgelegd en het ontwerp blijft staan', async (
     await expect(send(editor)).toHaveAttribute('aria-disabled', 'true');
     await expect(send(editor)).toBeFocused();
     const fields = editor.locator('textarea, input');
-    expect(await fields.count()).toBe(5);
+    expect(await fields.count()).toBe(7);
     for (const field of await fields.all()) await expect(field).toBeDisabled();
 
     await answer(code, body);
@@ -404,6 +404,7 @@ test('proef 8: de hele route met alleen het toetsenbord', async ({ page, context
     editor.getByRole('button', { name: 'Afmelden' }),
     editor.getByLabel('Titel', { exact: true }),
     editor.getByLabel('Bijtekst (optioneel)'),
+    editor.getByLabel('Tekst op kleurvlak'),
     editor.getByLabel('Proefatelier', { exact: true }),
     editor.getByLabel('Alt-tekst'),
   ]) {
@@ -572,4 +573,156 @@ test('een ongeldige bestemming stopt de start', () => {
   });
   expect(status).toBe(1);
   expect(stderr).toContain('IMAGE_CREATOR_DESTINATIONS is invalid. onbekend: ');
+});
+
+test('fotokaart naar beide CMS-bestemmingen met formaat en gewijzigde uitsnede', async ({
+  page,
+  context,
+}, info) => {
+  const sharp = (await import('sharp')).default;
+  const bytes = await sharp({
+    create: { width: 1600, height: 1400, channels: 3, background: '#c4aa80' },
+  })
+    .png()
+    .toBuffer();
+  await signIn(page, 'e', atelier + '/huisstijl/logos');
+  const logo = await sharp({
+    create: { width: 100, height: 100, channels: 4, background: '#ff00ffff' },
+  })
+    .png()
+    .toBuffer();
+  const src = await uploadLogo(page, logo);
+  await page.goto(atelier + '/huisstijl/pilot-atelier');
+  await expect(page.locator('main.admin[data-ready]')).toBeAttached();
+  await page.getByLabel('Logo', { exact: true }).selectOption(src.split('/').at(-1)!);
+  await page.getByRole('button', { name: 'Publiceren…' }).click();
+  await page.getByRole('button', { name: 'Publiceer revisie 2' }).click();
+  await expect(page.getByText('Revisie 2 is gepubliceerd.', { exact: false })).toBeVisible();
+  await context.clearCookies();
+  const second = await context.newPage();
+  const one = await openEditor(page, 'site-1', 'd');
+  const two = await openEditor(second, 'site-2');
+  for (const [site, editor] of [
+    ['site-1', one],
+    ['site-2', two],
+  ] as const) {
+    await editor.getByRole('radio', { name: 'Foto met tekst' }).check();
+    await editor
+      .getByLabel('Foto kiezen')
+      .setInputFiles({ name: 'foto.png', mimeType: 'image/png', buffer: bytes });
+    await editor.getByRole('radio', { name: 'Staand (4:5)' }).check();
+    await editor
+      .getByLabel('Alt-tekst', { exact: false })
+      .fill('Een zandkleurige synthetische foto');
+    let refusedKey: string | undefined;
+    if (site === 'site-1') {
+      await editor.setViewportSize({ width: 320, height: 900 });
+      for (const size of ['', '200%']) {
+        await editor.evaluate((value) => (document.documentElement.style.fontSize = value), size);
+        expect(await editor.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+        for (const button of [send(editor), download(editor)]) {
+          expect(
+            await button.evaluate(
+              (el) =>
+                el.clientWidth >= 44 &&
+                el.clientHeight >= 44 &&
+                el.scrollWidth <= el.clientWidth &&
+                el.scrollHeight <= el.clientHeight,
+            ),
+          ).toBe(true);
+        }
+        await editor.screenshot({
+          path: info.outputPath(`foto-export-320${size ? '-200' : ''}.png`),
+          fullPage: true,
+        });
+      }
+      await editor.evaluate(() => (document.documentElement.style.fontSize = ''));
+      // The CMS refuses the first photo. Retry the identical design and key.
+      const before = await editor
+        .locator('canvas')
+        .evaluate((el: HTMLCanvasElement) => el.toDataURL());
+      await page.route(media(site), async (route) => {
+        const request = route.request();
+        const form = await new Response(new Uint8Array(request.postDataBuffer()!), {
+          headers: { 'content-type': request.headers()['content-type']! },
+        }).formData();
+        refusedKey = String(form.get('exportKey'));
+        await route.fulfill({ status: 413, body: 'Het bestand is groter dan 2 MB.' });
+      });
+      await send(editor).click();
+      await expect(
+        editor.getByText('Het bestand is groter dan 2 MB.', { exact: true }),
+      ).toBeVisible();
+      await expect(download(editor)).toBeEnabled();
+      expect(await items(page, site)).toEqual([]);
+      expect(
+        await editor.locator('canvas').evaluate((el: HTMLCanvasElement) => el.toDataURL()),
+      ).toBe(before);
+      await page.unroute(media(site));
+    }
+    await send(editor).click();
+    await expect(back(editor)).toBeVisible();
+    const [item] = await items(page, site);
+    expect(item!.exportKey).toMatch(/\.1\.staand$/);
+    if (site === 'site-1') expect(item!.exportKey).toBe(refusedKey);
+    expect(item!.alt).toBe('Een zandkleurige synthetische foto');
+    expect(
+      await editor.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL()),
+    ).toBe('data:image/png;base64,' + item!.png);
+    await editor.getByRole('radio', { name: 'Vierkant (1:1)' }).check();
+    await send(editor).click();
+    await expect(back(editor)).toBeVisible();
+    const outputs = await items(page, site);
+    expect(outputs.map(({ exportKey }) => exportKey.split('.').slice(1))).toEqual([
+      ['1', 'staand'],
+      ['2', 'vierkant'],
+    ]);
+    for (const [output, height] of [
+      [outputs[0]!, 1350],
+      [outputs[1]!, 1080],
+    ] as const) {
+      const png = Buffer.from(output.png, 'base64');
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, height]);
+      if (site === 'site-1') {
+        const pixel = async (left: number, top: number) => [
+          ...(await sharp(png)
+            .extract({ left, top, width: 1, height: 1 })
+            .ensureAlpha()
+            .raw()
+            .toBuffer()),
+        ];
+        expect(await pixel(1020, height - 60)).toEqual([255, 0, 255, 255]);
+        expect(await pixel(10, height - 10)).toEqual([18, 53, 71, 255]);
+        expect(await pixel(10, 10)).toEqual([196, 170, 128, 255]);
+      }
+    }
+    expect(await editor.locator('canvas').evaluate((el: HTMLCanvasElement) => el.toDataURL())).toBe(
+      'data:image/png;base64,' + outputs[1]!.png,
+    );
+    if (site === 'site-1') {
+      await editor.getByLabel('Zoom').focus();
+      await editor.keyboard.press('End');
+      await send(editor).click();
+      await expect(back(editor)).toBeVisible();
+      await editor.getByLabel('Foto kiezen').setInputFiles({
+        name: 'nieuwe-foto.png',
+        mimeType: 'image/png',
+        buffer: await sharp({
+          create: { width: 1600, height: 1400, channels: 3, background: '#ff8800' },
+        })
+          .png()
+          .toBuffer(),
+      });
+      await send(editor).click();
+      await expect(back(editor)).toBeVisible();
+      const keys = (await items(page, site)).map(({ exportKey }) => exportKey.split('.'));
+      expect(new Set(keys.map(([design]) => design)).size).toBe(1);
+      expect(keys.map(([, revision, format]) => [revision, format])).toEqual([
+        ['1', 'staand'],
+        ['2', 'vierkant'],
+        ['3', 'vierkant'],
+        ['4', 'vierkant'],
+      ]);
+    }
+  }
 });
