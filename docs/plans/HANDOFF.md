@@ -1,19 +1,19 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Review-en-merge PR #16, tier workhorse
+# Herstel PR #16, tier workhorse
 
-Review [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) (item 21) onafhankelijk en merge bij akkoord. Tier `workhorse`: de workhorse reviewt én merget. Geen uitrol: die hoort bij item 17 en wacht op DKA-108.
+Herstel [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16) (item 21) op de bestaande branch `item-21-kapot-lettertype`. De onafhankelijke review vraagt wijzigingen; lees het [reviewcommentaar](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16#issuecomment-7842618100). Geen uitrol: die hoort bij item 17 en wacht op DKA-108.
 
 ## Stand bij vertrek
 
-17 december 2026. PR #16 staat open op branch `item-21-kapot-lettertype`. Lokaal groen: `npm run verify` (71 unit-tests) en `npx playwright test` (52, waarvan 2 nieuw en 1 uitgebreid). Staging draait ongewijzigd `d47ba94`. DKA-108, DKA-109 en DKD-46 zijn nog niet geleverd (`briefing-status`, 17 december).
+18 december 2026. Beoordeelde head `81ece935208a98ef5d4ec9755a83566e3e4164e2`. Zelf gedraaid: `npm run verify` 71/71, `npx playwright test` 52/52, de twee nieuwe proeven elk driemaal 6/6. CI groen en de vier smalle screenshots akkoord. De extra lokale proef liet zien dat de publiceerknop al bedienbaar is terwijl JavaScript nog laadt en het formulier dan vertrekt vóór de controle. Staging draait `d47ba94`. DKA-108, DKA-109 en DKD-46 zijn nog niet geleverd (18 december).
 
 ## Opdracht
 
-1. Lees de PR-body en de diff. Let vooral op de drie punten onder "Wat de review vooral moet zien": de knop van de publiceerstap die wacht tot de lettertypen gelezen zijn (`hold`, `checked`), het wisselen van profiel in `Editor.svelte`, en dat `requireBrandAdmin` (403) vóór de nieuwe 400 blijft gaan.
-2. Toets zelf: `npm run verify` en `npx playwright test` met Postgres zoals de README zegt. Kijk naar de vier screenshots in `docs/reports/item-21/` (320 px, ook bij 200% tekst). Draai de twee nieuwe proeven bij voorkeur een paar keer (`npx playwright test brand -g "eerste bytes|verminkt" --repeat-each 3`).
-3. Leg het oordeel met de beoordeelde SHA vast in de PR. Bij akkoord en groene verplichte checks: merge alleen die SHA en draai `merge-housekeeping` (claimregel weg, item 21 naar Recently done en `done/register.md`, branch opruimen). Wijzigingen nodig: schrijf ze in de PR en zet de bouw terug in deze handoff.
-4. Overschrijf daarna deze handoff met de volgende opdracht. Is DKA-108 intussen geleverd, dan is dat item 17 (uitrol en stagingproef, eerst volgens Jaap, 17 december); anders item 18 (bouwbrief fotolayout, startbaar). Neem het doorgeefblok mee.
+1. Laad `ui-action-layout` en herstel op de bestaande PR-branch de publiceerstap zodat de normale publiceeractie ook tijdens het laden van de paginascripts op de lettertypecontrole wacht. Behoud de gedocumenteerde route zonder JavaScript. Zet het herstel en de regressieproef bij de bestaande publiceerstap, met het gedrag uit het reviewcommentaar als acceptatiecriterium.
+2. Maak `wholeNumber` consistent met het gedocumenteerde integerbereik en toets de bovengrens. Laat de bestaande volgorde van `requireBrandAdmin` en de formuliervalidatie intact.
+3. Draai `npm run verify` en `npx playwright test` met Postgres volgens de README. Herhaal de nieuwe publiceerproef; controleer ook de bediening bij 320 px en 200% tekst. Werk PR #16 bij met de nieuwe SHA en het bewijs. De claim voor item 21 blijft staan.
+4. Overschrijf deze handoff met een onafhankelijke review-en-merge van PR #16, tier `workhorse`, inclusief het doorgeefblok. Na akkoord en merge gaat item 21 naar Recently done en `done/register.md`. De eerstvolgende opdracht is dan item 17 als DKA-108 geleverd is, anders item 18.
 
 ## Doorgeefblok
 
