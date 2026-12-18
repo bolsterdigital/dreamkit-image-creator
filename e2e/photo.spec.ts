@@ -325,6 +325,7 @@ test('logo laden en onleesbaar logo houden publicatie tegen en behouden eerdere 
   await expect(page.locator('main.admin[data-ready]')).toBeAttached();
   await page.getByLabel('Logo', { exact: true }).selectOption(src.split('/').at(-1)!);
   await page.getByRole('button', { name: 'Concept opslaan' }).click();
+  await page.waitForURL(edit + '?opgeslagen', { waitUntil: 'load' });
   await expect(page.locator('.notice')).toHaveText('Het concept is opgeslagen.');
   const path = edit + '/publiceren';
   const publish = page.getByRole('button', { name: 'Publiceer revisie 2' });
