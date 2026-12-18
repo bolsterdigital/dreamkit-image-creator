@@ -6,5 +6,15 @@
     "allowImportingTsExtensions": true,
     "types": ["node", "$app/types"]
   },
-  "include": ["src", "tests", "e2e", "vite.config.ts", "playwright.config.ts"]
+  "include": [
+    "src",
+    "packages/image-editor/src",
+    "tests",
+    "e2e",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "playwright.package.config.ts",
+    "package-probe/tests",
+    "scripts/package-probe.ts"
+  ]
 }

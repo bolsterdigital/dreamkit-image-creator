@@ -33,9 +33,12 @@
     const [text, small] = [title, caption];
     let current = true;
     loadFonts(projectKey, [heading, body])
-      .then(async () => {
+      .then(async ([headingFamily, bodyFamily]) => {
         if (!current) return;
-        problem = render(canvas, shown, text, small);
+        problem = render(canvas, shown, text, small, undefined, {
+          heading: headingFamily!,
+          body: bodyFamily!,
+        });
         if (shown.logo) {
           try {
             const logo = await loadLogo(projectKey, shown.logo);

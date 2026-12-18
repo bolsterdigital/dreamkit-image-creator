@@ -54,15 +54,6 @@ export function hasWeight(key: FontKey, weight: number) {
   return weightsOf(key).includes(weight);
 }
 
-/**
- * The family name the canvas draws with. An uploaded file gets a name of its own,
- * so two files with the same family name never stand in for each other.
- */
-export function faceFamily(font: Font) {
-  if (font.face.kind === 'asset') return 'dk-font-' + font.face.asset.id;
-  return isFontKey(font.face.key) ? FONTS[font.face.key].family : font.family;
-}
-
 /** The largest font file a project can upload. */
 export const maxFontBytes = 2 * 1024 * 1024;
 

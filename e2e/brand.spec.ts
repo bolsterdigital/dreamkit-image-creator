@@ -245,7 +245,11 @@ test('een nieuw profiel met te weinig contrast wacht op een betere kleur en krij
   await page.getByLabel('Zomeractie').check();
   expect(await corner(page)).toBe('#0E2A38');
   expect(await loadedFonts(page)).toEqual(
-    expect.arrayContaining(['Inter', 'Bricolage Grotesque', 'Funnel Sans']),
+    expect.arrayContaining([
+      expect.stringMatching(/^dk-catalog-inter-[0-9a-f]{64}$/),
+      expect.stringMatching(/^dk-catalog-bricolage-grotesque-[0-9a-f]{64}$/),
+      expect.stringMatching(/^dk-catalog-funnel-sans-[0-9a-f]{64}$/),
+    ]),
   );
 });
 
@@ -339,7 +343,11 @@ test('een eigen lettertype met licentie komt in een profiel en in de editor', as
   expect(await response.body()).toEqual(await readFile(ownFont));
   const id = response.url().split('/').pop()!;
   await corner(page);
-  expect(await loadedFonts(page)).toContain('dk-font-' + id);
+  expect(await loadedFonts(page)).toEqual(
+    expect.arrayContaining([
+      expect.stringMatching(new RegExp('^dk-font-' + id + '-[0-9a-f]{64}$')),
+    ]),
+  );
 
   // An editor of the project may load it; an editor of another project may not.
   await page.context().clearCookies();

@@ -207,14 +207,7 @@ export const nl = {
     text: 'Kies in Portal je project en daarna Beeldmaker. Je komt dan meteen in de juiste huisstijl.',
   },
   retry: 'Probeer opnieuw',
-  editor: {
-    unreadable: (name: string) =>
-      `${name} is niet te gebruiken: de browser kan een lettertype ervan niet lezen. Vraag de beheerder van de huisstijl om het te vervangen.`,
-    unavailable: (name: string) => `De lettertypen van ${name} laden niet. Vernieuw de pagina.`,
-  },
   export: {
-    alt: 'Alt-tekst',
-    altMissing: 'Vul een alt-tekst in.',
     public: (name: string) => `Het beeld wordt openbaar in Media van ${name}.`,
     send: 'Zet in Media',
     busy: 'Bezig met opslaan…',
