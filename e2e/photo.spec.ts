@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
-import { atelier, collection, scenario, signIn } from './support.ts';
+import { app, atelier, collection, scenario, signIn, uploadLogo } from './support.ts';
 
 const picture = async () =>
   sharp({ create: { width: 1600, height: 1400, channels: 3, background: '#faab12' } })
@@ -159,6 +159,255 @@ test('beheerder uploadt logo, publiceert en redacteur kan het eigen logo laden',
   expect((await page.request.get(src!.replace(atelier, collection))).status()).toBe(404);
 });
 
+test('logoverhoudingen in beide PNG-formaten, wijzigen en verwijderen', async ({
+  page,
+  context,
+}) => {
+  const edit = atelier + '/huisstijl/pilot-atelier';
+  await signIn(page, 'e', edit);
+  const editor = await context.newPage();
+  const background = [18, 53, 71, 255];
+  const photo = await picture();
+  let revision = 2;
+  for (const [width, height] of [
+    [300, 100],
+    [100, 100],
+    [100, 300],
+  ] as const) {
+    const bytes = await sharp({ create: { width, height, channels: 4, background: '#ff00ffff' } })
+      .png()
+      .toBuffer();
+    const src = await uploadLogo(page, bytes);
+    await page.goto(edit);
+    await expect(page.locator('main.admin[data-ready]')).toBeAttached();
+    await page.getByLabel('Logo', { exact: true }).selectOption(src.split('/').at(-1)!);
+    await page.getByRole('button', { name: 'Publiceren…' }).click();
+    await expect(
+      page.getByText(revision === 2 ? 'Logo toegevoegd' : 'Logo gewijzigd'),
+    ).toBeVisible();
+    await page.getByRole('button', { name: `Publiceer revisie ${revision}` }).click();
+    await expect(
+      page.getByText(`Revisie ${revision} is gepubliceerd.`, { exact: false }),
+    ).toBeVisible();
+    revision++;
+
+    await editor.goto(atelier);
+    const download = editor.getByRole('button', { name: 'Download PNG' });
+    await expect(download).toBeEnabled();
+    await editor.getByRole('radio', { name: 'Foto met tekst' }).check();
+    await editor.getByLabel('Foto kiezen').setInputFiles({
+      name: 'foto.png',
+      mimeType: 'image/png',
+      buffer: photo,
+    });
+    for (const [format, canvasHeight] of [
+      ['Vierkant (1:1)', 1080],
+      ['Staand (4:5)', 1350],
+    ] as const) {
+      await editor.getByRole('radio', { name: format }).check();
+      await expect(download).toBeEnabled();
+      const pending = editor.waitForEvent('download');
+      await download.click();
+      const png = await readFile(await (await pending).path());
+      const { data, info } = await sharp(png)
+        .ensureAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      expect([info.width, info.height]).toEqual([1080, canvasHeight]);
+      const pixel = (x: number, y: number) => [
+        ...data.subarray((y * info.width + x) * 4, (y * info.width + x) * 4 + 4),
+      ];
+      const scale = Math.min(200 / width, 100 / height);
+      const left = 1024 - width * scale;
+      const top = canvasHeight - 56 - height * scale;
+      expect(pixel(Math.ceil(left) + 2, Math.ceil(top) + 2)).toEqual([255, 0, 255, 255]);
+      expect(pixel(Math.floor(left) - 2, Math.ceil(top) + 2)).toEqual(background);
+      expect(pixel(1020, Math.floor(top) - 2)).toEqual(background);
+      expect(pixel(1020, canvasHeight - 60)).toEqual([255, 0, 255, 255]);
+      expect(pixel(10, 10)).toEqual([250, 171, 18, 255]);
+      expect(pixel(10, canvasHeight - 10)).toEqual(background);
+      // The title starts in its reserved area and is drawn in the foreground color.
+      expect(
+        data
+          .subarray(Math.floor(canvasHeight * 0.58) * 1080 * 4)
+          .includes(Buffer.from([255, 255, 255, 255])),
+      ).toBe(true);
+      expect(
+        await editor.locator('canvas').evaluate((el: HTMLCanvasElement) => el.toDataURL()),
+      ).toBe('data:image/png;base64,' + png.toString('base64'));
+    }
+  }
+  await page.goto(edit);
+  await expect(page.locator('main.admin[data-ready]')).toBeAttached();
+  await page.getByLabel('Logo', { exact: true }).selectOption('');
+  await page.getByRole('button', { name: 'Publiceren…' }).click();
+  await expect(page.getByText('Logo verwijderd')).toBeVisible();
+  await page.getByRole('button', { name: 'Publiceer revisie 5' }).click();
+  await expect(page.getByText('Revisie 5 is gepubliceerd.', { exact: false })).toBeVisible();
+  // The open editor retains its snapshot until reload.
+  const corner = () =>
+    editor
+      .locator('canvas')
+      .evaluate((el: HTMLCanvasElement) => [
+        ...el.getContext('2d')!.getImageData(1020, el.height - 60, 1, 1).data,
+      ]);
+  expect(await corner()).toEqual([255, 0, 255, 255]);
+  await editor.reload();
+  await editor.getByRole('radio', { name: 'Foto met tekst' }).check();
+  await editor
+    .getByLabel('Foto kiezen')
+    .setInputFiles({ name: 'foto.png', mimeType: 'image/png', buffer: photo });
+  await expect(editor.getByRole('button', { name: 'Download PNG' })).toBeEnabled();
+  expect(await corner()).toEqual(background);
+});
+
+test('afgewezen logo-uploads geven herstelbare feedback', async ({ page }) => {
+  await signIn(page, 'e', atelier + '/huisstijl/logos');
+  await expect(page.locator('main.admin[data-ready]')).toBeAttached();
+  const file = page.getByLabel('Bestand');
+  const add = page.getByRole('button', { name: 'Logo toevoegen' });
+  for (const [name, buffer, message] of [
+    ['kapot.png', Buffer.from('ongeldig beeld'), 'Dit logo kan niet worden gelezen.'],
+    ['te-groot.png', Buffer.alloc(2 * 1024 * 1024 + 1), 'Het bestand mag maximaal 2 MiB zijn.'],
+  ] as const) {
+    await file.setInputFiles({ name, mimeType: 'image/png', buffer });
+    await expect(page.getByRole('alert')).toHaveText(message);
+    await expect(add).toBeDisabled();
+    await page.getByRole('button', { name: 'Logo verwijderen uit selectie' }).click();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+  }
+  const transparent = await sharp({
+    create: { width: 100, height: 100, channels: 4, background: '#00000000' },
+  })
+    .png()
+    .toBuffer();
+  await file.setInputFiles({ name: 'leeg.png', mimeType: 'image/png', buffer: transparent });
+  await page.getByLabel('Gebruiksrechten').fill('Synthetische fixture');
+  await page.getByRole('checkbox').check();
+  await add.click();
+  await expect(page.getByRole('alert')).toHaveText('Het logo is volledig transparant.');
+  await expect(page.locator('figure')).toHaveCount(0);
+  await expect(page.getByLabel('Gebruiksrechten')).toHaveValue('Synthetische fixture');
+  const jpeg = await sharp({
+    create: { width: 100, height: 100, channels: 3, background: '#ffff00' },
+  })
+    .jpeg()
+    .toBuffer();
+  await file.setInputFiles({ name: 'onjuist.jpg', mimeType: 'image/jpeg', buffer: jpeg });
+  await page.getByRole('checkbox').check();
+  await add.click();
+  await expect(page.getByRole('alert')).toHaveText('Kies een statische PNG of WebP.');
+  await expect(page.locator('figure')).toHaveCount(0);
+  const valid = await sharp({
+    create: { width: 100, height: 100, channels: 4, background: '#ffff0080' },
+  })
+    .png()
+    .toBuffer();
+  await file.setInputFiles({ name: 'herstel.png', mimeType: 'image/png', buffer: valid });
+  await page.getByRole('checkbox').check();
+  await add.click();
+  await expect(page.locator('figure')).toHaveCount(1);
+});
+
+test('logo laden en onleesbaar logo houden publicatie tegen en behouden eerdere revisie', async ({
+  page,
+  context,
+}, info) => {
+  const edit = atelier + '/huisstijl/pilot-atelier';
+  await signIn(page, 'e', edit);
+  const bytes = await sharp({
+    create: { width: 100, height: 100, channels: 4, background: '#ffff0080' },
+  })
+    .png()
+    .toBuffer();
+  const src = await uploadLogo(page, bytes);
+  await page.goto(edit);
+  await expect(page.locator('main.admin[data-ready]')).toBeAttached();
+  await page.getByLabel('Logo', { exact: true }).selectOption(src.split('/').at(-1)!);
+  await page.getByRole('button', { name: 'Concept opslaan' }).click();
+  await expect(page.locator('.notice')).toHaveText('Het concept is opgeslagen.');
+  const path = edit + '/publiceren';
+  const publish = page.getByRole('button', { name: 'Publiceer revisie 2' });
+  const requested = Promise.withResolvers<void>();
+  const release = Promise.withResolvers<void>();
+  let posts = 0;
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && request.url() === app + path) posts++;
+  });
+  await page.route(app + src, async (route) => {
+    requested.resolve();
+    await release.promise;
+    await route.fulfill({ contentType: 'image/png', body: 'onleesbaar logo' });
+  });
+  await page.goto(path);
+  await requested.promise;
+  await publish.click();
+  expect(posts).toBe(0);
+  await expect(page).toHaveURL(path);
+  release.resolve();
+  await expect(page.locator('.summary')).toContainText('Het logo kan niet worden gelezen.');
+  await expect(publish).toHaveCount(0);
+  expect(posts).toBe(0);
+  await page.unroute(app + src);
+  const retryRequested = Promise.withResolvers<void>();
+  const retryRelease = Promise.withResolvers<void>();
+  await page.route(app + src, async (route) => {
+    retryRequested.resolve();
+    await retryRelease.promise;
+    await route.continue();
+  });
+  await page.goto(path);
+  await expect(page.getByText('Nu gepubliceerd (revisie 1)', { exact: true })).toBeVisible();
+  await retryRequested.promise;
+  await publish.click();
+  expect(posts).toBe(0);
+  retryRelease.resolve();
+  await expect(page.getByText('Revisie 2 is gepubliceerd.', { exact: false })).toBeVisible();
+  expect(posts).toBe(1);
+  await page.unroute(app + src);
+
+  const editor = await context.newPage();
+  const loaded = Promise.withResolvers<void>();
+  await editor.route(app + src, async (route) => {
+    await loaded.promise;
+    await route.continue();
+  });
+  try {
+    await editor.goto(atelier);
+    const download = editor.getByRole('button', { name: 'Download PNG' });
+    await expect(download).toBeEnabled();
+    await editor.getByRole('radio', { name: 'Foto met tekst' }).check();
+    await editor
+      .getByLabel('Foto kiezen')
+      .setInputFiles({ name: 'foto.png', mimeType: 'image/png', buffer: await picture() });
+    await expect(editor.getByText('Logo laden…', { exact: true })).toBeVisible();
+    await expect(download).toBeDisabled();
+    await editor.setViewportSize({ width: 320, height: 900 });
+    for (const size of ['', '200%']) {
+      await editor.evaluate((value) => (document.documentElement.style.fontSize = value), size);
+      expect(await editor.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+      for (const button of await editor.locator('main button').all()) {
+        expect(
+          await button.evaluate(
+            (el) =>
+              el.clientWidth >= 44 &&
+              el.clientHeight >= 44 &&
+              el.scrollWidth <= el.clientWidth &&
+              el.scrollHeight <= el.clientHeight,
+          ),
+        ).toBe(true);
+      }
+      await editor.screenshot({
+        path: info.outputPath(`logo-laden-320${size ? '-200' : ''}.png`),
+        fullPage: true,
+      });
+    }
+  } finally {
+    loaded.resolve();
+  }
+  await expect(editor.getByRole('button', { name: 'Download PNG' })).toBeEnabled();
+});
+
 test('bestandsdrag buiten het veld, annuleren en behoud van de tekst', async ({ page }) => {
   await signIn(page, 'a', atelier);
   await expect(page.getByRole('button', { name: 'Download PNG' })).toBeEnabled();
@@ -240,6 +489,68 @@ test('uitsnede en PNG tonen dezelfde gekozen hoek, per formaat bewaard', async (
     .raw()
     .toBuffer();
   expect([...actual]).toEqual(await pixel());
+});
+
+test('transparante uitsnede wist de vorige pixels in preview en PNG', async ({ page }) => {
+  await signIn(page, 'a', atelier);
+  const download = page.getByRole('button', { name: 'Download PNG' });
+  await expect(download).toBeEnabled();
+  await page.getByRole('radio', { name: 'Foto met tekst' }).check();
+  const pixels = Buffer.alloc(400 * 200 * 4);
+  for (let y = 0; y < 200; y++) {
+    for (let x = 0; x < 400; x++) {
+      pixels.set(
+        x < 200
+          ? [255, 0, 0, 255]
+          : x < 250
+            ? [0, 0, 0, 0]
+            : x < 300
+              ? [0, 255, 0, 128]
+              : [0, 0, 255, 255],
+        (y * 400 + x) * 4,
+      );
+    }
+  }
+  const bytes = await sharp(pixels, { raw: { width: 400, height: 200, channels: 4 } })
+    .png()
+    .toBuffer();
+  await page.getByLabel('Foto kiezen').setInputFiles({
+    name: 'transparante-foto.png',
+    mimeType: 'image/png',
+    buffer: bytes,
+  });
+  await expect(download).toBeEnabled();
+  const x = page.getByLabel('Horizontale positie');
+  await x.focus();
+  await page.keyboard.press('Home');
+  const canvas = page.locator('canvas');
+  const readPixel = (left: number) =>
+    canvas.evaluate(
+      (el: HTMLCanvasElement, px) => [...el.getContext('2d')!.getImageData(px, 20, 1, 1).data],
+      left,
+    );
+  expect(await readPixel(10)).toEqual([255, 0, 0, 255]);
+  await page.keyboard.press('End');
+  await expect(x).toHaveValue('1');
+  const preview = await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL());
+  const pending = page.waitForEvent('download');
+  await download.click();
+  const png = await readFile(await (await pending).path());
+  const decode = (input: Buffer) => sharp(input).ensureAlpha().raw().toBuffer();
+  const decoded = await decode(png);
+  expect(decoded.equals(await decode(Buffer.from(preview.split(',')[1]!, 'base64')))).toBe(true);
+
+  // Changing format resets the canvas; the saved square crop is then drawn anew.
+  await page.getByRole('radio', { name: 'Staand (4:5)' }).check();
+  await page.getByRole('radio', { name: 'Vierkant (1:1)' }).check();
+  await expect(x).toHaveValue('1');
+  await expect(download).toBeEnabled();
+  const fresh = await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL());
+  expect(preview === fresh).toBe(true);
+  expect(decoded.equals(await decode(Buffer.from(fresh.split(',')[1]!, 'base64')))).toBe(true);
+  expect(await readPixel(10)).toEqual([0, 0, 0, 0]);
+  expect(await readPixel(400)).toEqual([0, 255, 0, 128]);
+  expect(await readPixel(950)).toEqual([0, 0, 255, 255]);
 });
 
 test('laatste fotokeuze wint en verwijderen tijdens decode blijft verwijderd', async ({ page }) => {

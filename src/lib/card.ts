@@ -96,6 +96,7 @@ function renderPhoto(
     photo.format,
     photo.crop,
   );
+  ctx.clearRect(0, 0, width, height);
   ctx.drawImage(photo.image, sx, sy, sw, sh, 0, 0, width, height);
   const top = Math.floor(height * 0.58);
   const padding = 56;
