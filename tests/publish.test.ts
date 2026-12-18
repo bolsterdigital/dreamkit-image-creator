@@ -144,7 +144,21 @@ test('the form reads back what it showed, and capitals for colours', () => {
 
 test('a form value that no page sends is no number, and a name has no invisible characters', () => {
   assert.equal(wholeNumber('12'), 12);
-  for (const value of ['abc', '', '1.5', '-1', '1e3', ' 1', '0x1', '9999999999', undefined, 7])
+  assert.equal(wholeNumber('0'), 0);
+  assert.equal(wholeNumber('2147483647'), 2_147_483_647);
+  for (const value of [
+    'abc',
+    '',
+    '1.5',
+    '-1',
+    '1e3',
+    ' 1',
+    '0x1',
+    '2147483648',
+    '9999999999',
+    undefined,
+    7,
+  ])
     assert.equal(wholeNumber(value), undefined, String(value));
   assert.equal(hasControl('Merk Sans'), false);
   assert.equal(hasControl('Merk\0Sans'), true);

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import type { FontFailure } from '#lib/brand/load-fonts.ts';
   import Preview from '#lib/brand/Preview.svelte';
   import { problem, type Problem } from '#lib/brand/publish.ts';
@@ -11,6 +12,8 @@
 
   // The server only checks the first bytes of a font file; whether the browser
   // can read it shows here. Until it has, a press of the button waits.
+  let ready = $state(false);
+  onMount(() => (ready = true));
   let fonts = $state<Problem[]>();
   let waiting = false;
   let publishForm = $state<HTMLFormElement>();
@@ -89,7 +92,12 @@
 {:else}
   <form method="POST" class="actions" bind:this={publishForm} onsubmit={hold}>
     <input type="hidden" name="version" value={data.version} />
-    <button class="button primary">{t.publish.submit(data.next.revision)}</button>
+    <noscript>
+      <button class="button primary">{t.publish.submit(data.next.revision)}</button>
+    </noscript>
+    <button class="button primary interactive" disabled={!ready}>
+      {t.publish.submit(data.next.revision)}
+    </button>
     <a href={edit}>{t.publish.back}</a>
   </form>
 {/if}
@@ -114,6 +122,20 @@
   form.actions,
   .summary {
     margin-top: 1.5rem;
+  }
+  .actions .button.primary:disabled {
+    background: #646475;
+    border-color: #646475;
+    cursor: default;
+    transform: none;
+  }
+  @media (scripting: none) {
+    .actions .interactive {
+      display: none;
+    }
+    noscript {
+      display: contents;
+    }
   }
   @media (max-width: 40rem) {
     .compare {

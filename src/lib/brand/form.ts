@@ -18,7 +18,9 @@ export function hasControl(text: string, { lines = false } = {}) {
 
 /** A whole number as a form of this app sends it: digits only, within a Postgres integer. */
 export function wholeNumber(value: unknown): number | undefined {
-  return typeof value === 'string' && /^[0-9]{1,9}$/.test(value) ? Number(value) : undefined;
+  if (typeof value !== 'string' || !/^[0-9]{1,10}$/.test(value)) return undefined;
+  const number = Number(value);
+  return number <= 2_147_483_647 ? number : undefined;
 }
 
 /** `#123547` in capitals, as the fixtures and the contract examples write it. */

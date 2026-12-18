@@ -113,6 +113,82 @@ test('een beheerder publiceert revisie 2 na de vergelijkstap; de editor toont ha
   expect(await corner(editor)).toBe('#0E2A38');
 });
 
+test('de publiceerknop wacht op de paginascripts, ook bij een klik op de serverweergave', async ({
+  page,
+}, info) => {
+  await signIn(page, 'e', brand + '/pilot-atelier');
+  await ready(page);
+  await page.getByLabel('Naam').fill('Proefatelier zomer');
+  await page.getByRole('button', { name: 'Concept opslaan' }).click();
+  await expect(notice(page)).toHaveText('Het concept is opgeslagen.');
+
+  const path = brand + '/pilot-atelier/publiceren';
+  const scripts = Promise.withResolvers<void>();
+  let held = 0;
+  let posts = 0;
+  await page.route('**/_app/immutable/**/*.js', async (route) => {
+    held++;
+    await scripts.promise;
+    await route.continue();
+  });
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && request.url() === app + path) posts++;
+  });
+  const button = page.getByRole('button', { name: 'Publiceer revisie 2' });
+  try {
+    await page.goto(path, { waitUntil: 'commit' });
+    await expect.poll(() => held).toBeGreaterThan(0);
+    await expect(button).toBeVisible();
+    await expect(button).toBeDisabled();
+    await expect(page.locator('main.admin[data-ready]')).toHaveCount(0);
+    await page.setViewportSize({ width: 320, height: 900 });
+    for (const size of ['', '200%']) {
+      await page.evaluate((value) => (document.documentElement.style.fontSize = value), size);
+      await fits(page, page.locator('.actions').last().locator('a, button'), !size);
+      await button.hover();
+      await expect(button).toHaveCSS('background-color', 'rgb(100, 100, 117)');
+      // Send a real pointer click, even though Playwright normally waits for enabled controls.
+      await button.click({ force: true });
+      await expect(button).toBeDisabled();
+      expect(posts).toBe(0);
+      await expect(page).toHaveURL(path);
+      await page.screenshot({
+        path: info.outputPath(`publiceerstap-laden-320${size ? '-tekst-200' : ''}.png`),
+        fullPage: true,
+      });
+    }
+  } finally {
+    scripts.resolve();
+  }
+  await expect(button).toBeEnabled();
+  await ready(page);
+  expect(posts).toBe(0);
+  await button.click();
+  await expect(notice(page)).toHaveText(/^Revisie 2 is gepubliceerd/);
+  expect(posts).toBe(1);
+});
+
+test.describe('zonder JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('een beheerder kan via het gewone formulier publiceren', async ({ page }) => {
+    await signIn(page, 'e', brand + '/pilot-atelier');
+    await page.getByLabel('Naam').fill('Proefatelier zomer');
+    await page.getByRole('button', { name: 'Publiceren…' }).click();
+    await expect(page.locator('main.admin[data-ready]')).toHaveCount(0);
+    const button = page.getByRole('button', { name: 'Publiceer revisie 2' });
+    await expect(button).toHaveCount(1);
+    await expect(button).toBeEnabled();
+    await page.setViewportSize({ width: 320, height: 900 });
+    for (const size of ['', '200%']) {
+      await page.evaluate((value) => (document.documentElement.style.fontSize = value), size);
+      await fits(page, page.locator('.actions').last().locator('a:visible, button:visible'), !size);
+    }
+    await button.click();
+    await expect(notice(page)).toHaveText(/^Revisie 2 is gepubliceerd/);
+  });
+});
+
 test('een nieuw profiel met te weinig contrast wacht op een betere kleur en krijgt het gekozen font', async ({
   page,
 }) => {
@@ -368,6 +444,7 @@ test('een verminkt formulier geeft 400, ook een NUL-teken in een naam', async ({
     [brand + '/pilot-atelier?/revision', { revision: 'abc', version: '1' }],
     [brand + '/pilot-atelier?/revision', { revision: '1', version: '1.5' }],
     [brand + '/pilot-atelier/publiceren', { version: 'abc' }],
+    [brand + '/pilot-atelier/publiceren', { version: '2147483648' }],
     [brand + '?/restore', { profileId: 'pilot-atelier\0' }],
   ] as const) {
     const response = await post(path, values);
@@ -755,6 +832,7 @@ for (const { name, path, labels } of groups)
     await page.goto(path);
     const actions = page.locator('.actions').last().locator('a, button');
     await expect(actions).toHaveText(labels);
+    if (name === 'publiceerstap') await expect(actions.first()).toBeEnabled();
     await focusable(page, actions);
     for (const width of [320, 1280]) {
       await page.setViewportSize({ width, height: 900 });
