@@ -1,19 +1,16 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Review-en-merge PR #17, tier flagship-review
-
-Review [PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17), item 18 fotolayout en projectlogo. De head bij overdracht is `3ca4daa48a58fd02fcd711428bc6599a5e557b5c`. Onafhankelijke flagship-review is vereist vanwege de projectgebonden logo-opslag en -levering.
+# Herstel PR #17, tier flagship-review
 
 ## Stand bij vertrek
 
-18 december 2026. De bouw staat op de PR. Verify groen (75 tests), gehele Chromium-reeks 59/59 en de zeven uitgebreide fotoproeven 7/7 in Chromium, Firefox en WebKit; screenshots in `docs/reports/item-18/`. Linux/arm64-image werkt met sharp; lokaal is de amd64-build geblokkeerd door emulatie (`exec format error`). DKA-108, DKA-109 en DKD-46 zijn nog open. Staging draait de vorige versie.
+18 december 2026. De [onafhankelijke review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17#pullrequestreview-6417330403) van `3ca4daa48a58fd02fcd711428bc6599a5e557b5c` vraagt wijzigingen. Beide verify-runs groen, geen akkoord. Staging ongewijzigd. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
 
 ## Opdracht
 
-1. Lees de [bouwbrief van item 18](briefs/item-18-fotolayout.md), PR-body, diff, tests en screenshotbewijs. Review de projectafgrenzing, grantcontrole bij nieuwe routes, dataconsistentie, bronvalidatie en onveranderlijke logo's en revisies. Controleer ook de expliciet benoemde nog niet afzonderlijk geteste combinaties in de PR-body.
-2. Laad `ui-action-layout` voor de UI-review. Controleer fotokeuze en drop, cropgeometrie, werkelijke preview/PNG, laadstatus, vergelijking, CMS-sleutel, herstelpaden en actiegroepen op 320 CSS px en 200% tekst. Bevestig het bewijs en de containerdoelarchitectuur vóór uitrol.
-3. Leg het reviewoordeel en de beoordeelde head-SHA vast in de PR. Alleen bij akkoord en groene verplichte checks die SHA mergen, gevolgd door `merge-housekeeping`. Bij wijzigingen blijft de PR open voor herreview.
-4. Overschrijf deze handoff voor het vervolg en behoud het doorgeefblok. Is DKA-108 geleverd, dan krijgt de uitrol en stagingproef van item 17/18 voorrang. Leg na de merge vast welke app-SHA goedgekeurd is, en rol alleen die code uit. Brief Docs pas na de echte proef met de bijgewerkte beelden en schermnamen.
+1. Werk op de bestaande branch `item-18-fotolayout` van [PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17). Lees de [brief](briefs/item-18-fotolayout.md) en de review. Reproduceer met één transparante bron en twee uitsneden op hetzelfde canvas. Wis het hele kader vóór iedere fototekening. Vergelijk preview en gedecodeerde PNG met een verse render van de laatste uitsnede.
+2. Vul de testgevallen en het smalle bewijs uit de review aan. Draai verify en de browserproeven volgens de brief. Werk de PR-body bij met de resultaten. Geen merge of uitrol.
+3. Overschrijf deze handoff voor onafhankelijke review-en-merge van de nieuwe head, tier flagship-review. Behoud het doorgeefblok. Na akkoord de goedgekeurde app-SHA vastleggen voor item 17/18, de doelarchitectuur en sharp vóór uitrol controleren en Docs pas na de echte stagingproef briefen.
 
 ## Doorgeefblok
 
