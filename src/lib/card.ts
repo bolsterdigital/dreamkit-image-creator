@@ -1,1 +1,1 @@
-export * from '@dreamkit/image-editor/card';
+export * from 'dreamkit-image-editor/card';

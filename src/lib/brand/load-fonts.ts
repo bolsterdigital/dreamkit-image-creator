@@ -1,7 +1,7 @@
 import { fontFiles } from './font-files.ts';
 import { FONTS, isFontKey, type CatalogueFont, type Font } from './fonts.ts';
-import { loadFonts as loadResolvedFonts, type FontSource } from '@dreamkit/image-editor/fonts';
-export { failureOf, FontsFailed, type FontFailure } from '@dreamkit/image-editor/fonts';
+import { loadFonts as loadResolvedFonts, type FontSource } from 'dreamkit-image-editor/fonts';
+export { failureOf, FontsFailed, type FontFailure } from 'dreamkit-image-editor/fonts';
 
 export async function resolveFont(projectKey: string, font: Font): Promise<FontSource> {
   if (font.face.kind === 'asset') {
