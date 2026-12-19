@@ -8,7 +8,13 @@
 
 <svelte:head><title>{data.name} · {nl.title}</title></svelte:head>
 {#if profiles.length}
-  <Editor projectKey={project.key} profiles={[profiles[0]!, ...profiles.slice(1)]} {destinations} />
+  {#key project.key}
+    <Editor
+      projectKey={project.key}
+      profiles={[profiles[0]!, ...profiles.slice(1)]}
+      {destinations}
+    />
+  {/key}
 {:else}
   <main>
     <h1>{nl.brand.empty.title}</h1>
