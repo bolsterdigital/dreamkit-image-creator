@@ -1,10 +1,10 @@
-# @dreamkit/image-editor
+# dreamkit-image-editor
 
 MIT-licensed Svelte 5 editor for local PNG cards. The host supplies a validated `dreamkit.brand-profile/draft-1` snapshot and its authorised assets. There is no network service or required font bundle.
 
 ```svelte
 <script lang="ts">
-  import { Editor, en, draftBrandProfile } from '@dreamkit/image-editor';
+  import { Editor, en, draftBrandProfile } from 'dreamkit-image-editor';
   // The host loads these from its own authorised sources.
   import { snapshot, readFont, readLogo, storeImage } from './host';
   const profile = draftBrandProfile.parse(snapshot);

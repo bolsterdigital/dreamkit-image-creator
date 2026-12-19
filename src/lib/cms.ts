@@ -140,7 +140,7 @@ export function createExportKeys(design: string) {
   };
 }
 
-export { oneLine, altText } from '@dreamkit/image-editor/text';
+export { oneLine, altText } from 'dreamkit-image-editor/text';
 
 export function fileName(title: string) {
   const name = title

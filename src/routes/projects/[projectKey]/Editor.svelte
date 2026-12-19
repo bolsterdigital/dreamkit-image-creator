@@ -6,7 +6,7 @@
     type DraftBrandProfile,
     type ExportImage,
     type SaveAction,
-  } from '@dreamkit/image-editor';
+  } from 'dreamkit-image-editor';
   import { resolveFont } from '#lib/brand/load-fonts.ts';
   import { resolveLogo } from '#lib/brand/logo.ts';
   import { createExportKeys, createLink, fileName, type Destination, type Link } from '#lib/cms.ts';

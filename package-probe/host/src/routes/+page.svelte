@@ -7,8 +7,8 @@
     type ExportImage,
     type EditorActions,
     type PhotoPicker,
-  } from '@dreamkit/image-editor';
-  import type { FontResolver } from '@dreamkit/image-editor';
+  } from 'dreamkit-image-editor';
+  import type { FontResolver } from 'dreamkit-image-editor';
   import fixture from './profiles.json';
 
   let { data } = $props();

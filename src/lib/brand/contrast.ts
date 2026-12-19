@@ -1,1 +1,1 @@
-export * from '@dreamkit/image-editor/contrast';
+export * from 'dreamkit-image-editor/contrast';

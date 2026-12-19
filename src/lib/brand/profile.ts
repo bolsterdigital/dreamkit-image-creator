@@ -1,1 +1,1 @@
-export * from '@dreamkit/image-editor/profile';
+export * from 'dreamkit-image-editor/profile';

@@ -1,5 +1,5 @@
-import { loadLogo as loadResolvedLogo, type LogoRef } from '@dreamkit/image-editor/logo';
-export type { LogoRef } from '@dreamkit/image-editor/logo';
+import { loadLogo as loadResolvedLogo, type LogoRef } from 'dreamkit-image-editor/logo';
+export type { LogoRef } from 'dreamkit-image-editor/logo';
 export type LogoChoice = LogoRef & { width: number; height: number };
 
 export async function resolveLogo(projectKey: string, logo: LogoRef) {
