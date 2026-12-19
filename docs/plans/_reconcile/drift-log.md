@@ -80,3 +80,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-19 - Merge-housekeeping PR #18 (DKI-23)
 
 [PR #18](https://github.com/bolsterdigital/dreamkit-image-creator/pull/18) geregistreerd, claim vrij. DKI-23 blijft open voor pakketnaam, openbare npm-versie en kennisgeving bij MY-367. Geen nieuw open signaal of conflict. Achtste merge sinds de audit, twee open signalen, onder de auditdrempel.
+
+### 2026-12-19 - Merge-housekeeping PR #19 (DKI-23 pakketnaam)
+
+[PR #19](https://github.com/bolsterdigital/dreamkit-image-creator/pull/19) geregistreerd. De naamswijziging is gemerged; de publicatie en kennisgeving aan MY-367 blijven bij DKI-23. Geen nieuw signaal of conflict. Negen merges sinds de audit, twee open signalen, onder de auditdrempel.
