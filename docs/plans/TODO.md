@@ -4,8 +4,6 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- DKI-23, mbp, sinds 2026-12-19: [PR #19](https://github.com/bolsterdigital/dreamkit-image-creator/pull/19), naamswijziging voor de npm-publicatie, wacht op onafhankelijke review.
-
 - Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), uitrol wacht op DKA-108, project `dreamkit` op DKA-109.
 
 ## Open werk
@@ -40,16 +38,6 @@ Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Moest gemerge
 
 **Klaar als:** de brief is gebouwd, gereviewd en op staging beproefd, en de huisstijl van de eerste echte organisatie staat via de beheerschermen in de editor, zonder codewijziging.
 
-### DKI-23. De Mycel-editor kan de renderfuncties en bediening nog niet hergebruiken [workhorse]
-
-Bouwbrief: [item 13, stap A](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator). Mycel heeft MY-367 voor intake en bouwt zijn eigen adapter zodra de pakketversie beschikbaar is. PR #18 is gemerged als `3e9cfd4` na onafhankelijke review. Jaap gaf 19 december toestemming voor openbare MIT-publicatie van 0.1.0. De npm-scope `@dreamkit` is al in gebruik bij swordev/dreamkit. De naam `dreamkit-image-editor` is onafhankelijk gereviewd en gemerged in [PR #19](https://github.com/bolsterdigital/dreamkit-image-creator/pull/19) (`ffa7061`); het archief uit die bron is geïnspecteerd. Vervolg: npm-aanmelding (DKI-24), publicatie en Mycel de exacte versie melden.
-
-**Wat is er aan de hand:** de zelfstandige editor is gekoppeld aan de projectroutes en het CMS-berichtprotocol. Mycel heeft een editor nodig die met eigen huisstijlassets, mediakiezer, sessie en uploadroute werkt.
-
-**Goed gedaan:** één MIT-gelicenseerd Svelte-pakket bevat de generieke editor en rendering. De zelfstandige app gebruikt het pakket via haar hostadapter. Een schone pakketconsument bewijst lokale rendering met de Mycel-CSP, in beide talen. Mycel krijgt een exact vastgepinde openbare pakketversie met bron en licentie.
-
-**Klaar als:** stap A is gebouwd, onafhankelijk gereviewd en gemerged, de pakketproef en regressieproeven zijn groen, de versie is beschikbaar voor Mycel en de ontvanger heeft versie, integriteit en SHA. De Mycel-aansluiting loopt in de ontvangende repo.
-
 ### 22. Een eigen lettertype of logo kan niet meer weg [workhorse]
 
 Oppakken bij de eerste vraag erom, of samen met de opslagkeuze van item 5.
@@ -61,6 +49,8 @@ Oppakken bij de eerste vraag erom, of samen met de opslagkeuze van item 5.
 **Klaar als:** tests dekken voor beide soorten bestanden de melding bij een onleesbaar lettertype, verwijderen, weigeren bij gebruik en weigeren via een ander project.
 
 ## Recently done
+
+- 2026-12-19, DKI-23 en DKI-24. [dreamkit-image-editor@0.1.0](https://www.npmjs.com/package/dreamkit-image-editor/v/0.1.0) is openbaar gepubliceerd onder MIT, geïnstalleerd zonder credentials en byte voor byte geverifieerd. Mycel heeft MY-369 naast MY-367. [Acceptatie](../reports/dki-23/acceptatie.md#publicatie-19-december-2026).
 
 - 2026-12-18, item 13, [bouwbrief ingebouwde Mycel-editor](briefs/item-13-mycel-editor.md). MIT-pakket en hostadapters gekozen; bouw volgt in DKI-23 en Mycel.
 
