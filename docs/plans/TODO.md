@@ -4,6 +4,8 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
+- DKI-23, mbp, sinds 2026-12-19: [PR #19](https://github.com/bolsterdigital/dreamkit-image-creator/pull/19), naamswijziging voor de npm-publicatie, wacht op onafhankelijke review.
+
 - Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), uitrol wacht op DKA-108, project `dreamkit` op DKA-109.
 
 ## Open werk

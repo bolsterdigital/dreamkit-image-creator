@@ -1,15 +1,15 @@
 **Rol:** stuur
 
-# Review-en-merge PR #18, tier workhorse
+# Review-en-merge PR #19, tier workhorse
 
 ## Stand bij vertrek
 
-DKI-23 is gebouwd in [PR #18](https://github.com/bolsterdigital/dreamkit-image-creator/pull/18), head `9b1bc48ecc1a5ccaea661b8146392d55a0ee233a`. De [acceptatie en archiefinspectie](https://github.com/bolsterdigital/dreamkit-image-creator/blob/9b1bc48ecc1a5ccaea661b8146392d55a0ee233a/docs/reports/dki-23/acceptatie.md) zijn in de PR vastgelegd. De lokale verify, 65 Chromium-app-proeven, vier exportproeven in zowel Firefox als WebKit, de schone pakketproef in alle drie browsers en de lokale containerbuild zijn groen. Staging draait nog `d47ba94`. Mycel wacht op de openbare pakketversie bij MY-367. MY-368 meldt de Vite-auditbevinding aan Mycel. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
+[PR #18](https://github.com/bolsterdigital/dreamkit-image-creator/pull/18) is onafhankelijk gereviewd en gemerged als `3e9cfd4eb81566f700f4c974c2375c2a0338ceb8`. De inhoud, licentie, app-adapter, brongebonden fontnamen, contextwissel, UI-gate en CSP zijn gecontroleerd. De openbare npm-scope `@dreamkit` is in gebruik bij swordev/dreamkit; `npm view dreamkit-image-editor` gaf E404. Jaap gaf 19 december expliciete toestemming voor de eerste openbare MIT-publicatie van 0.1.0. Op de aanbevolen naam `dreamkit-image-editor` is voortgebouwd. [PR #19](https://github.com/bolsterdigital/dreamkit-image-creator/pull/19), head `2dcdf26c79b131d5be1a73ab47f74c22f218cba9`, werkt die naam door in de manifests, lockfile, app- en fixture-imports, README en bouwbrief. Verify 75/75, Chromium 65/65 en schone pakketconsument 3/3 browsers groen, CI loopt. Tarball 15 bestanden, integriteit `sha512-BGxdmCYbppZJQa9vfbFx99n+IMUn1ediEV8eFSjqgDQJMolUzu9f/VOHclXH/g8oKgXN7lOMcqX8hLLCJcn81Q==`. Historisch bewijs PR #18 blijft op zijn SHA. Mycel wacht op de pakketversie bij MY-367. DKA-108 en DKA-109 staan open, DKD-46 is geadopteerd.
 
 ## Opdracht
 
-1. Review PR #18 onafhankelijk tegen [stap A van de bouwbrief](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator), inclusief pakketgrens, herkomst, licentie, app-adapter, brongebonden fontnamen, loskoppeling bij contextwissel, CSP, UI-gate en acceptatiebewijs. Laad `ui-action-layout`. Inspecteer head-SHA en verplichte CI-checks, draai de relevante proeven zelf en leg het oordeel met beoordeelde SHA vast in de PR. Merge bij akkoord alleen de goedgekeurde SHA en volg `merge-housekeeping`. DKI-23 blijft open totdat ook de pakketpublicatie en kennisgeving zijn geleverd.
-2. Verpak `@dreamkit/image-editor@0.1.0` opnieuw vanuit de gemergede bron. Controleer scope, pakketnaam, bron, MIT-licentie en tarball-integriteit. Vraag Jaap expliciete autorisatie voor de eerste openbare npm-publicatie als die nog ontbreekt. `npm view` gaf E404 en `npm whoami` E401. De bevoegde npm-account en het schrijfrecht op scope `@dreamkit` zijn nog niet bevestigd. Volg `sleutels` als toegang moet worden geregeld. Maak de vervolgactie voor Jaap zo nodig concreet in Dash en draag de publicatie over. Publiceer pas de geïnspecteerde tarball na autorisatie. Controleer daarna `npm view @dreamkit/image-editor@0.1.0 dist.integrity` en installatie uit het openbare register. Brief Mycel met versie, integriteit en gemergede bron-SHA als aanvulling op MY-367. Sluit DKI-23 na die levering, met bewijs.
+1. Review PR #19 onafhankelijk tegen [stap A van de bouwbrief](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator). Controleer dat de package-identiteit en imports overal kloppen, de tarball uit dezelfde pakketbron ontstaat en geen afhankelijkheden of gedrag gewijzigd zijn. Draai de relevante proeven zelf, inspecteer de head-SHA en verplichte CI-checks, leg het oordeel met beoordeelde SHA vast in de PR. Merge bij akkoord alleen die SHA en volg `merge-housekeeping`. DKI-23 blijft open totdat ook de pakketpublicatie en kennisgeving zijn geleverd.
+2. Verpak `dreamkit-image-editor@0.1.0` opnieuw vanuit de gemergede bron. Controleer pakketnaam, bron, MIT-licentie en tarball-integriteit. **Autorisatie voor de eerste openbare MIT-publicatie is gegeven op 19 december.** Controleer `npm whoami`, bevestig de bevoegde bestaande account en laat Jaap zo nodig de npm-aanmelding en passkey afhandelen (DKI-24; volg `sleutels` als toegang moet worden geregeld). Publiceer de geïnspecteerde tarball via die account. Controleer daarna `npm view dreamkit-image-editor@0.1.0 dist.integrity` en installatie uit het openbare register. Brief Mycel met gewijzigde pakketnaam, exacte versie, integriteit en gemergede bron-SHA als aanvulling op MY-367. Sluit DKI-23 na die levering, met bewijs; werk de acceptatie- en releasevermelding bij. Als de npm-aanmelding nog wacht, laat de publicatiestap startbaar zodra Jaap er is.
 3. Overschrijf deze handoff voor het volgende startbare werk of de wachtende publicatiestap en behoud het doorgeefblok hieronder.
 
 ## Doorgeefblok
@@ -29,6 +29,6 @@ DKI-23 is gebouwd in [PR #18](https://github.com/bolsterdigital/dreamkit-image-c
 
 ## Terugkeer-check
 
-Geen open punten.
+- [ ] **DKI-24** Meld de bestaande npm-account aan voor de eerste publicatie van `dreamkit-image-editor@0.1.0`. Jaap gaf al toestemming voor openbare MIT-publicatie. `npm whoami` geeft nog E401; de sessie kan `npm login --registry=https://registry.npmjs.org --auth-type=web` starten. Bevestig de geopende npm-inlogpagina met de bestaande account en eventuele passkey. De agent controleert daarna de account met `npm whoami`.
 
 ## Extra van Jaap
