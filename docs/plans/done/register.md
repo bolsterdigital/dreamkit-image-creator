@@ -23,5 +23,5 @@
 - 2026-12-18 Item 13 Bouwbrief voor een ingebouwde Mycel-editor, licentie, pakketgrens en acceptatie per repo. [Bouwbrief](../briefs/item-13-mycel-editor.md). Vervolg DKI-23 en Mycel.
 - 2026-12-19 DKI-23, gedeelde MIT-beeldeditor en app-adapter. [PR #18](https://github.com/bolsterdigital/dreamkit-image-creator/pull/18) · `3e9cfd4`. DKI-23 blijft open voor de openbare pakketversie en overdracht aan Mycel.
 - 2026-12-19 DKI-23, npm-pakketnaam `dreamkit-image-editor`. [PR #19](https://github.com/bolsterdigital/dreamkit-image-creator/pull/19) · `ffa7061`. De openbare pakketversie en overdracht aan Mycel wachten op npm-aanmelding.
-- 2026-12-19 DKI-23 geleverd: [dreamkit-image-editor@0.1.0](https://www.npmjs.com/package/dreamkit-image-editor/v/0.1.0), MIT. Schone openbare installatie en integriteit bevestigd; Mycel heeft MY-369. [Acceptatie](../../reports/dki-23/acceptatie.md#publicatie-19-december-2026).
-- 2026-12-19 DKI-24: bestaande npm-account `jaapstronks` aangemeld en publicatieverificatie geslaagd.
+- 2026-12-19 #DKI-23 geleverd: [dreamkit-image-editor@0.1.0](https://www.npmjs.com/package/dreamkit-image-editor/v/0.1.0), MIT. Schone openbare installatie en integriteit bevestigd; Mycel heeft MY-369. [Acceptatie](../../reports/dki-23/acceptatie.md#publicatie-19-december-2026).
+- 2026-12-19 #DKI-24: bestaande npm-account `jaapstronks` aangemeld en publicatieverificatie geslaagd.
