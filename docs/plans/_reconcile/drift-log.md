@@ -76,3 +76,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-18 - Merge-housekeeping PR #17 (item 18)
 
 [PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17) geregistreerd, claim vrij. Item 13 is startbaar. Uitrol en sharp-proef bij item 17, opslag bij 5 en 22. Zevende merge sinds de audit, twee open signalen, geen conflict. Geen auditdrempel bereikt.
+
+### 2026-12-19 - Merge-housekeeping PR #18 (DKI-23)
+
+[PR #18](https://github.com/bolsterdigital/dreamkit-image-creator/pull/18) geregistreerd, claim vrij. DKI-23 blijft open voor pakketnaam, openbare npm-versie en kennisgeving bij MY-367. Geen nieuw open signaal of conflict. Achtste merge sinds de audit, twee open signalen, onder de auditdrempel.

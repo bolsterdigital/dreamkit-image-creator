@@ -4,8 +4,6 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- DKI-23, mbp, sinds 2026-12-18: branch `dki-23/shared-editor` (uitvoer).
-
 - Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), uitrol wacht op DKA-108, project `dreamkit` op DKA-109.
 
 ## Open werk
@@ -42,7 +40,7 @@ Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Moest gemerge
 
 ### DKI-23. De Mycel-editor kan de renderfuncties en bediening nog niet hergebruiken [workhorse]
 
-Bouwbrief: [item 13, stap A](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator). Mycel heeft MY-367 voor intake en bouwt zijn eigen adapter zodra de pakketversie beschikbaar is.
+Bouwbrief: [item 13, stap A](briefs/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator). Mycel heeft MY-367 voor intake en bouwt zijn eigen adapter zodra de pakketversie beschikbaar is. PR #18 is gemerged als `3e9cfd4` na onafhankelijke review. Jaap gaf 19 december toestemming voor openbare MIT-publicatie van 0.1.0. De npm-scope `@dreamkit` is al in gebruik bij swordev/dreamkit. Vervolg: naamswijziging naar `dreamkit-image-editor`, opnieuw verpakken, aanmelden bij npm, publiceren en Mycel de exacte versie melden.
 
 **Wat is er aan de hand:** de zelfstandige editor is gekoppeld aan de projectroutes en het CMS-berichtprotocol. Mycel heeft een editor nodig die met eigen huisstijlassets, mediakiezer, sessie en uploadroute werkt.
 
