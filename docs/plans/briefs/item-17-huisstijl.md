@@ -1,5 +1,15 @@
 # Item 17 · Huisstijlbeheer in de beeldmaker
 
+**Status op 21 december 2026.** Alleen de eerste echte publicatie en editorcontrole (DKI-26) staan nog open. De afronding valt onder `workhorse`. De oorspronkelijke bouwopdracht en haar reviewtier staan hieronder.
+
+## Uitwerkstatus (21 december 2026)
+
+- PR #14 leverde het beheer. PR #16 verbeterde de controle van eigen lettertypen en PR #17 voegde logo’s en foto’s toe. De eerdere uitsluiting van logo’s gold alleen voor PR #14. Sinds PR #18 verwijzen `src/lib/brand/profile.ts` en `contrast.ts` door naar `dreamkit-image-editor`.
+- DKA-108 en DKA-109 zijn geleverd. De [proef met twee proefprojecten](../done/item-17-huisstijl.md) slaagde op `e4d2dd7`. [PR #20](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20) voegde Dreamkit zonder CMS-bestemming toe. [Staging](../../reference/staging-app.md) draait `3e83089`.
+- Na bevestiging door Jaap volgt de briefing voor DKD-40. Gebruik beelden 11 en 12 voor het geladen logo en 06 alleen voor de kleurvergelijking. Bewaar bij archivering het proefverslag op het gelijknamige doelpad en werk de verwijzingen bij.
+
+## Oorspronkelijke opdracht
+
 Tier `flagship-review`. De workhorse bouwt, een onafhankelijke flagship-sessie reviewt de exacte SHA en merget. Reden: dit item bepaalt per project wie een huisstijl mag lezen en wijzigen, verplaatst de projectkoppeling (organisatie, ZITADEL-project, rol) van code naar configuratie en introduceert de eerste duurzame opslag.
 
 Geschreven op 17 december 2026 tegen `main` op `3604e42`. Brongegevens: [huisstijlcontract](../../reference/brand-profile.md), [integraties](../../reference/integrations.md), [Portal-contract](https://github.com/bolsterdigital/Dreamkit-Dashboard/blob/main/docs/reference/image-creator.md), [Auth-stagingreferentie](https://github.com/bolsterdigital/Dreamkit-Auth/blob/main/docs/reference/dreamkit-image-creator-staging.md) en de fontcatalogus van Mycel (`mycel@9ed44331`, `packages/core/src/theme/fonts.ts` en `docs/reference/fonts.md`).
@@ -160,12 +170,12 @@ Drie actiegroepen: opslaan en publiceren, de publiceerstap, en de archiveerbeves
 | Eigenaar       | Levert                                                                                                                                                                                                                                   | Status                                                                |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | Dreamkit Auth  | De rol `image-creator-brand:<projectKey>` in het stagingproject, opgenomen in de projectgrants van beide proeforganisaties, en de beheerrol als optie in `image-creator-proefaccounts.py` voor één proefdeelnemer. Teruggelezen waarden. | DKA-108, `dreamkit-auth--from--dreamkit-image-creator--2026-12-17.md` |
-| Dreamkit Auth  | Het project voor de eerste echte organisatie, met beide rollen voor de gekozen beheerder.                                                                                                                                                | DKA-109 (project `dreamkit`, Jaap), wacht op DKA-108                  |
+| Dreamkit Auth  | Het project voor de eerste echte organisatie, met beide rollen voor de gekozen beheerder.                                                                                                                                                | DKA-109 geleverd (project `dreamkit`, Jaap)                           |
 | Portal         | Niets. Het register krijgt voor de eerste echte organisatie een regel zoals elk project; dat is configuratie in Portal en gaat met de briefing voor die organisatie mee.                                                                 |                                                                       |
 | Dreamkit Infra | Registratie van het databasewachtwoord in het [sleutelregister](https://github.com/bolsterdigital/dreamkit-infra/blob/main/docs/reference/sleutels.md#postgres-dreamkit-image-creator).                                                  | DK-845 geleverd (infra `84f9e00`)                                     |
-| Dreamkit Docs  | De helppagina voor de beheerder, na de merge, op basis van de bijgewerkte schermnamen en beelden van de stagingproef.                                                                                                                    | Briefing na de stagingproef                                           |
+| Dreamkit Docs  | De helppagina voor de beheerder, na de merge, op basis van de bijgewerkte schermnamen en beelden van de stagingproef.                                                                                                                    | Briefing na DKI-26                                                    |
 
-De code kan zonder de Auth-briefing gebouwd en getest worden: de unit- en browserproeven gebruiken gesimuleerde toekenningen. De stagingproef wacht op de rol.
+De code kan zonder de Auth-briefing gebouwd en getest worden: de unit- en browserproeven gebruiken gesimuleerde toekenningen. De rol is geleverd en de stagingproef is afgerond.
 
 ## Stagingproef
 

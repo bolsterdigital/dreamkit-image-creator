@@ -8,54 +8,48 @@ Geen actieve claims.
 
 ## Open werk
 
+### 17. De eerste echte huisstijl wacht op controle in de editor [workhorse]
+
+**Wat is er aan de hand:** de [bouw en onafhankelijke review](briefs/item-17-huisstijl.md) zijn klaar. De [stagingproef](done/item-17-huisstijl.md) bevestigt het beheer met proefprojecten. Voor Dreamkit zelf ontbreekt nog de bevestiging van Jaap in [DKI-26](https://dash-links.jaapstronks.nl/open/toets/DKI-26).
+
+**Goed gedaan:** Jaap publiceert via Huisstijl een eerste revisie zonder codewijziging. Na verversen toont Beeld maken de gekozen kleuren en lettertypen.
+
+**Klaar als:** Jaap dit heeft bevestigd. Archiveer dan de brief met behoud van het proefverslag en stuur Dreamkit Docs de beelden en schermnamen voor DKD-40.
+
 ### 9. De editor linkt nog niet naar de handleiding voor redacteuren [workhorse]
 
-Wacht op: DKD-46. De beelden en schermnamen zijn geleverd: DKI-9 is gesloten met bewijs, de beelden staan in [`docs/reports/dki-9-handleiding/`](../reports/dki-9-handleiding/beelden.md) (`0b69f82`), en Docs heeft ze met briefing DKD-46. De beheerbeelden staan in PR #20 en gaan na de eerste echte huisstijl naar Docs.
+Wacht op: DKD-46. Docs heeft de [27 beelden en schermnamen](../reports/dki-9-handleiding/beelden.md) uit DKI-9.
 
-**Wat is er aan de hand:** Docs heeft voor redacteuren het helpadres https://docs.dreamkit.eu/handleidingen/nl/beeldmaker-afbeelding-in-huisstijl/ gereserveerd. Zolang de pagina niet gepubliceerd is, linkt de editor er niet heen, en vindt een redacteur geen uitleg vanuit de beeldmaker.
+**Wat is er aan de hand:** redacteuren kunnen vanuit de editor nog geen uitleg vinden. Docs heeft https://docs.dreamkit.eu/handleidingen/nl/beeldmaker-afbeelding-in-huisstijl/ gereserveerd. De publicatie is nog niet bevestigd.
 
-**Goed gedaan:** zodra Docs de publicatie meldt, krijgt de editor een onderstreepte tekstlink naar die pagina, op de plek waar een redacteur uitleg zoekt, zonder sessie- of projectgegevens in het adres. Schermnamen en de browserproeven gaan mee.
+**Goed gedaan:** na bevestiging krijgt de editor een onderstreepte tekstlink naar de handleiding waar een redacteur uitleg zoekt. Het adres bevat geen sessie- of projectgegevens. Werk de schermnamen en browserproeven bij.
 
-**Klaar als:** de link staat op staging en een browserproef dekt dat hij naar het gepubliceerde adres gaat.
+**Klaar als:** de link op staging staat en een browserproef bevestigt dat hij naar de gepubliceerde pagina leidt.
 
-### 5. De beeldmaker draait alleen besloten, op staging [workhorse]
+### 5. De beeldmaker draait alleen op besloten staging [workhorse]
 
-Voor een eerste echte organisatie is ook item 17 nodig.
+De eerste echte organisatie vereist afronding van item 17.
 
-**Wat is er aan de hand:** staging zit achter een extra wachtwoord en kent alleen twee synthetische projecten. Er is geen productieadres, geen productieclient bij Dreamkit ID en geen meting van gebruik. De [hostproef](../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026) en de loginproef (DKI-3) zijn geslaagd, dus de techniek staat de livegang niet in de weg.
+**Wat is er aan de hand:** twee proefprojecten en Dreamkit staan achter een extra wachtwoord. De [hostproef](../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026) en loginproef zijn geslaagd. Productieadres, productieclient en gebruiksmeting ontbreken.
 
-**Goed gedaan:** een draaiboek voor productie, naast dat voor [staging](../reference/staging-app.md), met domein, Coolify-app, eigen client en callback, geheimen, Plausible, meldingen en terugweg. Back-ups horen erin: sinds item 17 bewaart de app de huisstijlcatalogus en eigen lettertypen in Postgres ([stagingdraaiboek § 7](../reference/staging-app.md#7-database-eerste-vulling-back-up-en-terugzetten)). Geef de app daar een beperkte databaserol: op staging is zij superuser, dus de triggers op revisies houden alleen fouten tegen. Kies dan ook of eigen lettertypen in Postgres blijven of naar objectopslag gaan, samen met het logo. Volg de skill `livegang` en [stap 5 van de uitrolvolgorde](../reference/integrations.md#uitrolvolgorde).
+**Goed gedaan:** werk met de skill `livegang` [stap 5](../reference/integrations.md#uitrolvolgorde) uit voor domein, Coolify, client en callback, geheimen, Plausible, meldingen en terugweg. Regel een beperkte databaserol in plaats van de superuser op staging, kies opslag voor lettertypen en logo’s en toets [back-up en herstel](../reference/staging-app.md#7-database-eerste-vulling-back-up-en-terugzetten).
 
-**Klaar als:** het draaiboek is uitgevoerd, de probe is groen op het productieadres, en een echte redacteur heeft zich daar aangemeld en een beeld gedownload.
+**Klaar als:** het draaiboek is uitgevoerd, de probe groen is op productie en een echte redacteur zich daar heeft aangemeld en een beeld heeft gedownload.
 
-### 17. Een echte organisatie kan haar huisstijl nog niet in de beeldmaker krijgen [flagship-review]
+### 22. Een eigen lettertype of logo kan niet meer weg [flagship-review]
 
-Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Moest gemerged zijn vóór item 18 (Jaap, 17 december). Bouwbrief: [item-17-huisstijl.md](briefs/item-17-huisstijl.md). Jaap koos in Dash ([Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes)) het advies, plus eigen fontbestanden met licentie. Dreamkit Auth leverde de beheerrol voor de stagingproef (DKA-108) en het project `dreamkit` met Jaap als beheerder (DKA-109).
+Bij de eerste vraag of bij de opslagkeuze van item 5. De migratie wijzigt de verwijderbeveiliging van bestanden en kan bij een fout revisies onbruikbaar maken.
 
-**Wat is er aan de hand:** staging draait sinds 20 december op `3e83089` met de catalogus, eigen lettertypen, logo en fotokaart. De [stagingproef](https://github.com/bolsterdigital/dreamkit-image-creator/blob/8f098ffeb5a31fedb649e93d3d12eb79535a29b9/docs/plans/done/item-17-huisstijl.md) is geslaagd. Proefatelier staat op revisie 2. DK-845 is geleverd: de databaseregistratie staat in het [sleutelregister van Dreamkit Infra](https://github.com/bolsterdigital/dreamkit-infra/blob/main/docs/reference/sleutels.md#postgres-dreamkit-image-creator). [PR #20](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20) is gemerged en uitgerold. DKI-26 wacht op Jaaps eerste publicatie in Dreamkit en controle in de editor. Brief daarna Dreamkit Docs voor de beheerhandleiding.
+**Wat is er aan de hand:** een verkeerd bestand of een upload met verlopen licentie blijft staan. De combinatie van naam en gewicht blijft bezet. Eigen lettertypen laat niet zien welk bestand de browser niet kan lezen.
 
-**Goed gedaan:** een bevoegde beheerder vult voor een project één profiel in of importeert het, ziet een voorbeeld en publiceert een revisie. De editor leest de gepubliceerde revisie. Begin met handmatige invoer; koppelingen met Mycel, WordPress en Directus volgen apart.
+**Goed gedaan:** beheerders kunnen ongebruikte bestanden van hun eigen project verwijderen. Bij gebruik zien ze welk profiel het bestand nodig heeft. Markeer onleesbare lettertypen bij de betreffende upload.
 
-**Klaar als:** de brief is gebouwd, gereviewd en op staging beproefd, en de huisstijl van de eerste echte organisatie staat via de beheerschermen in de editor, zonder codewijziging.
-
-### 22. Een eigen lettertype of logo kan niet meer weg [workhorse]
-
-Oppakken bij de eerste vraag erom, of samen met de opslagkeuze van item 5.
-
-**Wat is er aan de hand:** een verkeerd geüpload bestand of een verlopen licentie blijft staan, want een trigger weigert wijzigen en verwijderen. De combinatie van naam en gewicht blijft daarmee ook bezet. Het scherm Eigen lettertypen laat nog niet zien welk bestand de browser niet kan lezen.
-
-**Goed gedaan:** een beheerder verwijdert een eigen lettertype of logo dat in geen enkel concept en geen enkele revisie staat. Wordt het wel gebruikt, dan zegt het scherm in welk profiel. Toon bij een onleesbaar bestand welke upload het betreft.
-
-**Klaar als:** tests dekken voor beide soorten bestanden de melding bij een onleesbaar lettertype, verwijderen, weigeren bij gebruik en weigeren via een ander project.
+**Klaar als:** tests voor logo’s en lettertypen verwijdering toestaan bij ongebruikte bestanden en weigeren bij verwijzingen in concepten of revisies en bij toegang vanuit een ander project. Een aparte test wijst het onleesbare lettertype aan.
 
 ## Recently done
 
-- 2026-12-19, DKI-23 en DKI-24. [dreamkit-image-editor@0.1.0](https://www.npmjs.com/package/dreamkit-image-editor/v/0.1.0) is openbaar gepubliceerd onder MIT, geïnstalleerd zonder credentials en byte voor byte geverifieerd. Mycel heeft MY-369 naast MY-367. [Acceptatie](../reports/dki-23/acceptatie.md#publicatie-19-december-2026).
-
-- 2026-12-18, item 13, [bouwbrief ingebouwde Mycel-editor](briefs/item-13-mycel-editor.md). MIT-pakket en hostadapters gekozen; bouw volgt in DKI-23 en Mycel.
-
-- 2026-12-18, item 18, [PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17). Foto met tekst en projectlogo in twee formaten. Uitrol met item 17 op `e4d2dd7`.
-- 2026-12-18, item 21, [PR #16](https://github.com/bolsterdigital/dreamkit-image-creator/pull/16). Een onleesbaar eigen lettertype schakelt alleen het betrokken profiel uit. De publiceerstap wacht op de browsercontrole en verminkte formulieren geven 400.
-- 2026-12-17, item 20, [PR #15](https://github.com/bolsterdigital/dreamkit-image-creator/pull/15). De oefenrun van de stagingproef start weer, met register, bestemmingen en een gevulde catalogus zoals staging; een unit-test leest beide waarden uit de echte Compose.
-- 2026-12-17, item 9, run voor de handleiding. 27 beelden met versie, route, rol en stap in `docs/reports/dki-9-handleiding/` (`0b69f82`), één run op staging, acht van acht. DKI-9 geleverd; Docs heeft DKD-46, opruimen via MY-363 en DK-836.
-- 2026-12-17, item 17, [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14). Een beheerder kan per project huisstijlen maken, vergelijken en publiceren, met eigen lettertypen. Nog niet uitgerold; dat wacht op DKA-108.
+- 2026-12-20, item 17, [PR #20](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20). Dreamkit staat op [staging](../reference/staging-app.md) zonder CMS-bestemming.
+- 2026-12-20, item 17. [Stagingproef met twee proefprojecten](done/item-17-huisstijl.md) geslaagd, inclusief logo en fotokaart.
+- 2026-12-19, DKI-23 en DKI-24. [dreamkit-image-editor@0.1.0](../reports/dki-23/acceptatie.md#publicatie-19-december-2026) gepubliceerd onder MIT en geverifieerd. Mycel heeft MY-369 naast MY-367.
+- 2026-12-18, item 13. [Bouwbrief ingebouwde Mycel-editor](done/item-13-mycel-editor.md) afgerond.
+- 2026-12-18, item 18, [PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17). Foto met tekst en projectlogo in twee formaten.

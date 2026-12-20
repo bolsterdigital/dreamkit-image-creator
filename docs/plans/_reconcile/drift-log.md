@@ -2,12 +2,9 @@
 
 ## Open signalen
 
-- [STARTABLE] De fotolayout van PR #17 maakt de Mycel-bouwbrief van item 13 mogelijk.
-- [ESCAPE] De oefenrun van het stagingscript brak door PR #14 en de review zag het pas na de merge; check: unit-test die bestemmingen en register uit de echte Compose leest zoals het script dat doet (item 20).
-
 ## Laatste diepe audit
 
-Laatste diepe audit: 2026-12-16 (t/m: ### 2026-12-16 - Merge-housekeeping PR #10 (DKI-4 stap D, bestemmingen))
+Laatste diepe audit: 2026-12-21 (t/m: ### 2026-12-20 - Merge-housekeeping PR #20 (item 17))
 
 ### 2026-12-15 - Merge-housekeeping PR #1 (DKI-1)
 
