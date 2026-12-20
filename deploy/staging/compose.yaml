@@ -33,6 +33,12 @@ services:
         "orgId": "404122824534392835",
         "role": "image-creator:pilot-collectie",
         "brandRole": "image-creator-brand:pilot-collectie"
+        },
+        "dreamkit": {
+        "name": "Dreamkit",
+        "orgId": "2026121900000000109",
+        "role": "image-creator:dreamkit",
+        "brandRole": "image-creator-brand:dreamkit"
         }
         }
         }

@@ -75,6 +75,27 @@ for (const [account, own, other, name] of [
     await expect(page.getByRole('heading')).toHaveText(denied);
   });
 
+test('Dreamkit begint zonder profielen en de beheerders blijven in hun eigen project', async ({
+  page,
+}) => {
+  const dreamkit = '/projects/dreamkit';
+  await signIn(page, 'f', dreamkit);
+  await expect(page.locator('main h1')).toHaveText('Er is nog geen huisstijl voor dit project.');
+  await page.getByRole('main').getByRole('link', { name: 'Huisstijl' }).click();
+  await expect(page).toHaveURL(dreamkit + '/huisstijl');
+  await expect(page.locator('main h1')).toHaveText('Huisstijl van Dreamkit');
+  await expect(page.getByRole('link', { name: 'Nieuw profiel' })).toBeVisible();
+  for (const pilot of [atelier, collection])
+    expect((await page.goto(pilot + '/huisstijl'))?.status()).toBe(403);
+
+  await scenario(page, 'reset');
+  await page.context().clearCookies();
+  await signIn(page, 'e', atelier);
+  await expect(page.locator('.project')).toHaveText('Proefatelier');
+  for (const path of [dreamkit, dreamkit + '/huisstijl'])
+    expect((await page.goto(path))?.status()).toBe(403);
+});
+
 test('een account zonder rol krijgt geen project en kan zich afmelden', async ({ page }) => {
   await signIn(page, 'c', atelier);
   await expect(page.getByRole('heading')).toHaveText(denied);
