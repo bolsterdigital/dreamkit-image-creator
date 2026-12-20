@@ -25,11 +25,12 @@
 
 ## Terugkeer-check
 
-- [ ] **DKI-26** Mac. Publiceer de eerste huisstijl van Dreamkit.
+- [x] **DKI-26** Mac. Publiceer de eerste huisstijl van Dreamkit.
   1. Open Huisstijl. De eerste wachtwoordvraag is voor staging. Gebruik naam en wachtwoord uit `~/.local/state/dki-3-staging/beheer.toegang` op je Mac. Meld je daarna aan met Dreamkit ID.
   2. Kies Nieuw profiel, vul Dreamkit in en kies Maak profiel. Bestaat het profiel al, open het dan.
   3. Voorstel uit de Dreamkit-huisstijl: achtergrond `#F3ECD9`, tekst `#0A0E1A`, titel Bricolage Grotesque 700, tekst Funnel Sans 400.
   4. Kies Publiceren… en Publiceer revisie 1. Open Beeld maken en ververs.
+  Toets 2026-12-21: geslaagd - Jaap zag na publiceren en verversen de Dreamkit-huisstijl in Beeld maken.
 
   Klopt als: de voorbeeldkaart na verversen de gekozen kleuren en lettertypen toont.
 
