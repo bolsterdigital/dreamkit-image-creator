@@ -3,14 +3,52 @@
   "id": "reorg-audit-2a5fef3ad203",
   "kind": "reorg-audit",
   "repo": "dreamkit-image-creator",
-  "status": "open",
-  "generation": 0,
-  "owner": null,
-  "token": null,
+  "status": "claimed",
+  "generation": 1,
+  "owner": {
+    "lane": "mbp",
+    "host": "MacBook-Pro",
+    "session": "01a295bf-4572-7e22-bfe7-fb7b9d104406",
+    "request": "01a295bf-4572-7e22-bfe7-fb7b9d104406:reorg-audit-2a5fef3ad203"
+  },
+  "token": "1:0996b13681d60024",
   "created": "2026-12-20T22:17:28+00:00",
-  "started": null,
-  "last_activity": null,
-  "scope": null,
+  "started": "2026-12-20T23:18:36+00:00",
+  "last_activity": "2026-12-20T23:18:36+00:00",
+  "scope": {
+    "code_sha": "0a2836787a409159b6072d3f8b61557adc79e92b",
+    "planning_base": "0a2836787a409159b6072d3f8b61557adc79e92b",
+    "ledger": {
+      "signals": [
+        "- [STARTABLE] De fotolayout van PR #17 maakt de Mycel-bouwbrief van item 13 mogelijk.",
+        "- [ESCAPE] De oefenrun van het stagingscript brak door PR #14 en de review zag het pas na de merge; check: unit-test die bestemmingen en register uit de echte Compose leest zoals het script dat doet (item 20)."
+      ],
+      "entries": [
+        "### 2026-12-15 - Merge-housekeeping PR #1 (DKI-1)",
+        "### 2026-12-15 - Merge-housekeeping PR #2 (DKI-2)",
+        "### 2026-12-15 - Merge-housekeeping PR #3 (DKI-6)",
+        "### 2026-12-15 - Merge-housekeeping PR #4 (DKI-5 voorbereiding)",
+        "### 2026-12-15 - Merge-housekeeping PR #5 (DKI-5 hostconfiguratie)",
+        "### 2026-12-15 - Merge-housekeeping PR #6 (DKI-5 labelvorm)",
+        "### 2026-12-15 - Merge-housekeeping PR #7 (DKI-3 projecttoegang)",
+        "### 2026-12-16 - Merge-housekeeping PR #8 (DKI-12)",
+        "### 2026-12-16 - Merge-housekeeping PR #9 (DKI-4 stap A)",
+        "### 2026-12-16 - Merge-housekeeping PR #10 (DKI-4 stap D, bestemmingen)",
+        "### 2026-12-17 - Merge-housekeeping PR #11 (DKI-4 stagingproef)",
+        "### 2026-12-17 - Merge-housekeeping PR #12 (item 16, bestemming beeldproef weg)",
+        "### 2026-12-17 - Merge-housekeeping PR #13 (item 9, script en schermnamen)",
+        "### 2026-12-17 - Merge-housekeeping PR #14 (item 17, huisstijlbeheer)",
+        "### 2026-12-17 - Merge-housekeeping PR #15 (item 20, oefenrun)",
+        "### 2026-12-18 - Merge-housekeeping PR #16 (item 21)",
+        "### 2026-12-18 - Merge-housekeeping PR #17 (item 18)",
+        "### 2026-12-19 - Merge-housekeeping PR #18 (DKI-23)",
+        "### 2026-12-19 - Merge-housekeeping PR #19 (DKI-23 pakketnaam)",
+        "### 2026-12-20 - Merge-housekeeping PR #20 (item 17)"
+      ],
+      "anchor_entry": "### 2026-12-20 - Merge-housekeeping PR #20 (item 17)"
+    },
+    "plans_dir": "docs/plans/"
+  },
   "result": null,
   "trigger": "PR #20, tien merges sinds de audit",
   "history": [
@@ -19,6 +57,13 @@
       "event": "created",
       "trigger": "PR #20, tien merges sinds de audit",
       "request": "MacBook-Pro.local:4647:5c954c69"
+    },
+    {
+      "at": "2026-12-20T23:18:36+00:00",
+      "event": "claimed",
+      "lane": "mbp",
+      "session": "01a295bf-4572-7e22-bfe7-fb7b9d104406",
+      "generation": 1
     }
   ]
 }
