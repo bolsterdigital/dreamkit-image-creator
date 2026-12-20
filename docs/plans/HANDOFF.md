@@ -1,17 +1,16 @@
 **Rol:** stuur
 
-# Afronding item 17 na de eerste huisstijl, tier workhorse
+# Productie voorbereiden voor item 5, tier workhorse
 
 ## Stand bij vertrek
 
-[PR #20](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20#issuecomment-7895630209) is gemerged. Besloten staging draait de goedgekeurde head `3e83089`, zie [uitrol](../reference/staging-app.md). De probe van 21 december bevestigt de build en alle zeven routes tot aan Dreamkit ID. DKI-26 heeft nog geen uitslag. Geen nieuwe seed of proefpublicatie. De [eerdere proef en twaalf beelden](done/item-17-huisstijl.md) horen bij `e4d2dd7`.
+Item 17 is afgerond. [DKI-26](done/item-17-huisstijl.md#eerste-echte-huisstijl-op-21-december-2026) is geslaagd op besloten staging. DKD-48 levert de beheerbeelden aan Dreamkit Docs voor DKD-40. Staging draait `3e83089` met de gepubliceerde huisstijl van Dreamkit. Behoud de database en herhaal de eerste vulling niet.
 
 ## Opdracht
 
-1. Controleer het antwoord op DKI-26. Zonder bevestiging blijft item 17 open. Help bij problemen met de toegang of publicatie. Het bestand `~/.local/state/dki-3-staging/beheer.toegang` bevat de proxytoegang op de Mac. Houd die buiten chat en git.
-2. Alleen na bevestiging dat de eerste echte huisstijl in de editor staat, sluit item 17 en archiveer de brief met behoud van het proefverslag dat al op het doelpad staat.
-3. Brief dan dreamkit-docs voor de beheerhandleiding (DKD-40) met de stagingbeelden en [schermnamen](../reference/schermnamen.md#huisstijlbeheer). Gebruik 11 en 12 voor het geladen logo, 06 alleen voor de kleurvergelijking.
-4. Overschrijf deze handoff voor het volgende startbare werk of de wachtende vervolgstap en behoud open punten.
+1. Lees [item 5](TODO.md), het [integratieoverzicht](../reference/integrations.md#uitrolvolgorde), het [stagingdraaiboek](../reference/staging-app.md) en de skill livegang.
+2. Werk de productievoorbereiding uit in een draaiboek en afgebakende bouwbrieven. Leg afhankelijkheden bij de eigenaren en splits wijzigingen aan toegang, credentials of datagrenzen af voor onafhankelijke flagship-review. Houd de besloten omgeving intact.
+3. Overschrijf deze handoff voor het volgende startbare werk en behoud open punten.
 
 ## Doorgeefblok
 
@@ -24,16 +23,5 @@
 - In `/data/coolify/proxy/image-creator-staging.htpasswd` staat alleen `beheer`. `deelnemer-a` en `-b` zijn op 20 december weggehaald. Beide oude toegangen gaven om 19:50 UTC `401`. DK-836 is geleverd. Het WordPress-proefaccount, de lokale toegang en de dertig proefbeelden op `wortelschot` zijn verwijderd.
 
 ## Terugkeer-check
-
-- [x] **DKI-26** Mac. Publiceer de eerste huisstijl van Dreamkit.
-  1. Open Huisstijl. De eerste wachtwoordvraag is voor staging. Gebruik naam en wachtwoord uit `~/.local/state/dki-3-staging/beheer.toegang` op je Mac. Meld je daarna aan met Dreamkit ID.
-  2. Kies Nieuw profiel, vul Dreamkit in en kies Maak profiel. Bestaat het profiel al, open het dan.
-  3. Voorstel uit de Dreamkit-huisstijl: achtergrond `#F3ECD9`, tekst `#0A0E1A`, titel Bricolage Grotesque 700, tekst Funnel Sans 400.
-  4. Kies Publiceren… en Publiceer revisie 1. Open Beeld maken en ververs.
-  Toets 2026-12-21: geslaagd - Jaap zag na publiceren en verversen de Dreamkit-huisstijl in Beeld maken.
-
-  Klopt als: de voorbeeldkaart na verversen de gekozen kleuren en lettertypen toont.
-
-  Link: https://beeldmaker-staging.dreamkit.eu/projects/dreamkit/huisstijl
 
 ## Extra van Jaap

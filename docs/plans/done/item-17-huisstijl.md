@@ -1,6 +1,6 @@
 # Item 17 · Stagingproef huisstijlbeheer op 20 december 2026
 
-De [stagingproef](../briefs/item-17-huisstijl.md#stagingproef) is geslaagd op de besloten Beeldmaker. Alle tijden zijn UTC op 20 december 2026. Alle metingen en beelden hieronder horen bij [build `e4d2dd7a6ceb247879e8c703c095e7e013e7240a`](https://github.com/bolsterdigital/dreamkit-image-creator/commit/e4d2dd7a6ceb247879e8c703c095e7e013e7240a). De proef gebruikte Dreamkit ID en de twee proefprojecten. Item 17 blijft open tot de beheerder van Dreamkit zelf een huisstijl heeft gepubliceerd en de editor die toont.
+De [stagingproef](item-17-huisstijl-bouwbrief.md#stagingproef) is geslaagd op de besloten Beeldmaker. Alle tijden zijn UTC op 20 december 2026. Alle metingen en beelden hieronder horen bij [build `e4d2dd7a6ceb247879e8c703c095e7e013e7240a`](https://github.com/bolsterdigital/dreamkit-image-creator/commit/e4d2dd7a6ceb247879e8c703c095e7e013e7240a). De proef gebruikte Dreamkit ID en de twee proefprojecten. De controle met Dreamkit zelf volgde op 21 december.
 
 ## Uitrol en eerste vulling
 
@@ -26,3 +26,7 @@ Voor de handleiding zijn [de schermnamen](../../reference/schermnamen.md#huissti
 ## Opruiming
 
 Om 19:49:04, 19:49:20 en 19:50:44 bevestigde Dreamkit ID per proef dat beide tijdelijke gebruikers weg waren op ID en adres. De ene permanente toekenning en alle projectgrants bleven gelijk. Na de eerste twee proeven zijn beide deelnemers uit het wachtwoordbestand verwijderd. Alleen beheer bleef over, eigenaar root, modus 0600. Na de herstart van alleen de app meldde de log om 19:49:36 twee actuele migraties. De beheerprobe slaagde en beide oude toegangen gaven om 19:50:12–19:50:13 elk 401 op de versie en beide projectroutes. De lokale deelnemersbestanden zijn verwijderd. De laatste, alleen-lezen controle gebruikte de beheeringang.
+
+## Eerste echte huisstijl op 21 december 2026
+
+Jaap publiceerde via Huisstijl het profiel Dreamkit op besloten staging (`3e83089`). Hij bevestigde in [DKI-26](https://github.com/bolsterdigital/dreamkit-image-creator/commit/6547295) dat de voorbeeldkaart in Beeld maken na verversen de gekozen kleuren en lettertypen toonde. Daarmee is item 17 afgerond. [DKD-48](https://github.com/CIIICnl/_meta/blob/3c138167/briefings/open/dreamkit-docs--from--dreamkit-image-creator--2026-12-21.md) levert de beelden en schermnamen aan Dreamkit Docs voor DKD-40.

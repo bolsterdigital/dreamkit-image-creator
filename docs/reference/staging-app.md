@@ -2,9 +2,9 @@
 
 Draaiboek voor de besloten stagingversie van DKI-3. De app staat in [Compose](../../deploy/staging/compose.yaml) en vervangt de tijdelijke listener uit de [afgeronde hostproef](staging-host.md). Origin, callback, client en projecten volgen het [routecontract](staging-auth-routes.md). Pas alleen een SHA toe die onafhankelijk door het flagship is goedgekeurd.
 
-Sinds 20 december 2026, 22:18 UTC, draait op staging [de goedgekeurde versie](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20#issuecomment-7895630209) `3e83089e96e6e7020cd2e292e352d136df871f18` met het lege project Dreamkit zonder CMS-bestemming. De [eerdere proef van huisstijlbeheer, logo en fotokaart](../plans/done/item-17-huisstijl.md) is geslaagd voor de twee proefprojecten op `e4d2dd7`.
+Sinds 20 december 2026, 22:18 UTC, draait op staging [de goedgekeurde versie](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20#issuecomment-7895630209) `3e83089e96e6e7020cd2e292e352d136df871f18` met het project Dreamkit zonder CMS-bestemming. De [eerdere proef van huisstijlbeheer, logo en fotokaart](../plans/done/item-17-huisstijl.md) is geslaagd voor de twee proefprojecten op `e4d2dd7`.
 
-Vóór Coolify-uitrol `7ooweln93xhutl8jahcbbfis` was de code inclusief deploy gelijk aan de review. De dump van 22:16:54 UTC (0600, 14.771 bytes) bevatte zeven tabellen. Alleen de SHA is aangepast. De host-Compose kwam overeen op drie Coolify-labels per dienst na. Beide containers waren gezond zonder hostpoorten, alleen app en database op het interne netwerk en alleen app en proxy op het proxynetwerk. Het bestaande volume bleef gekoppeld, beide migraties waren actueel en Proefatelier stond nog op revisie 2. Na kort 503 tijdens de start slaagde de probe op alle zeven routes. DKI-26 toetst afzonderlijk de toegang en publicatie met Dreamkit ID.
+Vóór Coolify-uitrol `7ooweln93xhutl8jahcbbfis` was de code inclusief deploy gelijk aan de review. De dump van 22:16:54 UTC (0600, 14.771 bytes) bevatte zeven tabellen. Alleen de SHA is aangepast. De host-Compose kwam overeen op drie Coolify-labels per dienst na. Beide containers waren gezond zonder hostpoorten, alleen app en database op het interne netwerk en alleen app en proxy op het proxynetwerk. Het bestaande volume bleef gekoppeld, beide migraties waren actueel en Proefatelier stond nog op revisie 2. Na kort 503 tijdens de start slaagde de probe op alle zeven routes. Op 21 december bevestigde Jaap in DKI-26 de eerste publicatie en het resultaat na verversen in de editor.
 
 De eerste start was op 15 december op `5c316fd`. De [uitkomsten van de start](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7752524120) en van de [gezamenlijke proef](https://github.com/bolsterdigital/dreamkit-image-creator/pull/7#issuecomment-7761946904) van 16 december staan in PR #7. De [stagingproef van DKI-4](../plans/done/dki-4-beeld-naar-cms.md#uitkomst-17-december-2026) is op 17 december geslaagd voor Mycel en WordPress. De app blijft besloten draaien.
 
@@ -93,7 +93,7 @@ docker exec <app> node scripts/seed.ts --project pilot-atelier fixtures/brands/p
 docker exec <app> node scripts/seed.ts --project pilot-collectie fixtures/brands/pilot-collectie.json
 ```
 
-Controleer daarna in de editor van beide proefprojecten dat de huisstijlen er zijn zoals vóór de uitrol. Laat de catalogus van Dreamkit leeg voor de eerste invoer door de beheerder.
+Controleer daarna in de editor van beide proefprojecten dat de huisstijlen er zijn zoals vóór de uitrol. Dreamkit is handmatig ingericht en krijgt geen proefvulling.
 
 **Back-up.** Een dump bevat de profielen, alle revisies, de namen van wie publiceerde en de eigen lettertypen met hun licentietekst. Bewaar hem alleen op de beheer-Mac, buiten git, en verwijder hem als hij niet meer nodig is.
 
