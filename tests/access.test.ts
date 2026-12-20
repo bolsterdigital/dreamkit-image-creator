@@ -336,6 +336,25 @@ test('A opens only A, B opens only B, and C opens nothing', async () => {
   }
 });
 
+test('Dreamkit and the pilots have separate editors and brand managers', async () => {
+  const { session } = await signedIn('a');
+  const read = (key = 'dreamkit') => projectAccess(issuer, session, key, registry);
+  const dreamkit = projects.get('dreamkit')!;
+  for (const pilot of [atelier, collection]) {
+    id.state.grants.a = [managerGrant('a', pilot.key)];
+    assert.equal(await read(), 'denied');
+    id.state.grants.a = [managerGrant('a', 'dreamkit', { orgId: pilot.orgId })];
+    assert.equal(await read(), 'denied');
+  }
+  id.state.grants.a = [managerGrant('a', 'dreamkit')];
+  for (const pilot of [atelier, collection]) assert.equal(await read(pilot.key), 'denied');
+  assert.deepEqual(await read(), { ...dreamkit, brandAdmin: true });
+  id.state.grants.a = [grant('a', 'dreamkit')];
+  assert.deepEqual(await read(), { ...dreamkit, brandAdmin: false });
+  id.state.grants.a = [grant('a', 'dreamkit', { roleKeys: [dreamkit.brandRole] })];
+  assert.equal(await read(), 'denied');
+});
+
 test('organisation, project, role and active state must come from one grant', async () => {
   const { session } = await signedIn('a');
   const read = () => projectAccess(issuer, session, 'pilot-atelier', registry);

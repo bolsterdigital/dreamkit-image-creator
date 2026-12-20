@@ -20,6 +20,8 @@ const app: Record<string, Answer> = {
   '/auth/callback': { status: 400 },
   '/projects/pilot-atelier': signIn(),
   '/projects/pilot-collectie': signIn(),
+  '/projects/dreamkit': signIn(),
+  '/projects/dreamkit/huisstijl': signIn(),
 };
 
 test('alle adressen en routes zijn afgeschermd voor de deelnemersproef', async () => {
@@ -76,6 +78,8 @@ test('een andere versie, client of generieke pagina bewijst de app niet', async 
     ['/auth/callback', { status: 503 }],
     ['/projects/pilot-atelier', { status: 503 }],
     ['/projects/pilot-atelier', { status: 303, location: '/' }],
+    ['/projects/dreamkit', { status: 200 }],
+    ['/projects/dreamkit/huisstijl', signIn({ client_id: '1' })],
     ['/projects/pilot-collectie', signIn({ client_id: '1' })],
     ['/projects/pilot-collectie', signIn({ redirect_uri: 'https://elders.example/' })],
     ['/projects/pilot-collectie', signIn({}, 'https://elders.example/oauth/v2/authorize')],

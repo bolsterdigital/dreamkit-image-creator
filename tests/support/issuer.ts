@@ -64,6 +64,7 @@ export function createIssuer(issuer: string, origin: string) {
         d: [grant('d', 'pilot-atelier'), grant('d', 'pilot-collectie')],
         // Manages the brand of Proefatelier.
         e: [managerGrant('e', 'pilot-atelier')],
+        f: [managerGrant('f', 'dreamkit')],
       },
       lookup: undefined,
       offline: false,
@@ -116,7 +117,7 @@ export function createIssuer(issuer: string, origin: string) {
           keys: [{ ...keys.publicKey.export({ format: 'jwk' }), kid: 'test', use: 'sig' }],
         });
       case '/oauth/v2/authorize': {
-        const links = ['a', 'b', 'c', 'd', 'e'].map(
+        const links = ['a', 'b', 'c', 'd', 'e', 'f'].map(
           (sub) =>
             `<p><a href="${authorize(url.href, sub).replaceAll('&', '&amp;')}">Account ${sub}</a></p>`,
         );

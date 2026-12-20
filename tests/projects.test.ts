@@ -21,7 +21,14 @@ test('a valid registry gives each project with its key, roles and the ZITADEL pr
   const registry = read(valid)!;
   assert.equal(registry.zitadelProjectId, '404122826379886595');
   assert.deepEqual(registry.projects.get('pilot-atelier'), { key: 'pilot-atelier', ...atelier });
-  assert.deepEqual([...registry.projects.keys()], ['pilot-atelier', 'pilot-collectie']);
+  assert.deepEqual([...registry.projects.keys()], ['pilot-atelier', 'pilot-collectie', 'dreamkit']);
+  assert.deepEqual(registry.projects.get('dreamkit'), {
+    key: 'dreamkit',
+    name: 'Dreamkit',
+    orgId: '2026121900000000109',
+    role: 'image-creator:dreamkit',
+    brandRole: 'image-creator-brand:dreamkit',
+  });
   // Without a brand role nobody manages the brand of that project.
   const { brandRole, ...editorOnly } = atelier;
   assert.equal(brandRole, 'image-creator-brand:pilot-atelier');
@@ -86,6 +93,6 @@ test('one organisation and role open one project, for one purpose', () => {
   assert.equal(
     read({ ...valid, projects: { ...valid.projects, ander: { ...atelier, orgId: '5' } } })!.projects
       .size,
-    3,
+    Object.keys(valid.projects).length + 1,
   );
 });

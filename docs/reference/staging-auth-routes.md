@@ -42,7 +42,7 @@ Neem de sleutels over uit het [geleverde Portal-contract DKP-47](https://github.
 | `pilot-atelier`   | Proefatelier, zelfstandig zonder website en CMS                       | `https://beeldmaker-staging.dreamkit.eu/projects/pilot-atelier`   |
 | `pilot-collectie` | Proefcollectie, synthetisch Directus-project in de tweede organisatie | `https://beeldmaker-staging.dreamkit.eu/projects/pilot-collectie` |
 
-Dreamkit Auth registreerde en las deze openbare waarden terug in [DKA-87](https://github.com/bolsterdigital/Dreamkit-Auth/blob/main/docs/reference/dreamkit-image-creator-staging.md#live-registratie-op-15-december-2026). De app bewaart ze in `src/lib/server/projects.ts`.
+Dreamkit Auth registreerde en las deze openbare waarden terug in [DKA-87](https://github.com/bolsterdigital/Dreamkit-Auth/blob/main/docs/reference/dreamkit-image-creator-staging.md#live-registratie-op-15-december-2026). De app leest ze uit `IMAGE_CREATOR_PROJECTS` in [Compose](../../deploy/staging/compose.yaml).
 
 | Projectsleutel    | `orgId` van de toekenning | ZITADEL-project      | Rol                             |
 | ----------------- | ------------------------- | -------------------- | ------------------------------- |
@@ -50,3 +50,7 @@ Dreamkit Auth registreerde en las deze openbare waarden terug in [DKA-87](https:
 | `pilot-collectie` | `404122824534392835`      | `404122826379886595` | `image-creator:pilot-collectie` |
 
 Toegestane audiences zijn de client-ID, het ZITADEL-project hierboven en `373957623235608579` (ZITADEL). De app weigert elke andere. Auth mat deze set in het lab en bij Docs. De eerste echte aanmeldingen op 16 december 2026 slaagden ermee, zonder afwijking in de log. De toegangscheck vergelijkt het ID van de projectgrant niet, want dat verandert als Auth de grant opnieuw aanmaakt.
+
+## Dreamkit
+
+[DKA-109](https://github.com/bolsterdigital/Dreamkit-Auth/blob/main/docs/reference/dreamkit-image-creator-staging.md) koppelt organisatie `2026121900000000109` aan hetzelfde ZITADEL-project `404122826379886595`. Na uitrol opent de rol `image-creator:dreamkit` de [editor](https://beeldmaker-staging.dreamkit.eu/projects/dreamkit). Het [huisstijlbeheer](https://beeldmaker-staging.dreamkit.eu/projects/dreamkit/huisstijl) vraagt ook `image-creator-brand:dreamkit` in dezelfde actieve toekenning. Het project begint zonder profielen en zonder CMS-bestemming. Een verwijzing naar Dreamkit ID in de probe bewijst alleen de aanmeldroute. De beheerder controleert na aanmelding de eerste publicatie in de editor.

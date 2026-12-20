@@ -34,6 +34,8 @@ const routes: Record<string, (answer: Answer, sha: string) => boolean> = {
   '/auth/callback': ({ status }) => status === 400,
   '/projects/pilot-atelier': startsSignIn,
   '/projects/pilot-collectie': startsSignIn,
+  '/projects/dreamkit': startsSignIn,
+  '/projects/dreamkit/huisstijl': startsSignIn,
 };
 
 async function addresses(resolve: typeof resolve4) {
