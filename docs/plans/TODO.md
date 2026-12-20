@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), DKA-108 en DKA-109 geleverd op 19 december. Stagingproef geslaagd op 20 december. [PR #20](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20) wacht op onafhankelijke flagship-review.
+Geen actieve claims.
 
 ## Open werk
 
@@ -18,7 +18,7 @@ Wacht op: DKD-46. De beelden en schermnamen zijn geleverd: DKI-9 is gesloten met
 
 **Klaar als:** de link staat op staging en een browserproef dekt dat hij naar het gepubliceerde adres gaat.
 
-### 5. De beeldmaker draait alleen besloten, met fictieve organisaties [workhorse]
+### 5. De beeldmaker draait alleen besloten, op staging [workhorse]
 
 Voor een eerste echte organisatie is ook item 17 nodig.
 
@@ -32,7 +32,7 @@ Voor een eerste echte organisatie is ook item 17 nodig.
 
 Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Moest gemerged zijn vóór item 18 (Jaap, 17 december). Bouwbrief: [item-17-huisstijl.md](briefs/item-17-huisstijl.md). Jaap koos in Dash ([Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes)) het advies, plus eigen fontbestanden met licentie. Dreamkit Auth leverde de beheerrol voor de stagingproef (DKA-108) en het project `dreamkit` met Jaap als beheerder (DKA-109).
 
-**Wat is er aan de hand:** staging draait sinds 20 december op `e4d2dd7` met de catalogus, eigen lettertypen, logo en fotokaart. De [stagingproef](https://github.com/bolsterdigital/dreamkit-image-creator/blob/8f098ffeb5a31fedb649e93d3d12eb79535a29b9/docs/plans/done/item-17-huisstijl.md) is geslaagd. Proefatelier staat op revisie 2. DK-845 is geleverd: de databaseregistratie staat in het [sleutelregister van Dreamkit Infra](https://github.com/bolsterdigital/dreamkit-infra/blob/main/docs/reference/sleutels.md#postgres-dreamkit-image-creator). Het project `dreamkit` wacht nog op review van PR #20, uitrol en de eerste publicatie door Jaap.
+**Wat is er aan de hand:** staging draait sinds 20 december op `3e83089` met de catalogus, eigen lettertypen, logo en fotokaart. De [stagingproef](https://github.com/bolsterdigital/dreamkit-image-creator/blob/8f098ffeb5a31fedb649e93d3d12eb79535a29b9/docs/plans/done/item-17-huisstijl.md) is geslaagd. Proefatelier staat op revisie 2. DK-845 is geleverd: de databaseregistratie staat in het [sleutelregister van Dreamkit Infra](https://github.com/bolsterdigital/dreamkit-infra/blob/main/docs/reference/sleutels.md#postgres-dreamkit-image-creator). [PR #20](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20) is gemerged en uitgerold. DKI-26 wacht op Jaaps eerste publicatie in Dreamkit en controle in de editor. Brief daarna Dreamkit Docs voor de beheerhandleiding.
 
 **Goed gedaan:** een bevoegde beheerder vult voor een project één profiel in of importeert het, ziet een voorbeeld en publiceert een revisie. De editor leest de gepubliceerde revisie. Begin met handmatige invoer; koppelingen met Mycel, WordPress en Directus volgen apart.
 
