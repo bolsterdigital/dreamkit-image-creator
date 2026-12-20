@@ -3,7 +3,7 @@
   "id": "reorg-audit-2a5fef3ad203",
   "kind": "reorg-audit",
   "repo": "dreamkit-image-creator",
-  "status": "claimed",
+  "status": "done",
   "generation": 1,
   "owner": {
     "lane": "mbp",
@@ -11,10 +11,10 @@
     "session": "01a295bf-4572-7e22-bfe7-fb7b9d104406",
     "request": "01a295bf-4572-7e22-bfe7-fb7b9d104406:reorg-audit-2a5fef3ad203"
   },
-  "token": "1:0996b13681d60024",
+  "token": null,
   "created": "2026-12-20T22:17:28+00:00",
   "started": "2026-12-20T23:18:36+00:00",
-  "last_activity": "2026-12-20T23:21:49+00:00",
+  "last_activity": "2026-12-20T23:22:00+00:00",
   "scope": {
     "code_sha": "0a2836787a409159b6072d3f8b61557adc79e92b",
     "planning_base": "0a2836787a409159b6072d3f8b61557adc79e92b",
@@ -49,7 +49,10 @@
     },
     "plans_dir": "docs/plans/"
   },
-  "result": null,
+  "result": {
+    "planning_commit": "053c72475822d0d9da41afee340a1043bf122804",
+    "code_sha": "0a2836787a409159b6072d3f8b61557adc79e92b"
+  },
   "trigger": "PR #20, tien merges sinds de audit",
   "history": [
     {
@@ -72,6 +75,11 @@
       "planning_commit": "053c72475822d0d9da41afee340a1043bf122804",
       "base": "0a2836787a409159b6072d3f8b61557adc79e92b",
       "branch": "main"
+    },
+    {
+      "at": "2026-12-20T23:22:00+00:00",
+      "event": "completed",
+      "generation": 1
     }
   ]
 }
