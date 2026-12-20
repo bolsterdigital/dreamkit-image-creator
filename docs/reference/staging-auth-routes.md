@@ -22,7 +22,7 @@ Jaap stopt de tijdelijke listener en trekt de tijdelijke proxytoegang in zodra d
 
 ## Kluis en serverruntime
 
-Jaap Stronks is de aangewezen lezer en injector. Het Dreamkit-sleutelregister documenteert zijn bestaande toegang tot `Dreamkit-Infra` als [platformbeheerder voor Dreamkit Docs](https://github.com/bolsterdigital/dreamkit/blob/main/docs/reference/sleutels.md#dreamkit-docs-productie-oidc-webclient). Het Bolster-register documenteert zijn [Coolify-beheeraccount](https://github.com/bolsterdigital/bolster-admin/blob/main/docs/reference/sleutels.md#coolify-bolster-coolifybureaubolsternl).
+Jaap Stronks is de aangewezen lezer en injector. Het Dreamkit-sleutelregister documenteert zijn bestaande toegang tot `Dreamkit-Infra` als [platformbeheerder voor Dreamkit Docs](https://github.com/bolsterdigital/dreamkit-infra/blob/main/docs/reference/sleutels.md#dreamkit-docs-productie-oidc-webclient). Het Bolster-register documenteert zijn [Coolify-beheeraccount](https://github.com/bolsterdigital/bolster-admin/blob/main/docs/reference/sleutels.md#coolify-bolster-coolifybureaubolsternl).
 
 Auth schrijft de velden rechtstreeks naar `Dreamkit-Infra / Dreamkit ID - dreamkit-image-creator staging` bij registratie. Jaap leest het geheim via zijn bestaande 1Password-toegang en zet het als applicatievariabele met **Runtime aan** en **Build time uit** in `dreamkit-image-creator-staging`. De drie openbare waarden staan in [Compose](../../deploy/staging/compose.yaml), zodat de review ze meeneemt. Gebruik [Coolify runtimevariabelen](https://coolify.io/docs/applications/configuration/environment-variables#build-and-runtime-scope) en vergelijk bij de overdracht de publieke client-ID uit de kluis met Compose. Houd geheimen buiten evidence en loguitvoer.
 
