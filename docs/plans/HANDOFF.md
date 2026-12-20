@@ -1,20 +1,24 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Productie voorbereiden voor item 5, tier workhorse
+# Bouw item 27, titelregelafstand, tier workhorse
 
 ## Stand bij vertrek
 
-Item 17 is afgerond. [DKI-26](done/item-17-huisstijl.md#eerste-echte-huisstijl-op-21-december-2026) is geslaagd op besloten staging. DKD-48 levert de beheerbeelden aan Dreamkit Docs voor DKD-40. Staging draait `3e83089` met de gepubliceerde huisstijl van Dreamkit. Behoud de database en herhaal de eerste vulling niet.
+Jaap bevestigde de eerste echte Dreamkit-huisstijl op besloten staging (`3e83089`) en vond de grote titel optisch te ruim gezet. De algemene ontwerpregel voor meerregelige displaytekst staat in `ui-action-layout`, § Typografie van grote tekst. De productievoorbereiding voor item 5 is vastgelegd in het [draaiboek](../reference/production-app.md), in vier bouwbrieven en in de briefings DINF-12, BA-163, DKA-111 en DKP-57. Staging draait besloten; behoud de bestaande huisstijl en database.
 
 ## Opdracht
 
-1. Lees [item 5](TODO.md), het [integratieoverzicht](../reference/integrations.md#uitrolvolgorde), het [stagingdraaiboek](../reference/staging-app.md) en de skill livegang.
-2. Werk de productievoorbereiding uit in een draaiboek en afgebakende bouwbrieven. Leg afhankelijkheden bij de eigenaren en splits wijzigingen aan toegang, credentials of datagrenzen af voor onafhankelijke flagship-review. Houd de besloten omgeving intact.
-3. Overschrijf deze handoff voor het volgende startbare werk en behoud open punten.
+1. Claim [item 27](TODO.md#27-de-regels-van-een-grote-titel-staan-te-ver-uit-elkaar-workhorse) en lees de [bouwbrief](briefs/item-27-titelregelafstand.md) en `ui-action-layout`.
+2. Bouw en vergelijk de werkelijke renders, bewijs de bruikbare regelafstand en de overige gevallen uit de brief. Open één workhorse-PR, met de beelden in het bewijs. Na onafhankelijke review volgt de patchpublicatie en besloten stagingproef.
+3. Overschrijf deze handoff voor onafhankelijke review-en-merge en behoud het doorgeefblok en open punten.
 
 ## Doorgeefblok
 
-- **Item 9, link in de editor. Wacht op: DKD-46** (`dreamkit-docs--from--dreamkit-image-creator--2026-12-17.md`, vrij bij `outcome: delivered`). De briefing is geadopteerd. Zodra Docs de pagina voor redacteuren meldt, zie [TODO](TODO.md). Uitvoer, tier `workhorse`.
+- **Item 28, beperkte databaserol en projectkopie.** Uitvoer, tier `flagship-review`, [brief](briefs/item-28-productiedatabase.md).
+- **Item 30, gebruiksmeting.** Uitvoer, tier `flagship-review`, [brief](briefs/item-30-gebruiksmeting.md). Bouw onafhankelijk van de daadwerkelijke productie-inrichting; trackercontract via DINF-12.
+- **Item 29, productie-Compose en probe. Wacht op: DKA-111** en voltooiing van item 28. Uitvoer, tier `flagship-review`, [brief](briefs/item-29-productiecompose.md).
+- **Item 5, uitvoering productie-uitrol. Wacht op: DINF-12, BA-163, DKA-111, DKP-57** en items 27/28/29/30. Stuur, tier `workhorse`. [Productiedraaiboek](../reference/production-app.md), na voorbereiding inclusief beschermde voorproef, goedgekeurde SHA, back-up/restore en akkoord voor vrijgave. Stuur bij het beschermde hostmoment Infra het verzoek om DNS-publicatie, bij vrijgavesein Portal de activering; laat de betrokken eigenaren hun onderdeel uitvoeren.
+- **Item 9, link in de editor. Wacht op: DKD-46** (`dreamkit-docs--from--dreamkit-image-creator--2026-12-17.md`, vrij bij `outcome: delivered`). De briefing is geadopteerd, op 21 december nog niet geleverd. Zodra Docs de pagina meldt, zie [TODO](TODO.md). Uitvoer, tier `workhorse`.
 
 ### Beheer van de host
 
