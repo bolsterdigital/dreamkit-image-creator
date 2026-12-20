@@ -4,13 +4,13 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), DKA-108 en DKA-109 geleverd op 19 december. Uitrol en proef op mbp.
+- Item 17, mbp, sinds 2026-12-17: gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14) (`5beb0a1`), DKA-108 en DKA-109 geleverd op 19 december. Stagingproef geslaagd op 20 december. [PR #20](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20) wacht op onafhankelijke flagship-review.
 
 ## Open werk
 
 ### 9. De editor linkt nog niet naar de handleiding voor redacteuren [workhorse]
 
-Wacht op: DKD-46. De beelden en schermnamen zijn geleverd: DKI-9 is gesloten met bewijs, de beelden staan in [`docs/reports/dki-9-handleiding/`](../reports/dki-9-handleiding/beelden.md) (`0b69f82`), en Docs heeft ze met briefing DKD-46. De beelden van het huisstijlbeheer volgen na de stagingproef van item 17.
+Wacht op: DKD-46. De beelden en schermnamen zijn geleverd: DKI-9 is gesloten met bewijs, de beelden staan in [`docs/reports/dki-9-handleiding/`](../reports/dki-9-handleiding/beelden.md) (`0b69f82`), en Docs heeft ze met briefing DKD-46. De beheerbeelden staan in PR #20 en gaan na de eerste echte huisstijl naar Docs.
 
 **Wat is er aan de hand:** Docs heeft voor redacteuren het helpadres https://docs.dreamkit.eu/handleidingen/nl/beeldmaker-afbeelding-in-huisstijl/ gereserveerd. Zolang de pagina niet gepubliceerd is, linkt de editor er niet heen, en vindt een redacteur geen uitleg vanuit de beeldmaker.
 
@@ -32,7 +32,7 @@ Voor een eerste echte organisatie is ook item 17 nodig.
 
 Tier: bepaalt per project wie een huisstijl mag lezen en wijzigen. Moest gemerged zijn vóór item 18 (Jaap, 17 december). Bouwbrief: [item-17-huisstijl.md](briefs/item-17-huisstijl.md). Jaap koos in Dash ([Huisstijlbeheer: vier keuzes voor item 17](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creator-item-17-keuzes)) het advies, plus eigen fontbestanden met licentie. Dreamkit Auth leverde de beheerrol voor de stagingproef (DKA-108) en het project `dreamkit` met Jaap als beheerder (DKA-109).
 
-**Wat is er aan de hand:** de catalogus en de beheerschermen zijn gemerged met [PR #14](https://github.com/bolsterdigital/dreamkit-image-creator/pull/14), maar niet uitgerold. Staging draait nog `d47ba94`, met drie fictieve huisstijlen in de code. De goedgekeurde versie met lettertypen en fotolayout is `e4d2dd7a6ceb247879e8c703c095e7e013e7240a` ([PR #17](https://github.com/bolsterdigital/dreamkit-image-creator/pull/17)). Sharp heeft op 20 december een PNG gemaakt in het doelimage op de staginghost (Linux/amd64). Controleer bij de stagingproef ook logobeheer, preview en beide PNG-formaten.
+**Wat is er aan de hand:** staging draait sinds 20 december op `e4d2dd7` met de catalogus, eigen lettertypen, logo en fotokaart. De [stagingproef](https://github.com/bolsterdigital/dreamkit-image-creator/blob/8f098ffeb5a31fedb649e93d3d12eb79535a29b9/docs/plans/done/item-17-huisstijl.md) is geslaagd. Proefatelier staat op revisie 2. DK-845 meldt het databasewachtwoord voor registratie aan Dreamkit. Het project `dreamkit` wacht nog op review van PR #20, uitrol en de eerste publicatie door Jaap.
 
 **Goed gedaan:** een bevoegde beheerder vult voor een project één profiel in of importeert het, ziet een voorbeeld en publiceert een revisie. De editor leest de gepubliceerde revisie. Begin met handmatige invoer; koppelingen met Mycel, WordPress en Directus volgen apart.
 
