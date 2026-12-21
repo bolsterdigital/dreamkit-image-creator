@@ -1,6 +1,6 @@
 # Item 5 - beschermde productievoorproef, 21 december 2026
 
-**Stand 18:15 UTC.** De beschermde productieapp en database zijn gezond. De herhaalde anonieme proef vóór DNS is geslaagd met de goedgekeurde probe uit PR #27. Beide autoritatieve servers geven nog NXDOMAIN voor de productiehost. Staging is gezond en beschermd. DINF-19 vraagt Infra om het gereserveerde A-record te plaatsen. De daadwerkelijke TLS-, login-, download- en backupacceptatie en vrijgave staan nog open.
+**Stand 19:49 UTC.** De beschermde productieapp en database zijn gezond. DINF-19 is geleverd en de [volledige beschermde TLS-probe](#dns-en-volledige-beschermde-tls-probe) is geslaagd. Staging is gezond en beschermd. De gezamenlijke login-, intrekkings-, Portal-, download-, gebruiksmeting- en backupacceptatie en vrijgave staan nog open.
 
 ## Bron en effectieve toepassing
 
@@ -78,7 +78,39 @@ Om 18:15:22–25 UTC is op de beheer-Mac de bestaande wrapper `.scratch/item-5-p
 
 DINF-19 vraagt uitsluitend de beschermde productie-DNS-publicatie op basis van dit bewijs. Herhaal na levering de volledige beschermde probe met geldig certificaat en de verborgen toegang. De runtime-SHA blijft `bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad`, de probe-SHA `148e86da5acf4d2845b75b4b92c848e8870ac837`. De productieapp blijft beschermd, DB blijft draaien voor de nachtelijke backup. De back-upnameting voor BA-164/DKI-34 volgt na BA-174.
 
+## DNS en volledige beschermde TLS-probe
+
+21 december 2026, 19:45–19:47 UTC. [DINF-19 is geleverd](https://github.com/CIIICnl/_meta/blob/main/briefings/evidence/2026-12/dreamkit-infra--from--dreamkit-image-creator--2026-12-21--3.md). Beide autoritatieve nameservers en publieke resolvers 1.1.1.1 en 8.8.8.8 gaven exact één A-record 178.105.3.131, TTL autoritatief 3600, NOERROR zonder AAAA of CNAME. Staging gaf 401 met geldige TLS. Productie gaf aanvankelijk `TRAEFIK DEFAULT CERT`, curl exit 60. De proxylog vermeldde vóór DNS-publicatie NXDOMAIN en daarna tijdelijk een ACME-limiet (laatste retry-after 19:29:25/36 UTC). De volledige anonieme IP/SNI-proef slaagde opnieuw (11 exacte challenges, 20 generieke negatieve routes); geen credentials verzonden tijdens de ongeldige TLS-stand. Om 19:46:50 UTC gaf productie HTTP 401 met geldige TLS. Het certificaat heeft CN en SAN `beeldmaker.dreamkit.eu`, issuer Let's Encrypt YR1, geldig 21 december 2026 18:48:15 UTC tot 21 maart 2027 18:48:14 UTC. Geen router-, proxy-, host- of deploymentwijziging uitgevoerd om het certificaat te verkrijgen.
+
+De gemergede [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26) en [PR #27](https://github.com/bolsterdigital/dreamkit-image-creator/pull/27) zijn respectievelijk op runtime `bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad` en probe `148e86da5acf4d2845b75b4b92c848e8870ac837` teruggelezen (changes en verify beide groen, onafhankelijke reviews op de betreffende heads). De lokale `scripts/production.ts` was byte-identiek met de beoordeelde probe. De vorige read-only hostpreflight herhaald voor draaiende containers: 100 bronhashes, opgeslagen Raw Compose, effectieve Compose met uitsluitend de drie managementlabels, exacte runtime- en previewwaarden, pinned SHA, productie-htpasswd, netwerken en volume, staging, imageconfig en history, proxylogging/tracing, productiedatabaserechten en migraties, catalogusmanifesten en herstelpunten opnieuw bevestigd. Geen extra productierouter. App-image `sha256:733085a2f8a75d81718bfd89012facb17a6ada72a907df1454d14af4ee225767` en staging-image `sha256:0f841f8982bd0b91ef203cb547009756c542d8f25ef738ae0270c99b7980b04c` behouden. Coolify productie `running:healthy` op de runtime-SHA, staging `running:healthy` op `a05f171fa88ecf2d194f42210138e6722dde97cc`, geen actieve deployment. De twee builders gebruikten beide 0% CPU en 111,9 MiB en 45,34 MiB RAM. Docker meldde 807 MB buildcache; beide rollbackimages en de productie-DB blijven aanwezig.
+
+| UTC               | Schijf gebruikt (bytes) |   Vrij (bytes) | Gebruik | RAM beschikbaar (bytes) | Swap gebruikt (bytes) |
+| ----------------- | ----------------------: | -------------: | ------: | ----------------------: | --------------------: |
+| 19:45:45          |          24.780.636.160 | 13.494.816.768 |     65% |           1.837.584.384 |         1.291.567.104 |
+| 19:47:06 na probe |          24.780.709.888 | 13.494.743.040 |     65% |           1.853.583.360 |         1.275.314.176 |
+
+Om 19:47:00–06 UTC draaide `node scripts/production.ts bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad protected` met stdin uit het lokale 0600 beheerbestand. Exit 0. De probe valideerde eerst alle 11 Basic Auth-challenges en 20 negatieve routes met normale certificaatvalidatie, vóór de toegang werd gelezen en verzonden. Daarna bevestigde hij alle onderstaande routes op 178.105.3.131. Alle appheaders voldeden (`private, no-store`, `noindex, nofollow`, geen COOP of WWW-Authenticate achter de Basic Auth). De redirectwaarden zijn alleen in het proces beoordeeld, zonder state, nonce of code te loggen.
+
+| Methode en pad                               | TLS | Status en getoetst contract                            |
+| -------------------------------------------- | --- | ------------------------------------------------------ |
+| GET /health                                  | OK  | 200, exacte runtimeversie                              |
+| GET /                                        | OK  | 200                                                    |
+| GET /auth/callback                           | OK  | 400, no-referrer                                       |
+| GET /projects/dreamkit                       | OK  | 303, exacte OIDC-client, callback, Code/S256 en scopes |
+| GET /projects/dreamkit/huisstijl             | OK  | 303, zelfde OIDC-contract                              |
+| GET /projects/dreamkit (JSON)                | OK  | 401                                                    |
+| GET /projects/dreamkit/__data.json           | OK  | 200, exacte signed-out/error-envelop                   |
+| GET /projects/dreamkit/huisstijl/__data.json | OK  | 200, exacte signed-out/error-envelop                   |
+| POST /projects/dreamkit/huisstijl/nieuw      | OK  | 401                                                    |
+| GET /projects/dreamkit/logos/probe           | OK  | 401                                                    |
+| GET /projects/dreamkit/fonts/probe           | OK  | 401                                                    |
+
+### Notificaties en gebruiksmeting voor de gezamenlijke proef
+
+- Eigen app: code en gelezen productieconfiguratie bevatten geen mail-/pushverzending of CMS-bestemming. Download gebeurt lokaal in de browser. Platform-login en mails worden door Auth verzorgd.
+- Coolify read-only (19:49 UTC), productie-app behoort tot team 0. SMTP en Resend staan instancebreed uit. Team 0 heeft SMTP, Resend, Discord, Pushover, Slack, Telegram en webhook allemaal uit, en `use_instance_email_settings=false`. De gebeurtenisvlaggen voor deploysuccess en statuswijzigingen staan uit; deployfailures staan op alle zes kanalen aan, maar zonder actief kanaal. Geen Coolify-afleverproef van toepassing zolang deze stand geldt. De onafhankelijke backup-/disk- en uptime-meldingen blijven afzonderlijke vrijgavecriteria. Geen notificatie-instelling gewijzigd.
+- Plausible: via de bestaande beheer-SSH naar `dreamkit-plausible` is site 27 in `plausible_events_db.events_v2` om 19:48:42 UTC gelezen: 0 events. De productie-runtimevlag is 0. Voor de gezamenlijke proef kan de beheerder dezelfde read-only query uitvoeren vóór en na exact de browseracties, zonder nieuwe API-key. `SELECT name, count(), min(timestamp), max(timestamp), countIf(pathname != '/editor') AS unexpected_path FROM plausible_events_db.events_v2 WHERE site_id=27 GROUP BY name ORDER BY name`. Vergelijk met de browserpayload en ontvangststatus, reken alleen de proefperiode. De vlag wordt pas tijdens de gecontroleerde browserproef aangezet en bij afwijking uitgezet.
+
 ## Nog open
 
-- DINF-19, DNS-publicatie en geldige TLS; volledige beschermde probe met werkelijke toegang.
 - A/B/C, intrekkingen, Portal-kandidaatregister, echte PNG en mails, Plausible-ontvangst op site 27, eerste off-host backup en herstel, DINF-13 en daadwerkelijke meldingsproeven. Jaaps akkoord, vrijgaveprobe, Portal-activering en monitor pas daarna.
