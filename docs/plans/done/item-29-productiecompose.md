@@ -1,6 +1,6 @@
 # Item 29 · Gescheiden productieapp en probe
 
-Status: DKA-111 geleverd op 21 december 2026; bouw gestart. Tier `flagship-review`. [Productiedraaiboek](../../reference/production-app.md). Onderdeel van item 5.
+Status: Afgerond op 21 december 2026 na [onafhankelijke review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26#pullrequestreview-6443267784) van `bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad`, merge `03fa656`. Tier `flagship-review`. [Productiedraaiboek](../../reference/production-app.md). Onderdeel van item 5.
 
 ## Scope
 
@@ -14,6 +14,6 @@ Status: DKA-111 geleverd op 21 december 2026; bouw gestart. Tier `flagship-revie
 
 ## Acceptatie
 
-- [ ] Compose-validatie, `npm run verify`, proeven voor origin, grant, netwerk, rol en secret-injectie; productie en staging kunnen naast elkaar draaien met aparte databases en clientregistraties.
-- [ ] Probe is met gesimuleerde antwoorden getest op verkeerde SHA, client, callback, afscherming en statuscodes. Geen stagingdata of -credentials in productieconfig.
-- [ ] Onafhankelijke flagship-review van de exacte SHA. Coolify, DNS en productie-omschakeling volgen in item 5.
+- [x] Compose-validatie, `npm run verify`, proeven voor origin, grant, netwerk, rol en secret-injectie; productie en staging kunnen naast elkaar draaien met aparte databases en clientregistraties.
+- [x] Probe is met gesimuleerde antwoorden getest op verkeerde SHA, client, callback, afscherming en statuscodes. Geen stagingdata of -credentials in productieconfig.
+- [x] Onafhankelijke flagship-review van de exacte SHA. Coolify, DNS en productie-omschakeling volgen in item 5.

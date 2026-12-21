@@ -1,24 +1,24 @@
 **Rol:** stuur
+Wacht op: DKP-57 (dreamkit-portal--from--dreamkit-image-creator--2026-12-21.md), vrij bij outcome delivered
 
-# Review-en-merge PR #26, item 29, tier flagship-review
+# Productie-uitrol item 5, tier workhorse
 
 ## Stand bij vertrek
 
-21 december 2026. De twee bevindingen uit de [onafhankelijke review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26#pullrequestreview-6442019009) zijn hersteld op [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26), nieuwe head `bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad`. De regressies faalden op de oorspronkelijke code. De beschermde middleware ligt vast in Compose; de expliciete Raw Compose-generator wijzigt bij vrijgave precies één routerlabel. De probe eist de exacte productiechallenge voor alle routes en weigert onverwachte HTTP-redirectinhoud vóór toegang wordt gelezen. Lokaal 96/96 tests, typecheck, build en 2/2 productie-browserproeven groen. [Volledige CI](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50828106166) groen op de nieuwe head, inclusief 68 staging-, 6 analytics-, 2 productie- en 1 pakketproef. Staging en de host zijn ongemoeid. DKP-57 is open, DKD-46 en DKI-34 geadopteerd, nog niet geleverd.
+21 december 2026. Item 29 is gemerged in [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26) op `03fa65667bd81d7b23c7f1669edced5e5a6415d1`. De [onafhankelijk goedgekeurde SHA](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26#pullrequestreview-6443267784) is `bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad`. Alleen TODO en handoff verschillen tussen beide versies. [Volledige PR-verificatie](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50828106166), lokale tests en de twee lokale Docker-stacks zijn groen. Staging en de productiehost zijn niet gewijzigd. DKA-111 is geleverd. Portal moet de getoetste configuratie met SHA en activerings- en herstelrecept leveren.
 
 ## Opdracht
 
-1. Review onafhankelijk op het flagship de huidige head van [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26) tegen de [bouwbrief](briefs/item-29-productiecompose.md), het [productiedraaiboek](../reference/production-app.md) op die branch en de twee eerdere bevindingen. Controleer ook de volledige diff tegen main en de Tier/CI-afspraken in README.
-2. Reproduceer de twee eerdere tegenproeven met synthetische waarden. Toets de vaste previewlabel, de expliciet gegenereerde beschermde en vrijgegeven Raw Compose, de effectieve scheiding en de onmogelijkheid om de oude middlewarevariabele te gebruiken voor omschakeling. Controleer verkeerde, ontbrekende en dubbele challenge vóór toegang op ieder adres en de HTTP-redirect met JSON op juiste en afwijkende Host in beide fasen. Controleer de instructies voor voorproef, vrijgave en terugrol, inclusief het moment waarop de effectieve Coolify-definitie vóór routeractivatie wordt gelezen. Laat staging en de productiehost ongemoeid.
-3. Verifieer zelf de acceptatiecriteria en de groene volledige CI op de exacte beoordeelde SHA. Leg het oordeel met SHA vast in de PR-review. Merge bij akkoord alleen die SHA en draai `merge-housekeeping`; bij bevindingen draag je gericht herstel over.
-4. Controleer de wachtende briefings, laat DKI-34 bij item 5 tot werkelijk capaciteitsbewijs, behoud het doorgeefblok en overschrijf deze handoff voor het passende vervolg.
+1. Lees het leveringsbewijs van DKP-57, [item 5](TODO.md) en het [productiedraaiboek](../reference/production-app.md). Laad `livegang` en `ci-inrichting`. Controleer goedkeuring en CI van de toe te passen SHA en herhaal de capaciteitsmeting vóór de build. DKI-34 is geadopteerd met preflight 67%. Houd het bij item 5 tot echte metingen van build, runtime en eerste back-up met bytes en piek aan BA-164 zijn teruggeleverd.
+2. Voer de beschermde voorproef uit volgens § 3 en 4. Controleer de effectieve beschermde Raw Compose vóór routeractivatie, eigen credentials, database, projectkopie en terugweg. Vraag Infra pas met het beschermde routerbewijs om DNS-publicatie. Verifieer alle adressen, grant, Portal-route, Plausible-ontvangst op de juiste site en beide back-updoelen met herstelproef.
+3. Vereis voor vrijgave het bewijs van DINF-13, de werkelijke meldingsproeven en Jaaps akkoord volgens § 5. Pas daarna § 6 toe. Vraag na de vrijgaveprobe Infra om monitoractivatie en Portal om activering. Laat de eigenaren hun onderdeel uitvoeren. Bewijs de eerste echte download en de nachtelijke back-upcyclus. Volg bij afwijking de stop- en herstelroute.
+4. Werk de briefings met bewijs bij, behoud de wachtende punten en overschrijf deze handoff voor het passende vervolg.
 
 ## Doorgeefblok
 
-- **Item 5, uitvoering productie-uitrol. Wacht op: DKP-57** (`dreamkit-portal--from--dreamkit-image-creator--2026-12-21.md`, vrij bij `outcome: delivered`) en merge item 29. Stuur, tier `workhorse`. [Productiedraaiboek](../reference/production-app.md), na herhaalde capaciteitsmeting BA-164 (DKI-34 geadopteerd, preflight 67%, echte build-/runtime-/backupmeting terugmelden), beschermde voorproef met Plausible-ontvangst op de juiste site, goedgekeurde SHA, back-up/restore, geleverde DINF-13 en akkoord voor vrijgave. Stuur bij het beschermde hostmoment Infra het verzoek om DNS-publicatie, bij vrijgavesein Infra de monitoractivatie en Portal de activering; laat de betrokken eigenaren hun onderdeel uitvoeren.
 - **Item 9, link in de editor. Wacht op: DKD-46** (`dreamkit-docs--from--dreamkit-image-creator--2026-12-17.md`, vrij bij `outcome: delivered`). De briefing is geadopteerd, op 21 december nog niet geleverd. Zodra Docs de pagina meldt, zie [TODO](TODO.md). Uitvoer, tier `workhorse`.
 
-### Beheer van de host
+### Beheer van de staginghost
 
 - Lezen, deployen, stoppen en starten in Coolify kan zonder Touch-ID met de agenttoken, zie `bolster-admin/scripts/coolify/README.md`. App-UUID `9yetlddfnze4ewi8hf65yggw`. Een instelling wijzigen, zoals de SHA of een runtimevariabele, vraagt het beheertoken en Touch-ID.
 - De containerlog lees je met `bolster-admin/scripts/coolify/ssh.sh`, container `9yetlddfnze4ewi8hf65yggw-app-1` en `9yetlddfnze4ewi8hf65yggw-db-1`.
