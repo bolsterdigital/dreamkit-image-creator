@@ -1,0 +1,87 @@
+# Coolify Raw Compose; project-directory is the repository root.
+# The production UUID is assigned on the host. Require it before rendering.
+services:
+  app:
+    build:
+      context: .
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    restart: unless-stopped
+    environment:
+      APP_GIT_SHA: ${SOURCE_COMMIT:?}
+      ORIGIN: 'https://beeldmaker.dreamkit.eu'
+      IMAGE_CREATOR_OIDC_ISSUER: 'https://auth.dreamkit.eu'
+      IMAGE_CREATOR_OIDC_CLIENT_ID: '404940932958388227'
+      IMAGE_CREATOR_OIDC_CLIENT_SECRET: ${IMAGE_CREATOR_OIDC_CLIENT_SECRET:?}
+      IMAGE_CREATOR_PROJECTS: >-
+        {
+        "zitadelProjectId": "404940930676686851",
+        "projects": {
+        "dreamkit": {
+        "name": "Dreamkit",
+        "orgId": "2026121900000000109",
+        "role": "image-creator:dreamkit",
+        "brandRole": "image-creator-brand:dreamkit"
+        }
+        }
+        }
+      IMAGE_CREATOR_DESTINATIONS: '{}'
+      IMAGE_CREATOR_ANALYTICS: ${IMAGE_CREATOR_ANALYTICS:-0}
+      IMAGE_CREATOR_DB_MODE: runtime
+      DATABASE_URL: 'postgres://image_creator_runtime@db:5432/image_creator'
+      PGPASSWORD: ${IMAGE_CREATOR_DB_RUNTIME_PASSWORD:?}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - proxy
+      - db
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=${IMAGE_CREATOR_PRODUCTION_UUID:?}'
+      - 'traefik.http.routers.image-creator-production.rule=Host(`beeldmaker.dreamkit.eu`)'
+      - 'traefik.http.routers.image-creator-production.entrypoints=https'
+      - 'traefik.http.routers.image-creator-production.tls=true'
+      - 'traefik.http.routers.image-creator-production.tls.certresolver=letsencrypt'
+      - 'traefik.http.routers.image-creator-production.service=image-creator-production'
+      # Unset or empty means protected; use the named release middleware only at release.
+      - 'traefik.http.routers.image-creator-production.middlewares=${IMAGE_CREATOR_PROXY_MIDDLEWARE:-image-creator-production-preview@docker}'
+      - 'traefik.http.routers.image-creator-production.observability.accesslogs=false'
+      - 'traefik.http.routers.image-creator-production.observability.tracing=false'
+      - 'traefik.http.middlewares.image-creator-production-preview.basicauth.realm=Dreamkit productievoorproef'
+      - 'traefik.http.middlewares.image-creator-production-preview.basicauth.usersfile=/traefik/image-creator-production.htpasswd'
+      - 'traefik.http.middlewares.image-creator-production-preview.basicauth.removeheader=true'
+      - 'traefik.http.middlewares.image-creator-production-released.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow'
+      - 'traefik.http.services.image-creator-production.loadbalancer.server.port=3000'
+  db:
+    image: postgres:16.15-alpine
+    read_only: true
+    user: postgres
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: image_creator_bootstrap
+      POSTGRES_DB: image_creator
+      POSTGRES_PASSWORD: ${IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD:?}
+    volumes:
+      - image-creator-production-db:/var/lib/postgresql/data
+    tmpfs:
+      - /var/run/postgresql:uid=70,gid=70
+      - /tmp:uid=70,gid=70
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'image_creator_bootstrap', '-d', 'image_creator']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - db
+volumes:
+  image-creator-production-db:
+networks:
+  db:
+    internal: true
+  proxy:
+    name: ${IMAGE_CREATOR_PRODUCTION_UUID:?}
+    external: true

@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { test } from 'node:test';
+import { readRegistry } from '../src/lib/server/projects.ts';
+import { readDestinations } from '../src/lib/server/destinations.ts';
+
+const synthetic = {
+  SOURCE_COMMIT: 'a'.repeat(40),
+  IMAGE_CREATOR_PRODUCTION_UUID: 'synthetic-production-uuid',
+  IMAGE_CREATOR_OIDC_CLIENT_SECRET: 'synthetic-oidc',
+  IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD: 'synthetic-bootstrap',
+  IMAGE_CREATOR_DB_OWNER_PASSWORD: 'synthetic-owner',
+  IMAGE_CREATOR_DB_RUNTIME_PASSWORD: 'synthetic-runtime',
+  IMAGE_CREATOR_DB_PASSWORD: 'synthetic-staging',
+  IMAGE_CREATOR_PROXY_MIDDLEWARE: '',
+  IMAGE_CREATOR_ANALYTICS: '',
+};
+function render(
+  target: 'production' | 'staging',
+  changes: Record<string, string | undefined> = {},
+) {
+  // Read no .env files; the Compose process receives only synthetic settings.
+  const env = { PATH: process.env.PATH, HOME: process.env.HOME, ...synthetic, ...changes };
+  return spawnSync(
+    'docker',
+    [
+      'compose',
+      '--env-file',
+      '/dev/null',
+      '--project-directory',
+      '.',
+      '-p',
+      `dki-test-${target}`,
+      '-f',
+      `deploy/${target}/compose.yaml`,
+      'config',
+      '--format',
+      'json',
+    ],
+    { env, encoding: 'utf8' },
+  );
+}
+function config(target: 'production' | 'staging', changes = {}) {
+  const result = render(target, changes);
+  assert.equal(result.status, 0, 'docker compose config must succeed');
+  return JSON.parse(result.stdout);
+}
+
+test('production Compose registers only the delivered project and origin, without CMS or staging roles', () => {
+  const { environment: env } = config('production').services.app;
+  assert.equal(env.APP_GIT_SHA, synthetic.SOURCE_COMMIT);
+  assert.equal(env.ORIGIN, 'https://beeldmaker.dreamkit.eu');
+  assert.equal(env.IMAGE_CREATOR_OIDC_ISSUER, 'https://auth.dreamkit.eu');
+  assert.equal(env.IMAGE_CREATOR_OIDC_CLIENT_ID, '404940932958388227');
+  const registry = readRegistry(env)!;
+  assert.equal(registry.zitadelProjectId, '404940930676686851');
+  assert.deepEqual(
+    [...registry.projects.values()],
+    [
+      {
+        key: 'dreamkit',
+        name: 'Dreamkit',
+        orgId: '2026121900000000109',
+        role: 'image-creator:dreamkit',
+        brandRole: 'image-creator-brand:dreamkit',
+      },
+    ],
+  );
+  assert.equal(readDestinations(env, registry.projects).size, 0);
+  assert.equal(env.IMAGE_CREATOR_ANALYTICS, '0');
+  assert.equal(
+    config('production', { IMAGE_CREATOR_ANALYTICS: '1' }).services.app.environment
+      .IMAGE_CREATOR_ANALYTICS,
+    '1',
+  );
+});
+
+test('production resources and runtime credentials are distinct from staging and migration', () => {
+  const production = config('production');
+  const staging = config('staging');
+  const { app, db } = production.services;
+  assert.deepEqual(Object.keys(app.networks).sort(), ['db', 'proxy']);
+  assert.deepEqual(Object.keys(db.networks), ['db']);
+  assert.equal(production.networks.db.internal, true);
+  assert.equal(production.networks.proxy.external, true);
+  assert.equal(production.networks.proxy.name, synthetic.IMAGE_CREATOR_PRODUCTION_UUID);
+  assert.equal(app.labels['traefik.docker.network'], production.networks.proxy.name);
+  for (const kind of ['networks', 'volumes']) {
+    const names = Object.values(staging[kind]).map((value) => (value as { name: string }).name);
+    for (const value of Object.values(production[kind]))
+      assert.ok(!names.includes((value as { name: string }).name));
+  }
+  assert.equal(db.volumes[0].target, '/var/lib/postgresql/data');
+  assert.equal(db.volumes[0].source, 'image-creator-production-db');
+  for (const service of [app, db]) {
+    assert.equal(service.ports, undefined);
+    assert.equal(service.read_only, true);
+    assert.deepEqual(service.cap_drop, ['ALL']);
+  }
+  assert.equal(app.environment.IMAGE_CREATOR_DB_MODE, 'runtime');
+  assert.equal(
+    app.environment.DATABASE_URL,
+    'postgres://image_creator_runtime@db:5432/image_creator',
+  );
+  assert.equal(app.environment.PGPASSWORD, synthetic.IMAGE_CREATOR_DB_RUNTIME_PASSWORD);
+  assert.equal(
+    app.environment.IMAGE_CREATOR_OIDC_CLIENT_SECRET,
+    synthetic.IMAGE_CREATOR_OIDC_CLIENT_SECRET,
+  );
+  assert.deepEqual(db.environment, {
+    POSTGRES_USER: 'image_creator_bootstrap',
+    POSTGRES_DB: 'image_creator',
+    POSTGRES_PASSWORD: synthetic.IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD,
+  });
+  for (const password of [
+    synthetic.IMAGE_CREATOR_DB_OWNER_PASSWORD,
+    synthetic.IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD,
+    synthetic.IMAGE_CREATOR_DB_PASSWORD,
+  ])
+    assert.ok(!JSON.stringify(app).includes(password));
+  assert.ok(!JSON.stringify(db).includes(synthetic.IMAGE_CREATOR_DB_RUNTIME_PASSWORD));
+  assert.ok(!JSON.stringify(app.build).includes(synthetic.IMAGE_CREATOR_OIDC_CLIENT_SECRET));
+  assert.ok(!JSON.stringify(app.build).includes(synthetic.IMAGE_CREATOR_DB_RUNTIME_PASSWORD));
+});
+
+test('production fails rendering without its required settings and requires explicit release middleware', () => {
+  for (const name of [
+    'SOURCE_COMMIT',
+    'IMAGE_CREATOR_PRODUCTION_UUID',
+    'IMAGE_CREATOR_OIDC_CLIENT_SECRET',
+    'IMAGE_CREATOR_DB_RUNTIME_PASSWORD',
+    'IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD',
+  ]) {
+    const result = render('production', { [name]: '' });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, new RegExp(name));
+  }
+  const k = 'traefik.http.routers.image-creator-production.middlewares';
+  const protectedLabels = config('production').services.app.labels;
+  assert.equal(protectedLabels[k], 'image-creator-production-preview@docker');
+  assert.equal(
+    protectedLabels['traefik.http.routers.image-creator-production.rule'],
+    'Host(`beeldmaker.dreamkit.eu`)',
+  );
+  assert.equal(
+    protectedLabels['traefik.http.routers.image-creator-production.entrypoints'],
+    'https',
+  );
+  assert.equal(protectedLabels['traefik.http.routers.image-creator-production.tls'], 'true');
+  assert.equal(
+    protectedLabels['traefik.http.routers.image-creator-production.observability.accesslogs'],
+    'false',
+  );
+  assert.equal(
+    protectedLabels['traefik.http.routers.image-creator-production.observability.tracing'],
+    'false',
+  );
+  assert.equal(
+    protectedLabels[
+      'traefik.http.middlewares.image-creator-production-preview.basicauth.removeheader'
+    ],
+    'true',
+  );
+  assert.equal(
+    protectedLabels[
+      'traefik.http.middlewares.image-creator-production-preview.basicauth.usersfile'
+    ],
+    '/traefik/image-creator-production.htpasswd',
+  );
+  const released = config('production', {
+    IMAGE_CREATOR_PROXY_MIDDLEWARE: 'image-creator-production-released@docker',
+  });
+  assert.deepEqual(released.services.app.labels, {
+    ...protectedLabels,
+    [k]: 'image-creator-production-released@docker',
+  });
+});

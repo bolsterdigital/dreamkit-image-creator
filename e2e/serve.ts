@@ -14,6 +14,9 @@ import { createServer } from 'node:https';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { sql } from 'kysely';
+import { composeSetting } from '../tests/support/compose.ts';
+import { readRegistry } from '../src/lib/server/projects.ts';
+import { seedProfiles } from '../src/lib/server/brands.ts';
 import { createFreshDatabase, createRuntimeLogin, fillCatalogue } from '../tests/support/db.ts';
 import {
   clientId,
@@ -27,14 +30,41 @@ import { createCms } from './cms/server.ts';
 
 const port = process.env.PORT ?? '5173';
 const analytics = process.env.E2E_ANALYTICS === '1';
-const https = !!process.env.E2E_HTTPS || analytics;
+const production = process.env.E2E_PRODUCTION === '1';
+const https = !!process.env.E2E_HTTPS || analytics || production;
 // Chromium maps this name to the local TLS proxy in playwright.config.ts.
-const origin = analytics
-  ? 'https://beeldmaker.dreamkit.eu'
-  : `${https ? 'https' : 'http'}://localhost:${port}`;
+const origin =
+  analytics || production
+    ? 'https://beeldmaker.dreamkit.eu'
+    : `${https ? 'https' : 'http'}://localhost:${port}`;
 const issuerPort = Number(port) + 1;
 const issuer = 'https://localhost:' + issuerPort;
-const id = createIssuer(issuer, origin);
+const productionCompose = production
+  ? readFileSync(new URL('../deploy/production/compose.yaml', import.meta.url), 'utf8')
+  : '';
+const registryJson = production
+  ? composeSetting('IMAGE_CREATOR_PROJECTS', productionCompose)
+  : projectsJson;
+const projectId = readRegistry({ IMAGE_CREATOR_PROJECTS: registryJson })!.zitadelProjectId;
+const publicClientId = production
+  ? /^      IMAGE_CREATOR_OIDC_CLIENT_ID: '([0-9]+)'$/m.exec(productionCompose)![1]!
+  : clientId;
+const id = createIssuer(issuer, origin, { clientId: publicClientId, zitadelProjectId: projectId });
+const productionGrant = (sub: string, changes: object = {}) =>
+  managerGrant(sub, 'dreamkit', { projectId, ...changes });
+function resetIssuer() {
+  id.reset();
+  if (production)
+    id.state.grants = {
+      a: [productionGrant('a')],
+      b: [managerGrant('b', 'dreamkit')], // exact roles/organisation, staging project only
+      c: [],
+      d: [productionGrant('d', { orgId: '404122824265957379' })],
+      e: [productionGrant('e', { state: 'USER_GRANT_STATE_INACTIVE' })],
+      f: [grant('f', 'dreamkit', { projectId })],
+    };
+}
+resetIssuer();
 const cmsPort = Number(port) + 2;
 const appPort = https ? Number(port) + 3 : port;
 const cmsOrigin = 'http://localhost:' + cmsPort;
@@ -43,19 +73,31 @@ const database = await createFreshDatabase('image_creator_e2e');
 const runtime = process.env.E2E_DB_RUNTIME
   ? await createRuntimeLogin(database.db, database.url)
   : undefined;
-const seed = () => fillCatalogue(database.db);
+const seed = async () => {
+  if (!production) return fillCatalogue(database.db);
+  await sql`TRUNCATE brand_profile_revisions, brand_profile_drafts, brand_profiles, brand_fonts, brand_logos`.execute(
+    database.db,
+  );
+  const fixture = JSON.parse(
+    readFileSync(new URL('../fixtures/brands/pilot-atelier.json', import.meta.url), 'utf8'),
+  );
+  await seedProfiles(database.db, 'dreamkit', [
+    { ...fixture, profileId: 'synthetic', name: 'Synthetische productieproef' },
+  ]);
+};
 await seed();
 
 // Test scenarios, set through /test/<name>.
 const scenarios: Record<string, () => unknown> = {
   reset: async () => {
-    id.reset();
+    resetIssuer();
     cms.reset();
     await seed();
   },
   // Manager e keeps the editor role and loses the brand role.
   'revoke-brand': () => (id.state.grants.e = [grant('e', 'pilot-atelier')]),
   'restore-brand': () => (id.state.grants.e = [managerGrant('e', 'pilot-atelier')]),
+  'production-revoke-brand': () => (id.state.grants.a = [grant('a', 'dreamkit', { projectId })]),
   // A project without any published profile.
   'no-profiles': async () => {
     await sql`TRUNCATE brand_profile_revisions, brand_profile_drafts, brand_profiles`.execute(
@@ -165,10 +207,10 @@ server.listen(issuerPort, 'localhost', () => {
       PORT: String(appPort),
       ORIGIN: origin,
       IMAGE_CREATOR_OIDC_ISSUER: issuer,
-      IMAGE_CREATOR_OIDC_CLIENT_ID: clientId,
+      IMAGE_CREATOR_OIDC_CLIENT_ID: publicClientId,
       IMAGE_CREATOR_OIDC_CLIENT_SECRET: clientSecret,
-      IMAGE_CREATOR_DESTINATIONS: JSON.stringify(cms.destinations),
-      IMAGE_CREATOR_PROJECTS: projectsJson,
+      IMAGE_CREATOR_DESTINATIONS: production ? '{}' : JSON.stringify(cms.destinations),
+      IMAGE_CREATOR_PROJECTS: registryJson,
       DATABASE_URL: runtime?.url ?? database.url,
       IMAGE_CREATOR_DB_MODE: runtime ? 'runtime' : 'migrate',
       IMAGE_CREATOR_ANALYTICS: analytics ? '1' : '',
@@ -176,8 +218,8 @@ server.listen(issuerPort, 'localhost', () => {
       NODE_EXTRA_CA_CERTS: cert,
     },
   });
-  console.log(`Open ${origin}/projects/pilot-atelier`);
-  console.log(`Or start from the CMS at ${cmsOrigin}/sites/site-1/media/create`);
+  console.log(`Open ${origin}/projects/${production ? 'dreamkit' : 'pilot-atelier'}`);
+  if (!production) console.log(`Or start from the CMS at ${cmsOrigin}/sites/site-1/media/create`);
   for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => app.kill(signal));
   app.on('exit', async (code) => {
     rmSync(directory, { recursive: true });

@@ -41,7 +41,11 @@ export function managerGrant(sub: string, projectKey: string, changes: object = 
   });
 }
 
-export function createIssuer(issuer: string, origin: string) {
+export function createIssuer(
+  issuer: string,
+  origin: string,
+  registration = { clientId, zitadelProjectId },
+) {
   const keys = generateKeyPairSync('rsa', { modulusLength: 2048 });
   const codes = new Map<string, { sub: string; challenge: string; nonce: string }>();
   const tokens = new Map<string, string>();
@@ -130,7 +134,8 @@ export function createIssuer(issuer: string, origin: string) {
         const code = body.get('code') ?? '';
         const login = codes.get(code);
         codes.delete(code);
-        const basic = 'Basic ' + Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
+        const basic =
+          'Basic ' + Buffer.from(`${registration.clientId}:${clientSecret}`).toString('base64');
         const challenge = createHash('sha256')
           .update(body.get('code_verifier') ?? '')
           .digest('base64url');
@@ -150,8 +155,8 @@ export function createIssuer(issuer: string, origin: string) {
           id_token: idToken({
             iss: issuer,
             sub: login.sub,
-            aud: [zitadelAudience, zitadelProjectId, clientId],
-            azp: clientId,
+            aud: [zitadelAudience, registration.zitadelProjectId, registration.clientId],
+            azp: registration.clientId,
             nonce: login.nonce,
             iat: now,
             exp: now + 43199,

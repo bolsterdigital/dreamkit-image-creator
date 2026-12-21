@@ -2,7 +2,7 @@
 
 Zelfstandige beeldmaker voor organisaties, met een lichte WordPress-koppeling en een geïntegreerde Mycel-route. Productscope staat in [docs](docs/README.md).
 
-- SvelteKit 3, Svelte 5, TypeScript strict en Node 22. `npm ci`, `npm run dev`, `npm run verify`. Het Node-image heeft `GET /health` met de buildversie. Beoogde hosting is Coolify/Hetzner.
+- SvelteKit 3, Svelte 5, TypeScript strict en Node 22. `npm ci`, `npm run dev`, `npm run verify`. Het Node-image heeft `GET /health` met de buildversie. Beoogde hosting is Coolify/Hetzner. [CI- en deploycontract](README.md#ci-en-deploybewijs).
 - Het gedeelde huisstijlcontract is onafhankelijk van CMS en editor. Gebruik synthetische fixtures. Wijzigingen aan auth, tenantgrenzen of credentials krijgen een afzonderlijke briefing en onafhankelijke flagship-review.
 - Portal is startpunt en geeft toegang via de afgesproken grants. De beeldmaker gebruikt straks een eigen Dreamkit ID-client. Lees het integratieoverzicht voordat je inlog- of exportcontracten implementeert.
 - Laad bij ontwerpen en bouwen van UI `ui-action-layout`. Gebruik voor Mycel de frontend- en ADR-contracten uit die repo. Klantinrichting en klantcontact gaan via de klantrepo.

@@ -85,4 +85,8 @@ jobs:
         env:
           E2E_DB_RUNTIME: 1
           E2E_ANALYTICS: 1
+      - run: npx playwright test
+        env:
+          E2E_DB_RUNTIME: 1
+          E2E_PRODUCTION: 1
       - run: npm run test:package -- --project=chromium
