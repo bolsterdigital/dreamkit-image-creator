@@ -1,11 +1,57 @@
 name: Verify
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Only supersede PR runs: a documentation push on main must never cancel an
+# in-progress verification of a preceding code push.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-slim
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Determine verification scope
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Compare the entire push or the PR merge result with its base.
+          # Unknown bases (including manual runs) always get full verification.
+          if [[ -n "$BASE_SHA" ]] && git diff --quiet --no-renames "$BASE_SHA" HEAD -- . \
+            ':(exclude,top,glob)docs/**' \
+            ':(exclude,top,glob).dash-docs/**' \
+            ':(exclude,top,literal)README.md' \
+            ':(exclude,top,literal)AGENTS.md' \
+            ':(exclude,top,literal)CLAUDE.md'; then
+            echo 'full=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'full=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.scope.outputs.full == 'false'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.scope.outputs.full == 'false'
+      - run: npm run format:check
+        if: steps.scope.outputs.full == 'false'
   verify:
+    needs: changes
+    if: needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     # The tests make their own databases next to this one and drop them again.
     services:
