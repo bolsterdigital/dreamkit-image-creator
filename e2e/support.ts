@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
-export const app = `${process.env.E2E_HTTPS || process.env.E2E_ANALYTICS === '1' ? 'https' : 'http'}://localhost:4289`;
+export const app = `${process.env.E2E_HTTPS || process.env.E2E_ANALYTICS === '1' || process.env.E2E_PRODUCTION === '1' ? 'https' : 'http'}://localhost:4289`;
 export const issuer = 'https://localhost:4290';
 export const atelier = '/projects/pilot-atelier';
 export const collection = '/projects/pilot-collectie';
