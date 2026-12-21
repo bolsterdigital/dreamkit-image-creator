@@ -1,5 +1,4 @@
 **Rol:** stuur
-Wacht op: DINF-19 (`dreamkit-infra--from--dreamkit-image-creator--2026-12-21--3.md`), vrij bij outcome delivered.
 
 # Uitwerksessie item 5, beschermde TLS- en toegangsproef, tier workhorse
 

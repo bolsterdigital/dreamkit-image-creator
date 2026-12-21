@@ -4,13 +4,13 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen claims.
+- item 5: mbp, 2026-12-21, beschermde TLS- en toegangsproef.
 
 ## Open werk
 
-### 5. De beschermde productievoorproef wacht op DNS en TLS [workhorse]
+### 5. De beschermde productievoorproef wacht op TLS en toegangsacceptatie [workhorse]
 
-Wacht op: DINF-19 (`dreamkit-infra--from--dreamkit-image-creator--2026-12-21--3.md`). De [herhaalde beschermde productievoorproef](../reports/item-5-productievoorproef-2026-12-21.md#hervatting-en-tweede-anonieme-buitenproef) is geslaagd. Gebruik probe `148e86d` met runtime `bbd5a45`. App en DB healthy, alle elf productiechallenges en twintig negatieve routes bevestigd. DNS-publicatie gevraagd. [Portal is voorbereid](../reference/production-app.md#portal-dkp-57--dki-35). Gebruiksmeting staat standaard uit.
+DINF-19 geleverd, DNS geplaatst. De [herhaalde beschermde productievoorproef](../reports/item-5-productievoorproef-2026-12-21.md#hervatting-en-tweede-anonieme-buitenproef) is geslaagd. Gebruik probe `148e86d` met runtime `bbd5a45`. App en DB healthy, alle elf productiechallenges en twintig negatieve routes bevestigd. DNS-publicatie gevraagd. [Portal is voorbereid](../reference/production-app.md#portal-dkp-57--dki-35). Gebruiksmeting staat standaard uit.
 
 **Goed gedaan:** volg het [draaiboek](../reference/production-app.md) met `livegang`. Controleer na DINF-19 geldige TLS en herhaal de volledige beschermde probe. Toets Auth, Portal, echte PNG en Plausible. Controleer BA-174 voor de eerste back-up en meldingsproeven. Vereis herstel, DINF-13 en Jaaps akkoord vóór vrijgave.
 
