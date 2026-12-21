@@ -2,6 +2,8 @@
 
 ## Open signalen
 
+- [ESCAPE] De negatieve routeringsproef uit PR #26 wees het echte generieke 503-antwoord van Traefik af. De regressietest in `tests/production.test.ts` controleert nu de gemeten tekst inclusief LF, status en appheaders in beide fasen (PR #27).
+
 - [UNPLANNED] PR #24 (CI-optimalisatie) op rechtstreeks verzoek van Jaap gemerged buiten het TODO-bord. Geen restwerk.
 
 ## Laatste diepe audit
@@ -107,3 +109,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-21 - Merge-housekeeping PR #26 (item 29)
 
 [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26) geregistreerd. Item 29 gesloten en claim vrij. Item 5 wacht op DKP-57, item 9 op DKD-46. Repo-root schoon. Van vier naar vijf merges sinds de audit, één bestaand signaal en geen conflict. Onder de auditdrempel.
+
+### 2026-12-21 - Merge-housekeeping PR #27 (DKI-36)
+
+[PR #27](https://github.com/bolsterdigital/dreamkit-image-creator/pull/27) geregistreerd. DKI-36 gesloten en claim vrij. Item 5 hervat de voorproef, item 9 wacht op DKD-46. Repo-root schoon. Van vijf naar zes merges en van één naar twee open signalen sinds de audit, geen conflict. Onder de auditdrempel.

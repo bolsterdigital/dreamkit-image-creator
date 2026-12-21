@@ -1,6 +1,6 @@
 # Beeldmaker naar productie
 
-Status 21 december 2026: [eerste beschermde toepassing](../reports/item-5-productievoorproef-2026-12-21.md). Productieapp is gebouwd, database gevuld en geverifieerd; de app is gestopt na een negatieve routeringscontrole (DKI-36). DNS, acceptatie en vrijgave volgen na onafhankelijk beoordeeld herstel. Dit is het uitvoeringsdraaiboek voor de eerste productiedienst. Staging draait besloten; [de laatste geslaagde proef](../plans/done/item-17-huisstijl.md) en [stagingdraaiboek](staging-app.md) blijven het referentiepunt voor herhaling.
+Status 21 december 2026: [eerste beschermde toepassing](../reports/item-5-productievoorproef-2026-12-21.md). Productieapp is gebouwd, database gevuld en geverifieerd; de app is gestopt na een negatieve routeringscontrole (DKI-36). De [herstelde probe en bestaande runtime](../reports/item-5-productievoorproef-2026-12-21.md#controle-na-pr-27) zijn onafhankelijk beoordeeld. Hervat alleen de beschermde app en herhaal de anonieme proef vóór DNS. Sla de eerste initialisatie en kopie over. Dit is het uitvoeringsdraaiboek voor de eerste productiedienst. Staging draait besloten; [de laatste geslaagde proef](../plans/done/item-17-huisstijl.md) en [stagingdraaiboek](staging-app.md) blijven het referentiepunt voor herhaling.
 
 ## 1. Doel en uitgangspunten
 

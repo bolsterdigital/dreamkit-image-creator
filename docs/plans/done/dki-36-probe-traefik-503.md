@@ -14,6 +14,8 @@ Alle elf bedoelde HTTPS-routes op de echte productieproxy gaven bij de anonieme 
 
 ## Klaar als
 
-- [ ] Gerichte tests en volledige lokale verificatie groen. CI op PR-head groen.
-- [ ] Onafhankelijke flagship-review van de actuele SHA, inclusief tegenproef op de headers en vervuilde 503, gevolgd door merge van precies de beoordeelde SHA.
-- [ ] Handoff draagt item 5 over naar de release-sessie met herhaalrecept van de anonieme IP/SNI-proef. DNS-publicatie pas na die geslaagde proef. Productieapp blijft tot dan gestopt.
+- [x] Gerichte tests en volledige lokale verificatie groen. CI op PR-head groen.
+- [x] Onafhankelijke flagship-review van de actuele SHA, inclusief tegenproef op de headers en vervuilde 503, gevolgd door merge van precies de beoordeelde SHA.
+- [x] Handoff draagt item 5 over naar de release-sessie met herhaalrecept van de anonieme IP/SNI-proef. DNS-publicatie pas na die geslaagde proef. Productieapp blijft tot dan gestopt.
+
+[Onafhankelijke review en runtimecontrole](https://github.com/bolsterdigital/dreamkit-image-creator/pull/27#pullrequestreview-6444971904) op `148e86da5acf4d2845b75b4b92c848e8870ac837`, [CI](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50850883333) groen. Gemerged op `670bff8`. De beschermde proef met draaiende app blijft bij item 5.

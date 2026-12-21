@@ -1,6 +1,6 @@
 # Item 5 - beschermde productievoorproef, 21 december 2026
 
-**Stand 16:46 UTC:** database en projectkopie geslaagd. Productieapp gestopt wegens een te strikte negatieve routeringscontrole in de probe. Database en herstelpunten blijven behouden. DNS voor `beeldmaker.dreamkit.eu` geeft autoritatief NXDOMAIN; Portal staat op staging en staging-app en -db zijn gezond. Gebruik [DKI-36](../plans/briefs/dki-36-probe-traefik-503.md) voor de herstelwijziging.
+**Stand 16:46 UTC:** database en projectkopie geslaagd. Productieapp gestopt wegens een te strikte negatieve routeringscontrole in de probe. Database en herstelpunten blijven behouden. DNS voor `beeldmaker.dreamkit.eu` geeft autoritatief NXDOMAIN; Portal staat op staging en staging-app en -db zijn gezond. Gebruik [DKI-36](../plans/done/dki-36-probe-traefik-503.md) voor de herstelwijziging.
 
 ## Bron en effectieve toepassing
 
@@ -51,7 +51,13 @@ Alleen dreamkit in productie. Tijdelijke bron-, kopiecontainer en bronnetwerk ve
 
 Beide autoritatieve servers NXDOMAIN voor A/AAAA/CNAME; staging HTTPS 401, app en DB healthy. Geen DNS-verzoek aan Infra gedaan. De proxytekst is een generieke weigering, maar de exacte probe wijst die af. Herstelvoorstel DKI-36 accepteert alleen de feitelijk gemeten 503-tekst binnen de bestaande negatieve-routeringscontrole. Controleer de tegenproeven en laat de SHA onafhankelijk beoordelen. Geen wijziging aan gedeelde proxy of toegangsgrens. Hervat daarna met bestaande database, controleer eerst versie/cache/ruimte en effectieve Raw Compose, voer de volledige anonieme probe uit vóór DNS. Echte TLS en login pas na publicatie.
 
+## Controle na PR #27
+
+[Review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/27#pullrequestreview-6444971904) en [CI](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50850883333) van probe `148e86da5acf4d2845b75b4b92c848e8870ac837`, gemerged op `670bff8`. Met gestopte app kwamen alle twintig negatieve antwoorden overeen met de meting van 16:46 UTC. De nieuwe probe accepteerde ze. De acht afwijkende HTTPS-aanvragen gaven exact 503 en `no available server\n`, alle twaalf HTTP-aanvragen de generieke 404. Geen van de drie appheaders aanwezig. De controles op de bedoelde HTTPS-host met draaiende app moeten nog worden herhaald.
+
+De productiecontainer was gestopt met exitcode 0 en verwees naar de hierboven geregistreerde image en `APP_GIT_SHA=bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad`. DB healthy. Tussen runtime en probe verschillen alleen documentatie, beheerprobe en test. De Docker-bouwfase kopieert de werkboom. De Vite-app importeert de beheerprobe niet en de runtime kopieert alleen seed, migrate en copy-project uit scripts. Alle 97 vergeleken bron- en configuratiebestanden op de host kwamen overeen. De effectieve Compose was na weglaten van `coolify.applicationUuid`, `coolify.managed` en `coolify.type` per service gelijk aan de beschermde definitie. Hergebruik de bestaande image en geef de **runtime-SHA** mee aan de nieuwe probe.
+
 ## Nog open
 
-- DKI-36, onafhankelijke review, hernieuwde beschermde probe en bewijs voor DNS-publicatie, daarna volledige TLS-probe.
+- Hernieuwde beschermde probe en bewijs voor DNS-publicatie, daarna volledige TLS-probe.
 - A/B/C, intrekkingen, Portal-kandidaatregister, echte PNG en mails, Plausible-ontvangst op site 27, eerste off-host backup en herstel, DINF-13 en daadwerkelijke meldingsproeven. Jaaps akkoord, vrijgaveprobe, Portal-activering en monitor pas daarna.
