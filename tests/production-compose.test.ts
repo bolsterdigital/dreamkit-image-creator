@@ -77,7 +77,15 @@ test('production Compose registers only the delivered project and origin, withou
 
 test('production resources and runtime credentials are distinct from staging and migration', () => {
   const production = config('production');
-  const staging = config('staging');
+  const staging = config('staging', { IMAGE_CREATOR_OIDC_CLIENT_SECRET: 'synthetic-staging-oidc' });
+  assert.equal(
+    staging.services.app.environment.IMAGE_CREATOR_OIDC_CLIENT_SECRET,
+    'synthetic-staging-oidc',
+  );
+  assert.notEqual(
+    staging.services.app.environment.IMAGE_CREATOR_OIDC_CLIENT_ID,
+    production.services.app.environment.IMAGE_CREATOR_OIDC_CLIENT_ID,
+  );
   const { app, db } = production.services;
   assert.deepEqual(Object.keys(app.networks).sort(), ['db', 'proxy']);
   assert.deepEqual(Object.keys(db.networks), ['db']);
@@ -117,6 +125,7 @@ test('production resources and runtime credentials are distinct from staging and
     synthetic.IMAGE_CREATOR_DB_OWNER_PASSWORD,
     synthetic.IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD,
     synthetic.IMAGE_CREATOR_DB_PASSWORD,
+    'synthetic-staging-oidc',
   ])
     assert.ok(!JSON.stringify(app).includes(password));
   assert.ok(!JSON.stringify(db).includes(synthetic.IMAGE_CREATOR_DB_RUNTIME_PASSWORD));
