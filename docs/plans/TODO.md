@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 29 - op mbp - `item-29-productiecompose` - klaar als: productie-Compose en probe klaar voor onafhankelijke flagship-review.
+- Item 29 - op mbp - `item-29-productiecompose` - [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26), wacht op onafhankelijke flagship-review.
 
 ## Open werk
 
@@ -30,7 +30,7 @@ Wacht op: DKD-46. Docs heeft de [27 beelden en schermnamen](../reports/dki-9-han
 
 **Wat is er aan de hand:** twee proefprojecten en Dreamkit staan achter een extra wachtwoord. De [hostproef](../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026) en loginproef zijn geslaagd. DINF-12 en BA-163 zijn geleverd: productieadres, Plausible-site, routerinventaris en back-up-/herstelrecept staan in het draaiboek. DKA-111 is geleverd. DKI-32 en DKI-33 bevatten de bevestigde waarden, DKI-34 de preflight op 67% schijfgebruik (11,92 GiB vrij). De ontvangst- en echte buildproef ontbreken. Meting staat standaard uit.
 
-**Goed gedaan:** volg het [productiedraaiboek](../reference/production-app.md) met de skill `livegang`. Wacht op item 29 en DKP-57 (Portal-ingang). Volg de capaciteitsproef BA-164/DKI-34 (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`) met herhaalde preflight en metingen voor, tijdens en na productiebuild/runtime en de eerste backup, meld bytes/piek en restblokkade of geslaagd terug aan Bolster en DINF-13 (onafhankelijke backupbewaking vóór vrijgave). Dreamkit start met Postgres en de bestaande off-host back-ups. Vóór vrijgave volgen de productieproef, restore, notificaties en Jaaps akkoord.
+**Goed gedaan:** volg het [productiedraaiboek](../reference/production-app.md) met de skill `livegang`. Wacht op item 29 en DKP-57 (Portal-ingang). Volg de capaciteitsproef BA-164/DKI-34 (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`) met herhaalde preflight en metingen voor, tijdens en na productiebuild/runtime en de eerste backup, meld bytes/piek en restblokkade of geslaagd terug aan Bolster. Controleer ook DINF-13 (onafhankelijke backupbewaking vóór vrijgave). Dreamkit start met Postgres en de bestaande off-host back-ups. Vóór vrijgave volgen de productieproef, restore, notificaties en Jaaps akkoord.
 
 **Klaar als:** het draaiboek is uitgevoerd, de probe groen is op productie, een echte redacteur vanuit Portal zich daar heeft aangemeld en een beeld heeft gedownload, de meting zichtbaar is en de eerste back-upcyclus is bevestigd. Voor DKI-34 zijn schijf/RAM/swap, draaiende services en ruimte voor een vorige release vóór, tijdens en na de build en eerstvolgende backup gemeten en aan BA-164 teruggegeven, inclusief eventuele restblokkade.
 

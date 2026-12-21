@@ -1,21 +1,21 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Bouw item 29, productie-Compose en probe, tier flagship-review
+# Review-en-merge PR #26, tier flagship-review
 
 ## Stand bij vertrek
 
-21 december 2026. De databasegrens (item 28, `a85d2b9`) en de [gebruiksmeting](https://github.com/bolsterdigital/dreamkit-image-creator/pull/23) (item 30, `8f4d132`) zijn onafhankelijk beoordeeld en gemerged. Geen uitrol. De meting blijft standaard uit. DINF-12 (adres, Plausible en monitoring) en BA-163 (host en back-ups) zijn geleverd met bewijs; beide terugmeldingen zijn verwerkt in het productiedraaiboek. DKA-111 is nu startbaar in dreamkit-auth.
+21 december 2026. [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26) voor item 29 heeft head `b7db74c063f5516686fdae440029f80e07556e36`, branch `item-29-productiecompose`. DKA-111 geleverd. De terugmeldingen DKI-32 en DKI-33 zijn met bewijs gesloten en de preflight DKI-34 is geadopteerd op item 5. Productie-Compose en probe zijn lokaal geverifieerd, inclusief beide daadwerkelijke Compose-stacks tegelijk (vier healthy containers, afzonderlijke netwerken/volumes/clients, SHA exact), 92/92 tests, twee productie-originbrowserproeven, 68 stagingbrowserproeven en zes analyticsproeven. Geen hostwijziging of uitrol.
 
 ## Opdracht
 
-1. Controleer het leveringsbewijs van DKA-111 met de exacte publieke productieclient, het project, de organisatie, de rollen en de verwijzing naar het runtimegeheim. Gebruik geen stagingwaarden. Lees de [bouwbrief](briefs/item-29-productiecompose.md), het [productiedraaiboek](../reference/production-app.md) en de [TODO](TODO.md). Claim item 29 op een eigen branch.
-2. Bouw en verifieer de afzonderlijke productie-Compose en probe volgens de brief. Volg het databasecontract en neem de runtimevlag voor de gebruiksmeting op, standaard uit. Houd staging intact. De hostinrichting, werkelijke ontvangstproef en uitrol blijven bij item 5.
-3. Open één PR met het bewijs per acceptatiecriterium. Laat de claim staan voor onafhankelijke flagship-review en merge van de beoordeelde SHA.
-4. Controleer de briefings en wachtregels, overschrijf deze handoff met de onafhankelijke review-en-merge-opdracht en behoud alle open punten in het doorgeefblok.
+1. Review onafhankelijk op het flagship de huidige head van PR #26. Lees de [bouwbrief](briefs/item-29-productiecompose.md), het [productiedraaiboek](../reference/production-app.md), het [databasecontract](../reference/production-database.md), de PR-body en het leveringsbewijs van DKA-111. Controleer expliciet productie- versus stagingregistratie, fail-closed proxyfase, scheiding van netwerken/volumes en bootstrap-/runtime-/migratorgeheimen (ook buildtime en previews), kapotte/lege waarden en de eerste-startvolgorde. Inspecteer de probe op alle acceptatiecriteria, inclusief negatieve routing, data/POST, versie en OIDC-redirect zonder querylogging.
+2. Verifieer `npm run verify`, de nieuwe productie-originbrowserproef (`E2E_DB_RUNTIME=1 E2E_PRODUCTION=1 npx playwright test`) en de bestaande staging/analyticsbewijzen. Herhaal zo nodig de lokale Compose-proef met afzonderlijke synthetische waarden. Beoordeel de CI-uitbreiding met de skill `ci-inrichting` en lees de groene verplichte repo-checks voor de huidige PR-head terug. Controleer dat staging-Compose en stagingprobe identiek zijn aan main. Geen productie- of staginguitrol.
+3. Leg het reviewoordeel met de beoordeelde SHA in de PR vast. Bij akkoord en groene checks merge uitsluitend de beoordeelde SHA en doe `merge-housekeeping`: sluit item 29, claim vrij, productie nog bij item 5, briefings checken. Bij bevindingen geef een herstelhandoff voor dezelfde PR.
+4. Check het doorgeefblok en overschrijf deze handoff met de eerstvolgende startbare opdracht, behoud alle wachtende punten. Indien DKP-57 geleverd is en item 29 gemerged, wordt item 5 de volgende productie-uitvoeringssessie (workhorse, `livegang`). Item 9 blijft afhankelijk van DKD-46. Laat DKI-34 (capaciteitsmeting) open voor de daadwerkelijke productiebuild en eerste backup.
 
 ## Doorgeefblok
 
-- **Item 5, uitvoering productie-uitrol. Wacht op: DKA-111, DKP-57** en item 29. Stuur, tier `workhorse`. [Productiedraaiboek](../reference/production-app.md), na voorbereiding inclusief BA-164 (Bolster-capaciteit vóór daadwerkelijke productiebuild), beschermde voorproef met Plausible-ontvangst op de juiste site, goedgekeurde SHA, back-up/restore, geleverde DINF-13 en akkoord voor vrijgave. Stuur bij het beschermde hostmoment Infra het verzoek om DNS-publicatie, bij vrijgavesein Infra de monitoractivatie en Portal de activering; laat de betrokken eigenaren hun onderdeel uitvoeren.
+- **Item 5, uitvoering productie-uitrol. Wacht op: DKP-57** en merge item 29. Stuur, tier `workhorse`. [Productiedraaiboek](../reference/production-app.md), na herhaalde capaciteitsmeting BA-164 (DKI-34 geadopteerd, preflight 67%, echte build-/runtime-/backupmeting terugmelden), beschermde voorproef met Plausible-ontvangst op de juiste site, goedgekeurde SHA, back-up/restore, geleverde DINF-13 en akkoord voor vrijgave. Stuur bij het beschermde hostmoment Infra het verzoek om DNS-publicatie, bij vrijgavesein Infra de monitoractivatie en Portal de activering; laat de betrokken eigenaren hun onderdeel uitvoeren.
 - **Item 9, link in de editor. Wacht op: DKD-46** (`dreamkit-docs--from--dreamkit-image-creator--2026-12-17.md`, vrij bij `outcome: delivered`). De briefing is geadopteerd, op 21 december nog niet geleverd. Zodra Docs de pagina meldt, zie [TODO](TODO.md). Uitvoer, tier `workhorse`.
 
 ### Beheer van de host
