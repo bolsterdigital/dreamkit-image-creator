@@ -4,17 +4,9 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 27, mbp, sinds 2026-12-21. [PR #21](https://github.com/bolsterdigital/dreamkit-image-creator/pull/21) is onafhankelijk gereviewd en gemerged (`a05f171`). [Lokale proef](../reports/item-27/acceptatie.md#onafhankelijke-review-en-lokale-proef-met-de-echte-huisstijl-21-december) met Dreamkit revisie 1 geslaagd. Publicatie wacht op npm-aanmelding, staginguitrol op Touch-ID.
+Geen actieve claims.
 
 ## Open werk
-
-### 27. De regels van een grote titel staan te ver uit elkaar [workhorse]
-
-**Wat is er aan de hand:** Jaap zag in de eerste echte Dreamkit-voorbeeldkaart op staging te veel wit tussen de regels van een grote titel. De nieuwe renderer met compactere regelafstand is gemerged. Publicatie en stagingproef volgen nog.
-
-**Goed gedaan:** volg de [bouwbrief](briefs/item-27-titelregelafstand.md), vergelijk de echte uitvoer met een kleinere regelafstand en toets de lettertypen, lange teksten en kaartformaten. De algemene ontwerpregel staat in `ui-action-layout`.
-
-**Klaar als:** de gereviewde beelden laten compacte, leesbare meerregelige titels zien; preview en PNG blijven gelijk en dezelfde pakketrenderer is op staging en voor Mycel beschikbaar.
 
 ### 28. De app heeft nog te ruime databaserechten [flagship-review]
 
@@ -54,7 +46,7 @@ Wacht op: DKD-46. Docs heeft de [27 beelden en schermnamen](../reports/dki-9-han
 
 **Wat is er aan de hand:** twee proefprojecten en Dreamkit staan achter een extra wachtwoord. De [hostproef](../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026) en loginproef zijn geslaagd. Productieadres, productieclient en gebruiksmeting ontbreken.
 
-**Goed gedaan:** volg het [productiedraaiboek](../reference/production-app.md) met de skill `livegang`. Wacht op items 27, 28, 29 en 30 en de voorbereidingsbriefings DINF-12 (DNS en Plausible), BA-163 (Coolify en backups), DKA-111 (productieclient) en DKP-57 (Portal-ingang). Eerste productieproject is Dreamkit; de catalogus blijft in Postgres met de bestaande off-host back-upketen. Vóór vrijgave volgen de productieproef, restore, notificaties en Jaaps akkoord.
+**Goed gedaan:** volg het [productiedraaiboek](../reference/production-app.md) met de skill `livegang`. Wacht op items 28, 29 en 30 en de voorbereidingsbriefings DINF-12 (DNS en Plausible), BA-163 (Coolify en backups), DKA-111 (productieclient) en DKP-57 (Portal-ingang). Eerste productieproject is Dreamkit; de catalogus blijft in Postgres met de bestaande off-host back-upketen. Vóór vrijgave volgen de productieproef, restore, notificaties en Jaaps akkoord.
 
 **Klaar als:** het draaiboek is uitgevoerd, de probe groen is op productie, een echte redacteur vanuit Portal zich daar heeft aangemeld en een beeld heeft gedownload, de meting zichtbaar is en de eerste back-upcyclus is bevestigd.
 
@@ -69,6 +61,8 @@ Bij de eerste vraag of bij de opslagkeuze van item 5. De migratie wijzigt de ver
 **Klaar als:** tests voor logo’s en lettertypen verwijdering toestaan bij ongebruikte bestanden en weigeren bij verwijzingen in concepten of revisies en bij toegang vanuit een ander project. Een aparte test wijst het onleesbare lettertype aan.
 
 ## Recently done
+
+- 2026-12-21, item 27. Compactere titelregelafstand [op besloten staging beproefd](../reports/item-27/acceptatie.md), 0.1.1 openbaar gepubliceerd en schone installatie geverifieerd. Mycel heeft MY-370.
 
 - 2026-12-21, item 17 en DKI-26. Jaap bevestigde de eerste gepubliceerde [Dreamkit-huisstijl in de editor](done/item-17-huisstijl.md#eerste-echte-huisstijl-op-21-december-2026). Beheerhandleiding overgedragen via DKD-48.
 

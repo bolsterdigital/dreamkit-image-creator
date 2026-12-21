@@ -1,6 +1,6 @@
 # Item 27 · Regelafstand op de kaart
 
-21 december 2026, uitvoersessie. [Bouwbrief](../../plans/briefs/item-27-titelregelafstand.md). De PNG's hieronder komen rechtstreeks uit `packages/image-editor/src/card.ts`, met de echte WOFF2-bestanden uit Fontsource in Chromium. Voor gebruikt de renderer uit `72ef990`, na de gewijzigde renderer. Beide gebruiken dezelfde fictieve kleuren, teksten en synthetische foto en logo. Open de PNG's op 100% (1080 px breed).
+21 december 2026, uitvoersessie. [Bouwbrief](../../plans/done/item-27-titelregelafstand.md). De PNG's hieronder komen rechtstreeks uit `packages/image-editor/src/card.ts`, met de echte WOFF2-bestanden uit Fontsource in Chromium. Voor gebruikt de renderer uit `72ef990`, na de gewijzigde renderer. Beide gebruiken dezelfde fictieve kleuren, teksten en synthetische foto en logo. Open de PNG's op 100% (1080 px breed).
 
 ## Keuze
 
@@ -56,7 +56,25 @@ Met een alleen-lezen query op besloten staging is de gepubliceerde revisie 1 van
 
 Op de tekstkaart nam de regelafstand af van 161 naar 141 px. Deze PNG's komen uit de lokale editor met de gepubliceerde huisstijl en een synthetische foto. De proef van de werkelijke stagingingang volgt na uitrol. De stagingcatalogus is uitsluitend gelezen.
 
-### Vrijgave in voorbereiding
+### Nulmeting bij de eerdere vrijgavepoging, 21 december
 
 - Tarball opnieuw gemaakt uit `git archive` van `a05f171fa88ecf2d194f42210138e6722dde97cc`. Alle 15 bestanden vergeleken met Git, integriteit `sha512-B870iwkmGowBuKm6OhApvuXTyM1WNzZqfBvfyv4g6nweCLGkZAt4jAk2wXZ7Bjx/Mtdz+vMIXUH7BCpnvgXqug==`. Lokaal in `.scratch/review-21-publish/`. Registry toont nog 0.1.0; `npm whoami` geeft E401 en de nieuwe interactieve login wacht op Jaap. Publicatie en de briefing aan Mycel volgen nadat de account toegang geeft.
 - Staging staat gezond op `3e83089e96e6e7020cd2e292e352d136df871f18`, probe op alle zeven routes groen. Back-up van 10:06:17 UTC in `~/.local/state/dki-3-staging/image-creator-20261221T100617Z.dump`, modus 0600, 15.016 bytes, `pg_restore --list` las zeven tabeldata-items. Voor de volgende poging opnieuw een dump maken. Alleen-lezen nulmeting van data, runtime-env (zonder app-SHA) en volume in `.scratch/review-21-stage-before.txt`. Coolify SHA wijziging strandde op twee verlopen Touch-ID-pogingen, de oude SHA is teruggelezen. Uitrol en echte browserproef wachten.
+
+### Besloten stagingproef, 21 december 2026
+
+Coolify-uitrol `dnixtvmormreahzzmvvq4upy` vanuit `a05f171fa88ecf2d194f42210138e6722dde97cc`. De applicatie-, pakket- en deploymentbron komen overeen met de onafhankelijk gereviewde SHA. Vóór de uitrol is een nieuwe dump gemaakt om 10:51:21 UTC (0600, 15.016 bytes, zeven tabeldata-items met `pg_restore --list`). Alleen de commit-SHA in Coolify is gewijzigd; de host-Compose komt op drie Coolify-labels per dienst na overeen met de repo. App en database zijn gezond, er zijn geen hostpoorten, het bestaande databasevolume en de netwerktopologie zijn gecontroleerd. De hashes van de runtime-env (app-SHA genormaliseerd) en de dump van de catalogusdata zijn gelijk aan de nulmeting. Beide migraties zijn actueel en de profielrevisies staan op Dreamkit 1, Proefatelier 2 en Proefcollectie 3. Na de korte 503 tijdens de start is de probe op alle zeven routes groen, inclusief de Basic-weigering en exacte `/health`-versie.
+
+Jaap heeft zich aangemeld met zijn permanente Dreamkit ID-toekenning in een apart Chromium-testvenster op de besloten stagingapp. Dezelfde synthetische titel, bijtekst en effen foto als bij de lokale proef zijn vanuit Beeld maken ingevuld. De downloads kwamen byte voor byte overeen met de respectievelijke canvaspreview, zijn op exportgrootte gecontroleerd en tonen dezelfde inktmetingen als lokaal. De huisstijl is alleen gelezen. De browsercontext is na de proef gesloten.
+
+| Stagingexport                                                  | Afmetingen  | Titelregels | Titelgrootte (px) | Regelafstand (px) | Kleinste vrije regelruimte (px) | Ruimte titel-bijschrift (px) |
+| -------------------------------------------------------------- | ----------- | ----------: | ----------------: | ----------------: | ------------------------------: | ---------------------------: |
+| [Tekstkaart](dreamkit-rev1-staging-tekstkaart.png)             | 1080 × 1080 |           3 |               134 |               141 |                            11,3 |                         69,0 |
+| [Vierkante fotokaart](dreamkit-rev1-staging-foto-vierkant.png) | 1080 × 1080 |           2 |                88 |                91 |                            10,3 |                         46,5 |
+| [Staande fotokaart](dreamkit-rev1-staging-foto-staand.png)     | 1080 × 1350 |           2 |                96 |                99 |                            11,0 |                         47,9 |
+
+Alle drie uitsneden en marges kloppen, de accenten en staartletters zijn vrij en het bijschrift is leesbaar. De achtergrondpixel komt overeen met de gepubliceerde huisstijl. Na de browserproef is de hash van de catalogusdata opnieuw gelijk aan de nulmeting. Het pakketmanifest in de draaiende appcontainer meldt 0.1.1.
+
+### Openbare pakketpublicatie, 21 december 2026
+
+Met de bestaande npm-account `jaapstronks` is `dreamkit-image-editor@0.1.1` na afzonderlijke interactieve publicatiebevestiging openbaar gepubliceerd. De registry levert [de versie](https://www.npmjs.com/package/dreamkit-image-editor/v/0.1.1), MIT-licentie en tarball `https://registry.npmjs.org/dreamkit-image-editor/-/dreamkit-image-editor-0.1.1.tgz` met integriteit `sha512-B870iwkmGowBuKm6OhApvuXTyM1WNzZqfBvfyv4g6nweCLGkZAt4jAk2wXZ7Bjx/Mtdz+vMIXUH7BCpnvgXqug==`. Na de verwerking bleef een eerdere 404 nog tijdelijk in de CDN-cache staan. De publieke tarball is byte voor byte gelijk aan het geïnspecteerde archief uit de gemergede Git-bron. Een schone openbare installatie van de exacte pakketnaam en versie met lege gebruikers- en globale npm-configuratie, eigen cache en zonder auth-tokenvariabelen is geslaagd; de lockfile geeft de verwachte versie, openbare URL en integriteit. Alle 15 geïnstalleerde bestanden zijn opnieuw vergeleken met Git, volledig gelijk. MY-370 bevat de vrijgavegegevens en het beeldbewijs aanvullend op MY-369 en MY-367.

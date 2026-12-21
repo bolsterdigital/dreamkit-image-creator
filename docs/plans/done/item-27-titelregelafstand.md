@@ -1,6 +1,6 @@
 # Item 27 · Compactere regelafstand voor grote titels
 
-Status: uitvoeringsklaar, 2026-12-21. [TODO](../TODO.md#27-de-regels-van-een-grote-titel-staan-te-ver-uit-elkaar-workhorse). Tier `workhorse`. Vóór de eerste productie-uitrol.
+Status: afgerond, 2026-12-21. [Acceptatiebewijs](../../reports/item-27/acceptatie.md). Tier `workhorse`. Vóór de eerste productie-uitrol.
 
 ## Doel
 
@@ -15,6 +15,6 @@ Jaap zag het eerste echte Dreamkit-voorbeeld op staging en vond de regelafstand 
 
 ## Acceptatie
 
-- [ ] De voor/na-beelden tonen bij meerdere titelregels meer optische samenhang; alle letters blijven vrij en passen in de bedoelde tekstzone. Bijschriften blijven leesbaar.
-- [ ] Tekstkaart, vierkante en staande fotokaart, logo en lange teksten zijn beproefd; preview en gedownloade PNG komen overeen. `npm run verify`, relevante browserproeven en `npm run test:package` slagen.
-- [ ] De PR legt het visuele bewijs en de gekozen regelafstand vast. De stagingproef en patchpublicatie zijn na review gepland en uitgevoerd, met bevestiging van versie en overdracht aan Mycel.
+- [x] De voor/na-beelden tonen bij meerdere titelregels meer optische samenhang; alle letters blijven vrij en passen in de bedoelde tekstzone. Bijschriften blijven leesbaar.
+- [x] Tekstkaart, vierkante en staande fotokaart, logo en lange teksten zijn beproefd; preview en gedownloade PNG komen overeen. `npm run verify`, relevante browserproeven en `npm run test:package` slagen.
+- [x] De PR legt het visuele bewijs en de gekozen regelafstand vast. De stagingproef en patchpublicatie zijn na review gepland en uitgevoerd, met bevestiging van versie en overdracht aan Mycel.
