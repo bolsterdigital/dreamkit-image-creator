@@ -85,3 +85,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-20 - Merge-housekeeping PR #20 (item 17)
 
 [PR #20](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20) geregistreerd. Item 17 blijft open voor de eerste echte huisstijl en de Docs-briefing. Geen nieuw signaal of conflict. Tien merges sinds de audit, tegen negen na #19. Daarmee is de auditdrempel bereikt bij twee open signalen.
+
+### 2026-12-21 - Merge-housekeeping PR #21 (item 27)
+
+[PR #21](https://github.com/bolsterdigital/dreamkit-image-creator/pull/21) geregistreerd. Item 27 blijft geclaimd voor openbare publicatie en staginguitrol/proef. Geen nieuw signaal of conflict. Eerste merge na de audit van 21 december; onder de auditdrempel. Repo-root schoon.

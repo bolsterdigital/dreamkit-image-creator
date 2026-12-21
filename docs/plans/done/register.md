@@ -27,3 +27,5 @@
 - 2026-12-19 #DKI-24: bestaande npm-account `jaapstronks` aangemeld en publicatieverificatie geslaagd.
 - 2026-12-20 Item 17 [Stagingproef](item-17-huisstijl.md) op `e4d2dd7` geslaagd met twee proefprojecten. [PR #20](https://github.com/bolsterdigital/dreamkit-image-creator/pull/20) gemerged als `f3fe474`, [uitrol](../../reference/staging-app.md) van `3e83089` met Dreamkit. Eerste publicatie en editorcontrole blijven open bij DKI-26.
 - 2026-12-21, item 17 en DKI-26. Jaap bevestigde de eerste gepubliceerde [Dreamkit-huisstijl in de editor](item-17-huisstijl.md#eerste-echte-huisstijl-op-21-december-2026). Beheerhandleiding overgedragen via DKD-48.
+
+- 2026-12-21 Item 27, [PR #21](https://github.com/bolsterdigital/dreamkit-image-creator/pull/21) · `a05f171`. Onafhankelijke review en lokale editorproef met Dreamkit revisie 1 geslaagd. Item blijft open voor npm-publicatie en uitrol/proef op besloten staging.

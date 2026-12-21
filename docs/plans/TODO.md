@@ -4,13 +4,13 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 27, mbp, sinds 2026-12-21. [PR #21](https://github.com/bolsterdigital/dreamkit-image-creator/pull/21) wacht op onafhankelijke workhorse-review, daarna patchpublicatie en besloten stagingproef.
+- Item 27, mbp, sinds 2026-12-21. [PR #21](https://github.com/bolsterdigital/dreamkit-image-creator/pull/21) is onafhankelijk gereviewd en gemerged (`a05f171`). [Lokale proef](../reports/item-27/acceptatie.md#onafhankelijke-review-en-lokale-proef-met-de-echte-huisstijl-21-december) met Dreamkit revisie 1 geslaagd. Publicatie wacht op npm-aanmelding, staginguitrol op Touch-ID.
 
 ## Open werk
 
 ### 27. De regels van een grote titel staan te ver uit elkaar [workhorse]
 
-**Wat is er aan de hand:** Jaap zag in de eerste echte Dreamkit-voorbeeldkaart op staging te veel wit tussen de regels van een grote titel. De canvasrenderer gebruikt dezelfde regelafstand voor titel en bijschrift.
+**Wat is er aan de hand:** Jaap zag in de eerste echte Dreamkit-voorbeeldkaart op staging te veel wit tussen de regels van een grote titel. De nieuwe renderer met compactere regelafstand is gemerged. Publicatie en stagingproef volgen nog.
 
 **Goed gedaan:** volg de [bouwbrief](briefs/item-27-titelregelafstand.md), vergelijk de echte uitvoer met een kleinere regelafstand en toets de lettertypen, lange teksten en kaartformaten. De algemene ontwerpregel staat in `ui-action-layout`.
 

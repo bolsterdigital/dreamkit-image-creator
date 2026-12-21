@@ -41,3 +41,22 @@ Lokale uitkomst op de 0.1.1-versie, 21 december: `npm run verify` groen (76/76 t
 ## Na review
 
 De openbare 0.1.1-publicatie en de proef op besloten staging worden uitgevoerd vanuit de onafhankelijk goedgekeurde SHA, volgens [DKI-23](../dki-23/acceptatie.md#publicatie-19-december-2026) en het [stagingdraaiboek](../../reference/staging-app.md). De bestaande Dreamkit-huisstijl en catalogus blijven intact. Na bevestiging van versie, integriteit, stagingbeeld en preview/PNG-gelijkheid volgt de overdracht aan Mycel.
+
+## Onafhankelijke review en lokale proef met de echte huisstijl, 21 december
+
+[Akkoord op PR #21](https://github.com/bolsterdigital/dreamkit-image-creator/pull/21#issuecomment-7908546459) op `f517e3212fad807b657bf0ee81ace317a82d08e6`, squash-merge `a05f171fa88ecf2d194f42210138e6722dde97cc`. Beide CI-runs geslaagd, inclusief 67 Chromium-proeven en pakketproef. In de onafhankelijke sessie ook alle drie pakketbrowsers groen. De renderer en de deploymentbestanden zijn gelijk aan de gereviewde bron; ten opzichte van de gesloten stagingversie is alleen de pakket- en testcode veranderd.
+
+Met een alleen-lezen query op besloten staging is de gepubliceerde revisie 1 van Dreamkit opgehaald. Hiermee is de goedgekeurde productiebuild lokaal met een verse testdatabase en synthetische identiteit beproefd. De echte huisstijl gebruikt Bricolage Grotesque 700, Funnel Sans 400 en heeft geen logo. De drie downloads zijn op exportgrootte bekeken en zijn byte-identiek aan de bijbehorende canvaspreview. Alle titelregels en het bijschrift passen, ook met accenten en staartletters. De achtergrondpixel komt overeen met het gepubliceerde profiel.
+
+| Lokale export met Dreamkit revisie 1                         | Titelregels | Titelgrootte (px) | Regelafstand (px) | Kleinste vrije regelruimte (px) | Ruimte titel-bijschrift (px) |
+| ------------------------------------------------------------ | ----------: | ----------------: | ----------------: | ------------------------------: | ---------------------------: |
+| [Tekstkaart](dreamkit-rev1-local-tekstkaart.png)             |           3 |               134 |               141 |                            11,3 |                         69,0 |
+| [Vierkante fotokaart](dreamkit-rev1-local-foto-vierkant.png) |           2 |                88 |                91 |                            10,3 |                         46,5 |
+| [Staande fotokaart](dreamkit-rev1-local-foto-staand.png)     |           2 |                96 |                99 |                            11,0 |                         47,9 |
+
+Op de tekstkaart nam de regelafstand af van 161 naar 141 px. Deze PNG's komen uit de lokale editor met de gepubliceerde huisstijl en een synthetische foto. De proef van de werkelijke stagingingang volgt na uitrol. De stagingcatalogus is uitsluitend gelezen.
+
+### Vrijgave in voorbereiding
+
+- Tarball opnieuw gemaakt uit `git archive` van `a05f171fa88ecf2d194f42210138e6722dde97cc`. Alle 15 bestanden vergeleken met Git, integriteit `sha512-B870iwkmGowBuKm6OhApvuXTyM1WNzZqfBvfyv4g6nweCLGkZAt4jAk2wXZ7Bjx/Mtdz+vMIXUH7BCpnvgXqug==`. Lokaal in `.scratch/review-21-publish/`. Registry toont nog 0.1.0; `npm whoami` geeft E401 en de nieuwe interactieve login wacht op Jaap. Publicatie en de briefing aan Mycel volgen nadat de account toegang geeft.
+- Staging staat gezond op `3e83089e96e6e7020cd2e292e352d136df871f18`, probe op alle zeven routes groen. Back-up van 10:06:17 UTC in `~/.local/state/dki-3-staging/image-creator-20261221T100617Z.dump`, modus 0600, 15.016 bytes, `pg_restore --list` las zeven tabeldata-items. Voor de volgende poging opnieuw een dump maken. Alleen-lezen nulmeting van data, runtime-env (zonder app-SHA) en volume in `.scratch/review-21-stage-before.txt`. Coolify SHA wijziging strandde op twee verlopen Touch-ID-pogingen, de oude SHA is teruggelezen. Uitrol en echte browserproef wachten.
