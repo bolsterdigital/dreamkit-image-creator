@@ -81,6 +81,7 @@ test('production resources and runtime credentials are distinct from staging and
   const { app, db } = production.services;
   assert.deepEqual(Object.keys(app.networks).sort(), ['db', 'proxy']);
   assert.deepEqual(Object.keys(db.networks), ['db']);
+  assert.equal(db.labels['traefik.enable'], 'false');
   assert.equal(production.networks.db.internal, true);
   assert.equal(production.networks.proxy.external, true);
   assert.equal(production.networks.proxy.name, synthetic.IMAGE_CREATOR_PRODUCTION_UUID);
