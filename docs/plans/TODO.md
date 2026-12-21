@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen actieve claims.
+- Item 28 — op mbp — `item-28-productiedatabase` — klaar als: PR met getoetste gescheiden DB-rollen en projectkopie klaar voor onafhankelijke flagship-review.
 
 ## Open werk
 
