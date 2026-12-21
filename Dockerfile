@@ -17,9 +17,9 @@ COPY --from=build --chown=node:node /app/package.json /app/package-lock.json ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/packages/image-editor ./packages/image-editor
 COPY --from=build --chown=node:node /app/build ./build
-# The first fill of the brand catalogue runs in the container (staging-app.md § 7):
-# the seed script, the modules it imports and the fixtures. Node strips the types.
-COPY --from=build --chown=node:node /app/scripts/seed.ts ./scripts/
+# One-off catalogue seed, migration and project-copy processes use this same
+# image. Node strips the types; the scripts and the modules they import ship with it.
+COPY --from=build --chown=node:node /app/scripts/seed.ts /app/scripts/migrate.ts /app/scripts/copy-project.ts ./scripts/
 COPY --from=build --chown=node:node /app/src/lib ./src/lib
 COPY --from=build --chown=node:node /app/fixtures/brands ./fixtures/brands
 USER node

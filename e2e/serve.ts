@@ -14,7 +14,7 @@ import { createServer } from 'node:https';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { sql } from 'kysely';
-import { createFreshDatabase, fillCatalogue } from '../tests/support/db.ts';
+import { createFreshDatabase, createRuntimeLogin, fillCatalogue } from '../tests/support/db.ts';
 import {
   clientId,
   clientSecret,
@@ -36,6 +36,9 @@ const appPort = https ? Number(port) + 3 : port;
 const cmsOrigin = 'http://localhost:' + cmsPort;
 const cms = createCms(cmsOrigin, origin);
 const database = await createFreshDatabase('image_creator_e2e');
+const runtime = process.env.E2E_DB_RUNTIME
+  ? await createRuntimeLogin(database.db, database.url)
+  : undefined;
 const seed = () => fillCatalogue(database.db);
 await seed();
 
@@ -129,7 +132,8 @@ server.listen(issuerPort, 'localhost', () => {
       IMAGE_CREATOR_OIDC_CLIENT_SECRET: clientSecret,
       IMAGE_CREATOR_DESTINATIONS: JSON.stringify(cms.destinations),
       IMAGE_CREATOR_PROJECTS: projectsJson,
-      DATABASE_URL: database.url,
+      DATABASE_URL: runtime?.url ?? database.url,
+      IMAGE_CREATOR_DB_MODE: runtime ? 'runtime' : 'migrate',
       BODY_SIZE_LIMIT: '3M',
       NODE_EXTRA_CA_CERTS: cert,
     },
@@ -140,6 +144,7 @@ server.listen(issuerPort, 'localhost', () => {
   app.on('exit', async (code) => {
     rmSync(directory, { recursive: true });
     await database.drop().catch(() => {});
+    await runtime?.drop().catch(() => {});
     process.exit(code ?? 0);
   });
 });
