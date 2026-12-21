@@ -1,17 +1,17 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Bouw item 28, productiedatabase, tier flagship-review
+# Review-en-merge PR #22, tier flagship-review
 
 ## Stand bij vertrek
 
-21 december 2026. Item 27 is afgerond. [PR #21](https://github.com/bolsterdigital/dreamkit-image-creator/pull/21) gemerged als `a05f171fa88ecf2d194f42210138e6722dde97cc`, de exacte SHA draait gezond op besloten staging. De echte Dreamkit-proef en de openbare npm-publicatie 0.1.1 zijn geslaagd; [acceptatiebewijs](../reports/item-27/acceptatie.md). Mycel heeft MY-370 naast MY-369 en MY-367. Het claimbord is vrij.
+21 december 2026. Item 28 is gebouwd in [PR #22](https://github.com/bolsterdigital/dreamkit-image-creator/pull/22), head `15867d4e5520473810fb734e290dd3df40eda156`. Claimbord houdt item 28 vast. Lokale `npm run verify` (83 tests), de 67 browserproeven met beperkte runtimeverbinding, de pakketproef en Docker-image zijn groen. Een echte synthetische stagingdump is naar een aparte productieproef gekopieerd en een productiedump is in een afzonderlijke cluster hersteld met identieke vijf manifesthashes. Alle tijdelijke proefresources zijn opgeruimd. De daadwerkelijke staging- en productieomgeving zijn ongemoeid. CI draait bij vertrek. Zie [bouwbrief](briefs/item-28-productiedatabase.md), [acceptatiebewijs op de PR-branch](https://github.com/bolsterdigital/dreamkit-image-creator/blob/15867d4e5520473810fb734e290dd3df40eda156/docs/reports/item-28/acceptatie.md) en productiedatabasecontract in de PR.
 
 ## Opdracht
 
-1. Lees de [bouwbrief van item 28](briefs/item-28-productiedatabase.md), [productiedraaiboek](../reference/production-app.md) en [TODO](TODO.md). Claim item 28 op het claimbord vóór uitvoering en bouw op een feature-branch.
-2. Splits migratie- en runtime-rechten en bouw de offline projectkopieprocedure volgens de brief. Beproef alle acceptatiecriteria op synthetische databases, inclusief upgrade, foutpaden, projectgrenzen en bestaande tests. De echte overdracht van staging naar productie vindt plaats in item 5.
-3. Open één PR, tier `flagship-review`, met bewijs per acceptatiecriterium. De onafhankelijke review en merge vragen klasse flagship.
-4. Overschrijf deze handoff voor die onafhankelijke review-en-merge en behoud het doorgeefblok en open punten.
+1. Review onafhankelijk op klasse flagship, volgens `werkwijze`. Check de actuele PR-head en alle acceptatiecriteria uit item 28. Beoordeel met name de bootstrap- en schemarechten, de transacties bij een gedeeltelijke migratie/kopie, onverwachte projecten en verwijzingen, herstelprocedure en bestaande stagingcompatibiliteit. Draai gerichte tegenproeven op synthetische databases en controleer CI. Het bewijs in de PR is op bovengenoemde SHA afgelegd.
+2. Registreer het reviewoordeel en de werkelijk beoordeelde SHA in de PR. Merge bij akkoord alleen die SHA met groene verplichte checks. Bij bevindingen laat de PR open en geef de gerichte herstelopdracht door. Geen productie- of staginguitrol voor item 28.
+3. Doe bij merge `merge-housekeeping`: rond item 28 af in TODO, done-register, briefarchief, drift-log en claimbord. Behoud de twee resterende voorbereidingsbrieven en de uitrolafhankelijkheden. Item 30 kan vervolgens onafhankelijk worden gebouwd.
+4. Overschrijf deze handoff voor het eerstvolgende startbare werk, behoud het doorgeefblok en open punten. Gebruik de tier en sessieklasse van het nieuwe werk.
 
 ## Doorgeefblok
 
