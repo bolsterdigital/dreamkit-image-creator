@@ -272,6 +272,7 @@ test('invalid catalogue keys, families and weights in drafts and revisions preve
         const invalidFonts = [
           { ...valid, face: { kind: 'catalog', key: 'unknown-catalog-font' } },
           { ...valid, family: 'Wrong family' },
+          { ...valid, family: ` ${valid.family} ` },
           { ...valid, weight: 450 },
           { family: 'Poppins', weight: 900, face: { kind: 'catalog', key: 'poppins' } },
         ];

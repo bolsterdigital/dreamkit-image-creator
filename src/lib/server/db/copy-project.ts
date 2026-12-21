@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { sql } from 'kysely';
-import { draftBrandProfile } from '../../brand/profile.ts';
+import { draftBrandProfile, type DraftBrandProfile } from '../../brand/profile.ts';
 import { FONTS, hasWeight, isFontKey } from '../../brand/fonts.ts';
 import { requireCurrentSchema } from './production.ts';
 import { migrations } from './migrations.ts';
@@ -109,7 +109,9 @@ function validateCatalogue(snapshot: Snapshot) {
     ) {
       throw new Error('Invalid profile or revision reference');
     }
-    const { typography, logo } = parsed.data;
+    // The schema trims family names. Compare the stored values exactly, just as
+    // publication does, since the copy preserves the original JSONB document.
+    const { typography, logo } = content as DraftBrandProfile;
     for (const { family, weight, face } of [typography.heading, typography.body]) {
       if (face.kind === 'catalog') {
         if (
