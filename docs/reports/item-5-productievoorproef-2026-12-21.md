@@ -113,4 +113,5 @@ Om 19:47:00–06 UTC draaide `node scripts/production.ts bbd5a45b5eff3a82984cc08
 
 ## Nog open
 
+- DKA-112 en DKP-59, gepubliceerd op 21 december. Auth levert het productieproefaccountrecept en de mailproeven, Portal de geïsoleerde kandidaatproef met de werkelijke minimale grant-readbacks. De gezamenlijke browserproef kan beginnen zodra beide zijn geleverd. De publieke Portal-health gaf `status: ok`, maar SSH-herlezing mislukte door agent-signing; DKP-59 herleest de live beginstand via de eigen beheerroute. De bestaande Plausible-site wacht op de echte browserproef.
 - A/B/C, intrekkingen, Portal-kandidaatregister, echte PNG en mails, Plausible-ontvangst op site 27, eerste off-host backup en herstel, DINF-13 en daadwerkelijke meldingsproeven. Jaaps akkoord, vrijgaveprobe, Portal-activering en monitor pas daarna.

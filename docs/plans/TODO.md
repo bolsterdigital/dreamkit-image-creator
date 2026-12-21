@@ -4,15 +4,15 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- item 5: mbp, 2026-12-21, beschermde TLS- en toegangsproef.
+Geen claims.
 
 ## Open werk
 
-### 5. De beschermde productievoorproef wacht op TLS en toegangsacceptatie [workhorse]
+### 5. De beschermde productievoorproef wacht op gezamenlijke toegangsacceptatie [workhorse]
 
-DINF-19 geleverd, DNS geplaatst. De [herhaalde beschermde productievoorproef](../reports/item-5-productievoorproef-2026-12-21.md#hervatting-en-tweede-anonieme-buitenproef) is geslaagd. Gebruik probe `148e86d` met runtime `bbd5a45`. App en DB healthy, alle elf productiechallenges en twintig negatieve routes bevestigd. DNS-publicatie gevraagd. [Portal is voorbereid](../reference/production-app.md#portal-dkp-57--dki-35). Gebruiksmeting staat standaard uit.
+Wacht op: DKA-112 en DKP-59. DINF-19 geleverd. De [beschermde TLS-probe met werkelijke toegang](../reports/item-5-productievoorproef-2026-12-21.md#dns-en-volledige-beschermde-tls-probe) is geslaagd, alle elf routes en twintig negatieve controles. Gebruik probe `148e86d` met runtime `bbd5a45`. App en DB healthy, correcte productieclient/callback/scopes. [Portal is voorbereid](../reference/production-app.md#portal-dkp-57--dki-35). DKA-112 levert een gecontroleerd proefaccountrecept met A/B/C, intrekkingen en mailbewijs. DKP-59 levert een geïsoleerde Portal-kandidaatproef met de echte Auth-readbacks. Gebruiksmeting staat uit tot de gecontroleerde proef.
 
-**Goed gedaan:** volg het [draaiboek](../reference/production-app.md) met `livegang`. Controleer na DINF-19 geldige TLS en herhaal de volledige beschermde probe. Toets Auth, Portal, echte PNG en Plausible. Controleer BA-174 voor de eerste back-up en meldingsproeven. Vereis herstel, DINF-13 en Jaaps akkoord vóór vrijgave.
+**Goed gedaan:** volg het [draaiboek](../reference/production-app.md) met `livegang`. Toets Auth, Portal, echte PNG en Plausible in de gezamenlijke gecontroleerde run. Controleer BA-174 voor de eerste back-up en meldingsproeven. Vereis herstel, DINF-13 en Jaaps akkoord vóór vrijgave.
 
 **Klaar als:** een redacteur via Portal inlogt en een beeld downloadt, de productieprobe slaagt, Plausible de meting ontvangt en BA-164 het bewijs van DKI-34 heeft, inclusief de eerste back-up (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`).
 
