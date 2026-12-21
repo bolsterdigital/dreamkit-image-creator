@@ -7,6 +7,8 @@ import { initializeDatabase } from '#lib/server/db/production.ts';
 // Loaded here so that invalid destinations stop the app at the start.
 import '#lib/server/destinations.ts';
 import { reason } from '#lib/server/session.ts';
+import { analyticsEndpoint } from '#lib/analytics.ts';
+import { analyticsEnabled } from '#lib/server/analytics.ts';
 
 /** Runs before the server listens: no database or a failed migration stops the start. */
 export const init: ServerInit = async () => {
@@ -58,6 +60,21 @@ export const handle: Handle = async ({ event, resolve }) => {
     'Referrer-Policy',
     event.url.pathname.startsWith('/auth/') ? 'no-referrer' : 'same-origin',
   );
+  // An authorised project document can navigate between its brand pages and
+  // the editor without reloading. Extend the generated policy only for these
+  // production HTML documents, before adding the separate form-action policy.
+  const policy = response.headers.get('Content-Security-Policy');
+  if (
+    policy &&
+    typeof locals.access === 'object' &&
+    analyticsEnabled(event.url.origin) &&
+    response.headers.get('Content-Type')?.startsWith('text/html')
+  ) {
+    response.headers.set(
+      'Content-Security-Policy',
+      `${policy}; connect-src 'self' ${analyticsEndpoint}`,
+    );
+  }
   // Signing out posts to this app and then continues at Dreamkit ID. Browsers
   // apply form-action to that redirect, and the issuer is a runtime setting.
   response.headers.append(
