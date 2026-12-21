@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { readRegistry } from '../src/lib/server/projects.ts';
 import { readDestinations } from '../src/lib/server/destinations.ts';
@@ -18,6 +19,7 @@ const synthetic = {
 function render(
   target: 'production' | 'staging',
   changes: Record<string, string | undefined> = {},
+  definition?: string,
 ) {
   // Read no .env files; the Compose process receives only synthetic settings.
   const env = { PATH: process.env.PATH, HOME: process.env.HOME, ...synthetic, ...changes };
@@ -32,16 +34,16 @@ function render(
       '-p',
       `dki-test-${target}`,
       '-f',
-      `deploy/${target}/compose.yaml`,
+      definition === undefined ? `deploy/${target}/compose.yaml` : '-',
       'config',
       '--format',
       'json',
     ],
-    { env, encoding: 'utf8' },
+    { env, encoding: 'utf8', input: definition },
   );
 }
-function config(target: 'production' | 'staging', changes = {}) {
-  const result = render(target, changes);
+function config(target: 'production' | 'staging', changes = {}, definition?: string) {
+  const result = render(target, changes, definition);
   assert.equal(result.status, 0, 'docker compose config must succeed');
   return JSON.parse(result.stdout);
 }
@@ -133,7 +135,7 @@ test('production resources and runtime credentials are distinct from staging and
   assert.ok(!JSON.stringify(app.build).includes(synthetic.IMAGE_CREATOR_DB_RUNTIME_PASSWORD));
 });
 
-test('production fails rendering without its required settings and requires explicit release middleware', () => {
+test('production fails rendering without its required settings and fixes protected router labels', () => {
   for (const name of [
     'SOURCE_COMMIT',
     'IMAGE_CREATOR_PRODUCTION_UUID',
@@ -177,11 +179,69 @@ test('production fails rendering without its required settings and requires expl
     ],
     '/traefik/image-creator-production.htpasswd',
   );
-  const released = config('production', {
-    IMAGE_CREATOR_PROXY_MIDDLEWARE: 'image-creator-production-released@docker',
-  });
-  assert.deepEqual(released.services.app.labels, {
-    ...protectedLabels,
-    [k]: 'image-creator-production-released@docker',
-  });
+  assert.equal(
+    protectedLabels['traefik.http.middlewares.image-creator-production-preview.basicauth.realm'],
+    'Dreamkit productievoorproef',
+  );
+});
+
+test('only the protected middleware is rendered from the base definition, regardless of environment', () => {
+  const key = 'traefik.http.routers.image-creator-production.middlewares';
+  for (const value of [
+    undefined,
+    '',
+    '   ',
+    'unknown@docker',
+    'image-creator-participants@docker',
+    'image-creator-production-released@docker',
+    'image-creator-production-preview@docker,image-creator-participants@docker',
+  ]) {
+    assert.equal(
+      config('production', { IMAGE_CREATOR_PROXY_MIDDLEWARE: value }).services.app.labels[key],
+      'image-creator-production-preview@docker',
+      JSON.stringify(value),
+    );
+  }
+});
+
+test('explicit raw release definition changes only the router middleware and ignores environment overrides', () => {
+  const key = 'traefik.http.routers.image-creator-production.middlewares';
+  const protectedSource = readFileSync('deploy/production/compose.yaml', 'utf8');
+  const protectedConfig = config('production');
+  const releasedSource = protectedSource.replace(
+    `${key}=image-creator-production-preview@docker`,
+    `${key}=image-creator-production-released@docker`,
+  );
+  const releasedConfig = structuredClone(protectedConfig);
+  releasedConfig.services.app.labels[key] = 'image-creator-production-released@docker';
+  for (const phase of ['protected', 'released']) {
+    const result = spawnSync(process.execPath, ['scripts/production-compose.ts', phase], {
+      env: { ...synthetic, IMAGE_CREATOR_PROXY_MIDDLEWARE: 'image-creator-participants@docker' },
+      encoding: 'utf8',
+    });
+    assert.equal(result.status, 0);
+    assert.equal(result.stdout, phase === 'protected' ? protectedSource : releasedSource);
+    assert.deepEqual(
+      config(
+        'production',
+        { IMAGE_CREATOR_PROXY_MIDDLEWARE: 'image-creator-participants@docker' },
+        result.stdout,
+      ),
+      phase === 'protected' ? protectedConfig : releasedConfig,
+    );
+  }
+  for (const args of [
+    [],
+    [''],
+    ['   '],
+    ['staging'],
+    ['protected,released'],
+    ['released', 'protected'],
+  ]) {
+    const result = spawnSync(process.execPath, ['scripts/production-compose.ts', ...args], {
+      encoding: 'utf8',
+    });
+    assert.notEqual(result.status, 0);
+    assert.equal(result.stdout, '');
+  }
 });

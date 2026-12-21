@@ -7,7 +7,7 @@ const ips = ['192.0.2.1', '2001:db8::1'];
 const headers = { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' };
 const basic: Answer = {
   status: 401,
-  headers: { 'www-authenticate': 'Basic realm="production"' },
+  headers: { 'www-authenticate': 'Basic realm="Dreamkit productievoorproef"' },
   body: '',
 };
 const oidc = (changes = {}, issuer = 'https://auth.dreamkit.eu/oauth/v2/authorize'): Answer => ({
@@ -191,4 +191,75 @@ test('reject unexpected Host or HTTP forwarding to the app', async () => {
       ),
       /Onverwachte routing/,
     );
+});
+
+test('protected rejects every incorrect or ambiguous Basic realm before reading access', async () => {
+  const expected = basic.headers['www-authenticate'];
+  for (const challenge of [
+    undefined,
+    '',
+    'Basic realm="Dreamkit staging"',
+    'Basic realm="Dreamkit productievoorproef "',
+    'Basic realm=""',
+    `${expected}, realm="Dreamkit staging"`,
+    `${expected}, ${expected}`,
+    `${expected}, Bearer`,
+  ]) {
+    await assert.rejects(
+      probe(
+        ips,
+        sha,
+        'protected',
+        () => assert.fail('asked for access'),
+        async (ip, route, auth) => {
+          if (route.host || route.protocol || auth) return app(route);
+          return ip === ips[1] && route.method
+            ? { ...basic, headers: { 'www-authenticate': challenge } }
+            : basic;
+        },
+      ),
+      /Basic-weigering/,
+      challenge,
+    );
+  }
+});
+
+test('HTTP redirects allow only empty or generic bodies on each host in either phase', async () => {
+  for (const phase of ['protected', 'released'] as const) {
+    for (const badHost of [undefined, 'probe.invalid', '192.0.2.1', '[2001:db8::1]']) {
+      for (const body of ['', 'Permanent Redirect', '{"profiles":["synthetic"]}']) {
+        let reads = 0;
+        const result = probe(
+          ips,
+          sha,
+          phase,
+          () => {
+            reads++;
+            return 'synthetic:synthetic';
+          },
+          async (_, route, auth) => {
+            if (route.protocol === 'http') {
+              assert.equal(auth, undefined);
+              return {
+                status: 308,
+                headers: {
+                  location: `https://${route.host ?? 'beeldmaker.dreamkit.eu'}${route.path}`,
+                },
+                body: route.host === badHost ? body : '',
+              };
+            }
+            if (route.host) return app(route);
+            return phase === 'protected' && !auth ? basic : app(route);
+          },
+        );
+        if (body.startsWith('{')) {
+          await assert.rejects(result, /Onverwachte routing/);
+          assert.equal(reads, 0);
+        } else {
+          await result;
+          assert.equal(reads, phase === 'protected' ? 1 : 0);
+        }
+      }
+    }
+  }
 });

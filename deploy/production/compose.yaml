@@ -45,8 +45,8 @@ services:
       - 'traefik.http.routers.image-creator-production.tls=true'
       - 'traefik.http.routers.image-creator-production.tls.certresolver=letsencrypt'
       - 'traefik.http.routers.image-creator-production.service=image-creator-production'
-      # Unset or empty means protected; use the named release middleware only at release.
-      - 'traefik.http.routers.image-creator-production.middlewares=${IMAGE_CREATOR_PROXY_MIDDLEWARE:-image-creator-production-preview@docker}'
+      # Protected by default. Generate the explicit release definition with scripts/production-compose.ts.
+      - 'traefik.http.routers.image-creator-production.middlewares=image-creator-production-preview@docker'
       - 'traefik.http.routers.image-creator-production.observability.accesslogs=false'
       - 'traefik.http.routers.image-creator-production.observability.tracing=false'
       - 'traefik.http.middlewares.image-creator-production-preview.basicauth.realm=Dreamkit productievoorproef'

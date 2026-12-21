@@ -1,7 +1,7 @@
 // Probe every public DNS address, without following redirects or logging their values.
 // node scripts/production.ts <approved sha> protected|released
 import { resolve4, resolve6 } from 'node:dns/promises';
-import { request as httpRequest } from 'node:http';
+import { request as httpRequest, STATUS_CODES } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -157,13 +157,14 @@ function appHeaders(answer: Answer) {
 }
 
 function refusedRouting(answer: Answer, route: Route) {
+  const code = answer.status ?? 0;
   if (
     answer.headers['cache-control'] === 'private, no-store' ||
     answer.headers['x-robots-tag'] === 'noindex, nofollow' ||
     answer.headers['www-authenticate']
   )
     return false;
-  if ([400, 403, 404, 421, 503].includes(answer.status ?? 0)) {
+  if ([400, 403, 404, 421, 503].includes(code)) {
     const body = answer.body.trim();
     return (
       body === '' ||
@@ -172,9 +173,13 @@ function refusedRouting(answer: Answer, route: Route) {
       )
     );
   }
-  if (route.protocol !== 'http' || ![301, 302, 307, 308].includes(answer.status ?? 0)) return false;
+  if (route.protocol !== 'http' || ![301, 302, 307, 308].includes(code)) return false;
   // A shared HTTP->HTTPS redirect is fine, but must not redirect to the app from a foreign host.
-  return answer.headers.location === `https://${route.host ?? host}${route.path}`;
+  const body = answer.body.trim();
+  return (
+    answer.headers.location === `https://${route.host ?? host}${route.path}` &&
+    (body === '' || body === STATUS_CODES[code])
+  );
 }
 
 export async function probe(
@@ -192,7 +197,7 @@ export async function probe(
         const answer = await fetchRoute(ip, route);
         if (
           answer.status !== 401 ||
-          !/^Basic\s+realm=/i.test(answer.headers['www-authenticate'] ?? '')
+          answer.headers['www-authenticate'] !== 'Basic realm="Dreamkit productievoorproef"'
         )
           throw new Error(`Geen Basic-weigering op ${ip} ${route.path} (HTTP ${answer.status})`);
       }
