@@ -26,9 +26,9 @@ Wacht op: DKD-46. Docs heeft de [27 beelden en schermnamen](../reports/dki-9-han
 
 ### 5. De beeldmaker draait alleen op besloten staging [workhorse]
 
-**Wat is er aan de hand:** twee proefprojecten en Dreamkit staan achter een extra wachtwoord. De [hostproef](../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026) en loginproef zijn geslaagd. Meting staat standaard uit. Productieadres, productieclient en ontvangstproef ontbreken.
+**Wat is er aan de hand:** twee proefprojecten en Dreamkit staan achter een extra wachtwoord. De [hostproef](../reference/staging-host.md#5-uitgevoerde-proef-op-15-december-2026) en loginproef zijn geslaagd. DINF-12 en BA-163 zijn geleverd: productieadres, Plausible-site, routerinventaris en back-up-/herstelrecept staan in het draaiboek. De productieclient en ontvangstproef ontbreken. Meting staat standaard uit.
 
-**Goed gedaan:** volg het [productiedraaiboek](../reference/production-app.md) met de skill `livegang`. Wacht op item 29 en op DINF-12 (DNS en Plausible), BA-163 (Coolify en backups), DKA-111 (productieclient) en DKP-57 (Portal-ingang). Dreamkit start met Postgres en de bestaande off-host back-ups. Vóór vrijgave volgen de productieproef, restore, notificaties en Jaaps akkoord.
+**Goed gedaan:** volg het [productiedraaiboek](../reference/production-app.md) met de skill `livegang`. Wacht op item 29, DKA-111 (productieclient) en DKP-57 (Portal-ingang). Controleer BA-164 (capaciteit vóór daadwerkelijke productiebuild) en DINF-13 (onafhankelijke backupbewaking vóór vrijgave). Dreamkit start met Postgres en de bestaande off-host back-ups. Vóór vrijgave volgen de productieproef, restore, notificaties en Jaaps akkoord.
 
 **Klaar als:** het draaiboek is uitgevoerd, de probe groen is op productie, een echte redacteur vanuit Portal zich daar heeft aangemeld en een beeld heeft gedownload, de meting zichtbaar is en de eerste back-upcyclus is bevestigd.
 

@@ -5,7 +5,7 @@ Wacht op: DKA-111 (dreamkit-auth--from--dreamkit-image-creator--2026-12-21.md), 
 
 ## Stand bij vertrek
 
-21 december 2026. De databasegrens (item 28, `a85d2b9`) en de [gebruiksmeting](https://github.com/bolsterdigital/dreamkit-image-creator/pull/23) (item 30, `8f4d132`) zijn onafhankelijk beoordeeld en gemerged. Geen uitrol. De meting blijft standaard uit. DKA-111 kan pas na DINF-12 (adres, Plausible en monitoring) en BA-163 (host en back-ups). Beide voorbereidende briefings kunnen parallel starten op de MacBook.
+21 december 2026. De databasegrens (item 28, `a85d2b9`) en de [gebruiksmeting](https://github.com/bolsterdigital/dreamkit-image-creator/pull/23) (item 30, `8f4d132`) zijn onafhankelijk beoordeeld en gemerged. Geen uitrol. De meting blijft standaard uit. DINF-12 (adres, Plausible en monitoring) en BA-163 (host en back-ups) zijn geleverd met bewijs; beide terugmeldingen zijn verwerkt in het productiedraaiboek. DKA-111 is nu startbaar in dreamkit-auth.
 
 ## Opdracht
 
@@ -16,7 +16,7 @@ Wacht op: DKA-111 (dreamkit-auth--from--dreamkit-image-creator--2026-12-21.md), 
 
 ## Doorgeefblok
 
-- **Item 5, uitvoering productie-uitrol. Wacht op: DINF-12, BA-163, DKA-111, DKP-57** en item 29. Stuur, tier `workhorse`. [Productiedraaiboek](../reference/production-app.md), na voorbereiding inclusief beschermde voorproef met Plausible-ontvangst op de juiste site, goedgekeurde SHA, back-up/restore en akkoord voor vrijgave. Stuur bij het beschermde hostmoment Infra het verzoek om DNS-publicatie, bij vrijgavesein Portal de activering; laat de betrokken eigenaren hun onderdeel uitvoeren.
+- **Item 5, uitvoering productie-uitrol. Wacht op: DKA-111, DKP-57** en item 29. Stuur, tier `workhorse`. [Productiedraaiboek](../reference/production-app.md), na voorbereiding inclusief BA-164 (Bolster-capaciteit vóór daadwerkelijke productiebuild), beschermde voorproef met Plausible-ontvangst op de juiste site, goedgekeurde SHA, back-up/restore, geleverde DINF-13 en akkoord voor vrijgave. Stuur bij het beschermde hostmoment Infra het verzoek om DNS-publicatie, bij vrijgavesein Infra de monitoractivatie en Portal de activering; laat de betrokken eigenaren hun onderdeel uitvoeren.
 - **Item 9, link in de editor. Wacht op: DKD-46** (`dreamkit-docs--from--dreamkit-image-creator--2026-12-17.md`, vrij bij `outcome: delivered`). De briefing is geadopteerd, op 21 december nog niet geleverd. Zodra Docs de pagina meldt, zie [TODO](TODO.md). Uitvoer, tier `workhorse`.
 
 ### Beheer van de host
