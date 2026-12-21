@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen claims.
+- Item 5 - op mbp - `ops/item-5-protected-resume` - klaar als: beschermde productieprobe herhaald en DNS-publicatiebriefing met bewijs afgeleverd.
 
 ## Open werk
 
