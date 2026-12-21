@@ -110,6 +110,12 @@ test('clean host SSR and production CSP, two languages, same pixels and PNG byte
   await equalPixels(page, consumer, 1080, 1080);
   for (const site of [page, consumer]) {
     await site.getByRole('radio', { name: 'Proefatelier', exact: true }).check();
+    await site.getByLabel('Titel', { exact: true }).fill('Échte ruimte voor jonge ideeën');
+    await site.getByLabel('Bijtekst (optioneel)').fill('Samen in de buurt.');
+    await expect(download(site)).toBeEnabled();
+  }
+  await equalPixels(page, consumer, 1080, 1080);
+  for (const site of [page, consumer]) {
     await site.getByRole('radio', { name: 'Foto met tekst' }).check();
   }
   await page

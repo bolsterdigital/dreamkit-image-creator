@@ -1,6 +1,6 @@
 {
   "name": "dreamkit-image-editor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "license": "MIT",
   "description": "Local image editor and brand profile contract for Svelte 5 hosts",

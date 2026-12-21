@@ -58,6 +58,77 @@ test('Kaart via toetsenbord en PNG per profiel', async ({ page }) => {
   await expect(button).toBeEnabled();
 });
 
+test('Meerregelige titel past compact boven een leesbare bijtekst', async ({ page }) => {
+  type Line = { text: string; size: number; y: number; top: number; bottom: number };
+  const canvas = page.locator('canvas');
+  const button = page.getByRole('button', { name: 'Download PNG' });
+  await expect(button).toBeEnabled();
+  // Measure the actual draw calls in the app, using the loaded canvas font.
+  await canvas.evaluate((element: HTMLCanvasElement) => {
+    const ctx = element.getContext('2d')!;
+    const lines: Line[] = [];
+    Object.assign(element, { lines });
+    const fillRect = ctx.fillRect.bind(ctx);
+    ctx.fillRect = (x, y, w, h) => {
+      lines.length = 0;
+      fillRect(x, y, w, h);
+    };
+    const fillText = ctx.fillText.bind(ctx);
+    ctx.fillText = (text, x, y) => {
+      const m = ctx.measureText(text);
+      lines.push({
+        text,
+        size: Number(ctx.font.match(/([\d.]+)px/)![1]),
+        y,
+        top: y - m.actualBoundingBoxAscent,
+        bottom: y + m.actualBoundingBoxDescent,
+      });
+      fillText(text, x, y);
+    };
+  });
+  const caption = 'Samen maken we ruimte voor nieuwe ideeën in onze buurt.';
+  await page.getByLabel('Bijtekst (optioneel)').fill(caption);
+  for (const title of [
+    'Échte ruimte voor jonge ideeën',
+    'Échte ruimte voor jonge ideeën in onze wijken en dorpen, elke dag opnieuw bouwen aan een gezonde en gezellige omgeving waar iedereen kan meedoen',
+    'Één wijk',
+  ]) {
+    await page.getByLabel('Titel', { exact: true }).fill(title);
+    await expect(button).toBeEnabled();
+    const drawn = () => canvas.evaluate((el: HTMLCanvasElement & { lines: Line[] }) => el.lines);
+    await expect
+      .poll(async () => (await drawn()).map((line) => line.text).join(' '))
+      .toBe(`${title} ${caption}`);
+    const lines = await drawn();
+    const heading = lines.filter((line) => line.size >= 64);
+    const body = lines.filter((line) => line.size <= 48);
+    expect(heading[0]!.top).toBeGreaterThanOrEqual(276);
+    expect(body[0]!.top - heading.at(-1)!.bottom).toBeGreaterThanOrEqual(40);
+    expect(body.at(-1)!.bottom).toBeLessThanOrEqual(996);
+    for (let i = 1; i < heading.length; i++) {
+      expect(heading[i]!.top - heading[i - 1]!.bottom).toBeGreaterThan(0);
+    }
+    for (let i = 1; i < body.length; i++) {
+      expect(body[i]!.y - body[i - 1]!.y).toBeGreaterThanOrEqual(body[i]!.size * 1.2);
+    }
+    if (title === 'Échte ruimte voor jonge ideeën') {
+      expect(heading.length).toBeGreaterThan(1);
+      expect(heading[1]!.y - heading[0]!.y).toBeLessThan(heading[0]!.size * 1.2);
+    } else if (title === 'Één wijk') {
+      expect(heading).toHaveLength(1);
+      expect(heading[0]!.size).toBe(134);
+    } else {
+      expect(heading[0]!.size).toBeLessThan(134);
+    }
+    const pending = page.waitForEvent('download');
+    await button.click();
+    const png = await readFile(await (await pending).path());
+    expect(await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL())).toBe(
+      'data:image/png;base64,' + png.toString('base64'),
+    );
+  }
+});
+
 test('Huisstijlkeuze op 320 CSS px (640 bij 200% zoom)', async ({ page }, info) => {
   const choices = page
     .locator('fieldset')
