@@ -17,6 +17,8 @@
     sourcePhoto,
     photoPicker,
     saveAction,
+    onReady,
+    onDownload,
     actions,
     showHeading = true,
     initialTitle,
@@ -167,6 +169,13 @@
   // An outcome is about the version that was sent, so it goes once that changes.
   const outcome = $derived(last?.content === content ? last.outcome : undefined);
   const exportable = $derived(ready && !error && renderedContent === content);
+  let firstRenderReported = false;
+  $effect(() => {
+    if (exportable && onReady && !firstRenderReported) {
+      firstRenderReported = true;
+      untrack(onReady);
+    }
+  });
   const stored = $derived(!!outcome?.complete);
   const status = $derived.by(() => {
     if (error || !saveAction) return error;
@@ -249,10 +258,13 @@
 
   function download() {
     if (!exportable) return;
+    const png = canvas.toDataURL('image/png');
+    if (!png.startsWith('data:image/png;base64,')) return;
     const link = document.createElement('a');
-    link.href = canvas.toDataURL('image/png');
+    link.href = png;
     link.download = profile.profileId + '.png';
     link.click();
+    onDownload?.();
   }
 
   /** The same bytes as the download. Chromium can hold back `toBlob` for seconds until it is idle. */

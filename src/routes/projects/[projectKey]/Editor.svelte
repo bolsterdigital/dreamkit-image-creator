@@ -11,15 +11,18 @@
   import { resolveLogo } from '#lib/brand/logo.ts';
   import { createExportKeys, createLink, fileName, type Destination, type Link } from '#lib/cms.ts';
   import { nl } from '#lib/i18n/nl.ts';
+  import { track } from '#lib/analytics.ts';
 
   let {
     projectKey,
     profiles,
     destinations,
+    analytics,
   }: {
     projectKey: string;
     profiles: [DraftBrandProfile, ...DraftBrandProfile[]];
     destinations: Destination[];
+    analytics: boolean;
   } = $props();
   let link: Link;
   let exportKey: ReturnType<typeof createExportKeys>;
@@ -70,5 +73,7 @@
     resolveFont={(font) => resolveFont(projectKey, font)}
     resolveLogo={(logo) => resolveLogo(projectKey, logo)}
     {saveAction}
+    onReady={analytics ? () => void track('pageview') : undefined}
+    onDownload={analytics ? () => void track('PNG Download') : undefined}
   />
 </main>

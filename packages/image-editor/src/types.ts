@@ -50,6 +50,10 @@ export interface EditorProps {
   sourcePhoto?: File;
   photoPicker?: Snippet<[PhotoPicker]>;
   saveAction?: SaveAction;
+  /** Called once when the first exportable preview is rendered. */
+  onReady?: () => void;
+  /** Called after initiating a valid PNG download, without image or profile data. */
+  onDownload?: () => void;
   actions?: Snippet<[EditorActions]>;
   showHeading?: boolean;
   initialTitle?: string;

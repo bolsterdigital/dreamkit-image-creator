@@ -13,6 +13,7 @@
       projectKey={project.key}
       profiles={[profiles[0]!, ...profiles.slice(1)]}
       {destinations}
+      analytics={data.analytics}
     />
   {/key}
 {:else}

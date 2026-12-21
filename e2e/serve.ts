@@ -26,8 +26,12 @@ import {
 import { createCms } from './cms/server.ts';
 
 const port = process.env.PORT ?? '5173';
-const https = !!process.env.E2E_HTTPS;
-const origin = `${https ? 'https' : 'http'}://localhost:${port}`;
+const analytics = process.env.E2E_ANALYTICS === '1';
+const https = !!process.env.E2E_HTTPS || analytics;
+// Chromium maps this name to the local TLS proxy in playwright.config.ts.
+const origin = analytics
+  ? 'https://beeldmaker.dreamkit.eu'
+  : `${https ? 'https' : 'http'}://localhost:${port}`;
 const issuerPort = Number(port) + 1;
 const issuer = 'https://localhost:' + issuerPort;
 const id = createIssuer(issuer, origin);
@@ -97,6 +101,39 @@ function serve(base: string, handle: (request: Request) => Promise<Response>): R
 }
 
 const tls = { key: readFileSync(key), cert: readFileSync(cert) };
+
+// A real local HTTPS receiver: browser keepalive requests can bypass the
+// Playwright request interceptor. Never send these probes to the live service.
+const events: { url: string; method: string; body: string; headers: Record<string, unknown> }[] =
+  [];
+let analyticsBlocked = false;
+if (process.env.E2E_COLLECTOR === '1')
+  createServer(tls, async (request, response) => {
+    if (request.headers.host === `localhost:${Number(port) + 4}`) {
+      if (request.url === '/test/reset' || request.url === '/test/block') {
+        events.length = 0;
+        analyticsBlocked = request.url === '/test/block';
+        response.end('ok');
+        return;
+      }
+      if (request.url === '/test/events') {
+        response.setHeader('Content-Type', 'application/json');
+        response.end(JSON.stringify(events));
+        return;
+      }
+    }
+    const chunks: Buffer[] = [];
+    for await (const chunk of request) chunks.push(chunk);
+    events.push({
+      url: `https://${request.headers.host}${request.url}`,
+      method: request.method!,
+      body: Buffer.concat(chunks).toString('utf8'),
+      headers: request.headers,
+    });
+    if (analyticsBlocked) response.destroy();
+    else response.writeHead(202, { 'Access-Control-Allow-Origin': '*' }).end('{}');
+  }).listen(Number(port) + 4, 'localhost');
+
 const server = createServer(
   tls,
   serve(issuer, async (request) => {
@@ -134,6 +171,7 @@ server.listen(issuerPort, 'localhost', () => {
       IMAGE_CREATOR_PROJECTS: projectsJson,
       DATABASE_URL: runtime?.url ?? database.url,
       IMAGE_CREATOR_DB_MODE: runtime ? 'runtime' : 'migrate',
+      IMAGE_CREATOR_ANALYTICS: analytics ? '1' : '',
       BODY_SIZE_LIMIT: '3M',
       NODE_EXTRA_CA_CERTS: cert,
     },
