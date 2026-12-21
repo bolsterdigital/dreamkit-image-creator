@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen claims.
+- DKI-36: mbp, herstel productieprobe, 21 december 2026.
 
 ## Open werk
 
@@ -30,7 +30,7 @@ Wacht op: DKD-46. Docs heeft de [27 beelden en schermnamen](../reports/dki-9-han
 
 ### 5. De beschermde productievoorproef wacht op herstel [workhorse]
 
-DKP-57 geleverd: [Portal-configuratie, proef en activeringsrecept](../reference/production-app.md#portal-dkp-57--dki-35). [Item 29](done/item-29-productiecompose.md) is goedgekeurd op `bbd5a45`. Gebruiksmeting staat standaard uit. Wacht op DKI-36 (onafhankelijke review en merge). [Eerste productievoorproef](../reports/item-5-productievoorproef-2026-12-21.md): build, bootstrap, gescheiden rollen, projectkopie en dump geslaagd; app gestopt, DB gezond, DNS nog afwezig. Herhaal init/kopie niet.
+DKP-57 geleverd: [Portal-configuratie, proef en activeringsrecept](../reference/production-app.md#portal-dkp-57--dki-35). [Item 29](done/item-29-productiecompose.md) is goedgekeurd op `bbd5a45`. Gebruiksmeting staat standaard uit. Wacht op [PR #27](https://github.com/bolsterdigital/dreamkit-image-creator/pull/27) (onafhankelijke review en merge). [Eerste productievoorproef](../reports/item-5-productievoorproef-2026-12-21.md): build, bootstrap, gescheiden rollen, projectkopie en dump geslaagd; app gestopt, DB gezond, DNS nog afwezig. Herhaal init/kopie niet.
 
 **Goed gedaan:** volg het [productiedraaiboek](../reference/production-app.md) met de skill `livegang`. Herhaal de capaciteitsproef BA-164/DKI-34 (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`). De preflight gaf 67% schijfgebruik. Meet schijf, RAM, swap, overige services en rollbackruimte vóór, tijdens en na productiebuild, runtime en eerste back-up. Meld bytes, piek en uitkomst of blokkade aan Bolster. Vereis vóór vrijgave de beschermde proef, DINF-13, herstel- en meldingsproeven en Jaaps akkoord.
 
