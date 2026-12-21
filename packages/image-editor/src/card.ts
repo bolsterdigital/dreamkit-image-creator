@@ -13,11 +13,13 @@ function fit(
   text: string,
   font: DraftBrandProfile['typography']['heading'],
   family: string,
+  role: 'heading' | 'body',
   max: number,
   min: number,
   height: number,
   availableWidth = width,
 ) {
+  ctx.textBaseline = 'middle';
   const words = text.trim().split(/\s+/);
   for (let size = max; size >= min; size -= 2) {
     ctx.font = `${font.weight} ${size}px "${family}"`;
@@ -32,14 +34,50 @@ function fit(
       }
     }
     lines.push(line);
-    const step = Math.ceil(size * 1.2);
-    if (
-      lines.length * step <= height &&
-      lines.every((l) => ctx.measureText(l).width <= availableWidth)
-    ) {
-      return { lines, step, font: ctx.font, height: lines.length * step };
+    const metrics = lines.map((line) => ctx.measureText(line));
+    if (metrics.some((m) => m.width > availableWidth)) continue;
+
+    const normalStep = Math.ceil(size * 1.2);
+    const gap = size * 0.08;
+    // Use the selected face's cap, ascender and descender height for display
+    // text. Actual adjacent lines can require more room (e.g. accents).
+    const sample = ctx.measureText('Hgj');
+    let step =
+      role === 'heading'
+        ? sample.actualBoundingBoxAscent + sample.actualBoundingBoxDescent + gap
+        : normalStep;
+    for (let i = 1; i < metrics.length; i++) {
+      step = Math.max(
+        step,
+        metrics[i - 1]!.actualBoundingBoxDescent + metrics[i]!.actualBoundingBoxAscent + gap,
+      );
+    }
+    step = Math.ceil(step);
+    // Keep the customary outer padding, including on single-line titles.
+    // A taller first or last line must also fit inside the text zone.
+    const firstBaseline = Math.max(normalStep / 2, metrics[0]!.actualBoundingBoxAscent);
+    const lastPadding = Math.max(
+      normalStep / 2,
+      metrics[metrics.length - 1]!.actualBoundingBoxDescent,
+    );
+    const blockHeight = firstBaseline + (lines.length - 1) * step + lastPadding;
+    if (blockHeight <= height) {
+      return { lines, firstBaseline, step, font: ctx.font, height: blockHeight };
     }
   }
+}
+
+function draw(
+  ctx: CanvasRenderingContext2D,
+  layout: NonNullable<ReturnType<typeof fit>>,
+  x: number,
+  y: number,
+) {
+  ctx.font = layout.font;
+  ctx.textBaseline = 'middle';
+  layout.lines.forEach((line, i) =>
+    ctx.fillText(line, x, y + layout.firstBaseline + i * layout.step),
+  );
 }
 
 export function render(
@@ -61,7 +99,7 @@ export function render(
   ctx.fillRect(0, 0, side, side);
   if (!title.trim()) return messages.titleMissing;
   const body = caption.trim()
-    ? fit(ctx, caption, profile.typography.body, families.body, 48, 40, 150)
+    ? fit(ctx, caption, profile.typography.body, families.body, 'body', 48, 40, 150)
     : null;
   if (body === undefined) return messages.captionLong;
   const block = body ? body.height + 40 : 0;
@@ -70,6 +108,7 @@ export function render(
     title,
     profile.typography.heading,
     families.heading,
+    'heading',
     134,
     64,
     720 - block,
@@ -85,13 +124,8 @@ export function render(
     ctx.stroke();
   }
   ctx.fillStyle = primary.foreground;
-  ctx.textBaseline = 'middle';
-  function draw(layout: NonNullable<ReturnType<typeof fit>>, y: number) {
-    ctx.font = layout.font;
-    layout.lines.forEach((line, i) => ctx.fillText(line, margin, y + (i + 0.5) * layout.step));
-  }
-  draw(heading, top);
-  if (body) draw(body, side - margin - body.height);
+  draw(ctx, heading, margin, top);
+  if (body) draw(ctx, body, margin, side - margin - body.height);
   return '';
 }
 
@@ -124,7 +158,7 @@ function renderPhoto(
   const availableWidth = width - padding * 2 - (photo.logo ? 240 : 0);
   const availableHeight = height - top - padding * 2;
   const body = caption.trim()
-    ? fit(ctx, caption, profile.typography.body, families.body, 48, 40, 150, availableWidth)
+    ? fit(ctx, caption, profile.typography.body, families.body, 'body', 48, 40, 150, availableWidth)
     : null;
   if (body === undefined) return messages.captionLong;
   const block = body ? body.height + 24 : 0;
@@ -133,6 +167,7 @@ function renderPhoto(
     title,
     profile.typography.heading,
     families.heading,
+    'heading',
     96,
     56,
     availableHeight - block,
@@ -140,16 +175,9 @@ function renderPhoto(
   );
   if (!heading) return messages.titleLong;
   ctx.fillStyle = primary.foreground;
-  ctx.textBaseline = 'middle';
   const y = top + padding;
-  ctx.font = heading.font;
-  heading.lines.forEach((line, i) => ctx.fillText(line, padding, y + (i + 0.5) * heading.step));
-  if (body) {
-    ctx.font = body.font;
-    body.lines.forEach((line, i) =>
-      ctx.fillText(line, padding, y + heading.height + 24 + (i + 0.5) * body.step),
-    );
-  }
+  draw(ctx, heading, padding, y);
+  if (body) draw(ctx, body, padding, y + heading.height + 24);
   if (photo.logo) {
     const scale = Math.min(200 / photo.logo.width, 100 / photo.logo.height);
     const w = photo.logo.width * scale;
