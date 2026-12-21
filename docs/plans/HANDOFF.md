@@ -1,17 +1,19 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Review-en-merge PR #22, tier flagship-review
+# Herstel PR #22 voor item 28, tier flagship-review
 
 ## Stand bij vertrek
 
-21 december 2026. Item 28 is gebouwd in [PR #22](https://github.com/bolsterdigital/dreamkit-image-creator/pull/22), head `15867d4e5520473810fb734e290dd3df40eda156`. Claimbord houdt item 28 vast. Lokale `npm run verify` (83 tests), de 67 browserproeven met beperkte runtimeverbinding, de pakketproef en Docker-image zijn groen. Een echte synthetische stagingdump is naar een aparte productieproef gekopieerd en een productiedump is in een afzonderlijke cluster hersteld met identieke vijf manifesthashes. Alle tijdelijke proefresources zijn opgeruimd. De daadwerkelijke staging- en productieomgeving zijn ongemoeid. Beide CI-runs zijn groen op de PR-head, [push](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50788601694) en [PR](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50788675940). Zie [bouwbrief](briefs/item-28-productiedatabase.md), [acceptatiebewijs op de PR-branch](https://github.com/bolsterdigital/dreamkit-image-creator/blob/15867d4e5520473810fb734e290dd3df40eda156/docs/reports/item-28/acceptatie.md) en productiedatabasecontract in de PR.
+21 december 2026. De [onafhankelijke review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/22#pullrequestreview-6439336462) vraagt vier wijzigingen op `15867d4e5520473810fb734e290dd3df40eda156`. [PR #22](https://github.com/bolsterdigital/dreamkit-image-creator/pull/22) blijft open op `item-28-productiedatabase`, claim behouden. Beide CI-runs en de lokale verificatie met 83 tests waren groen. De tegenproeven op tijdelijke PostgreSQL 16.15-clusters staan in de review. Geen staging- of productie-uitrol.
 
 ## Opdracht
 
-1. Review onafhankelijk op klasse flagship, volgens `werkwijze`. Check de actuele PR-head en alle acceptatiecriteria uit item 28. Beoordeel met name de bootstrap- en schemarechten, de transacties bij een gedeeltelijke migratie/kopie, onverwachte projecten en verwijzingen, herstelprocedure en bestaande stagingcompatibiliteit. Draai gerichte tegenproeven op synthetische databases en controleer CI. Het bewijs in de PR is op bovengenoemde SHA afgelegd.
-2. Registreer het reviewoordeel en de werkelijk beoordeelde SHA in de PR. Merge bij akkoord alleen die SHA met groene verplichte checks. Bij bevindingen laat de PR open en geef de gerichte herstelopdracht door. Geen productie- of staginguitrol voor item 28.
-3. Doe bij merge `merge-housekeeping`: rond item 28 af in TODO, done-register, briefarchief, drift-log en claimbord. Behoud de twee resterende voorbereidingsbrieven en de uitrolafhankelijkheden. Item 30 kan vervolgens onafhankelijk worden gebouwd.
-4. Overschrijf deze handoff voor het eerstvolgende startbare werk, behoud het doorgeefblok en open punten. Gebruik de tier en sessieklasse van het nieuwe werk.
+1. Werk verder op dezelfde PR-branch volgens de [bouwbrief](briefs/item-28-productiedatabase.md) en de vier reviewpunten. Houd het herstel binnen item 28. Gebruik uitsluitend synthetische gegevens en geïsoleerde proefclusters.
+2. Voorkom dat wachtwoorden bij de bootstrap in serverlog of psql-uitvoer verschijnen, ook bij fouten vóór en tijdens de rolcreatie. Toets met synthetische markers bij succes, rolconflict en ontbrekende invoer, inclusief rollback.
+3. Corrigeer beide pg_restore-commando’s in het databasecontract. Beproef ze letterlijk met expliciete doeldatabase. Beschrijf en toets apart hoe je de lege pre-copydump terugzet, alle vijf tabellen leeg en de rechten correct bevonden hebt en daarna opnieuw kopieert. Houd de gewone manifestcontrole voor een gevulde catalogus strikt.
+4. Toets bij kopie en inspectie ook sleutel, familie en gewicht van catalogusfonts in concepten en revisies tegen het bestaande fontcontract. Bewijs weigering bij fouten en een leeg blijvend doel.
+5. Werk acceptatiebewijs en PR-body bij. Herhaal de gerichte proeven, npm run verify en browser- en pakketproeven met de beperkte rol. Push naar dezelfde branch en controleer beide CI-runs. Merge niet zelf.
+6. Overschrijf deze handoff voor onafhankelijke review-en-merge van de nieuwe head op klasse flagship, inclusief hercontrole van de vier bevindingen en bij akkoord merge-housekeeping. Behoud het doorgeefblok en de open punten.
 
 ## Doorgeefblok
 
