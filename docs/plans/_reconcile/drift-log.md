@@ -2,6 +2,8 @@
 
 ## Open signalen
 
+- [UNPLANNED] PR #24 (CI-optimalisatie) op rechtstreeks verzoek van Jaap gemerged buiten het TODO-bord. Geen restwerk.
+
 ## Laatste diepe audit
 
 Laatste diepe audit: 2026-12-21 (t/m: ### 2026-12-20 - Merge-housekeeping PR #20 (item 17))
@@ -93,3 +95,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-21 - Merge-housekeeping PR #22 (item 28)
 
 [PR #22](https://github.com/bolsterdigital/dreamkit-image-creator/pull/22) geregistreerd. Item 28 gesloten en claim vrij. Item 29 wacht nog op DKA-111. Repo-root schoon. Van één naar twee merges sinds de audit, nul open signalen en geen conflict. Onder de auditdrempel.
+
+### 2026-12-21 - Merge-housekeeping PR #24 (CI-optimalisatie)
+
+[PR #24](https://github.com/bolsterdigital/dreamkit-image-creator/pull/24) geregistreerd. Ongepland werk op rechtstreeks verzoek van Jaap; de bestaande claim van item 30 blijft staan. Eén open signaal, geen conflict. Van twee naar drie merges sinds de audit, onder de auditdrempel.
