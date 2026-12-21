@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 29 - op mbp - `item-29-productiecompose` - [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26), [herstel gevraagd](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26#pullrequestreview-6442019009) voor de proxykeuze en HTTP-doorverwijzingen.
+- Item 29 - op mbp - `item-29-productiecompose` - [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26), herstel gepusht (`bbd5a45`), [CI groen](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50828106166), wacht op onafhankelijke flagship-review.
 
 ## Open werk
 

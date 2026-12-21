@@ -1,18 +1,17 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Herstel PR #26, item 29, tier flagship-review
+# Review-en-merge PR #26, item 29, tier flagship-review
 
 ## Stand bij vertrek
 
-21 december 2026. De [onafhankelijke review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26#pullrequestreview-6442019009) van `b7db74c063f5516686fdae440029f80e07556e36` vraagt twee wijzigingen. Geen merge of uitrol. DKA-111 is geleverd. Lokaal 92/92 tests en beide productie-originproeven groen. [CI](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50817488688) groen, inclusief staging, analytics en pakket. De twee negatieve gevallen uit de review ontbreken in de suite.
+21 december 2026. De twee bevindingen uit de [onafhankelijke review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26#pullrequestreview-6442019009) zijn hersteld op [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26), nieuwe head `bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad`. De regressies faalden op de oorspronkelijke code. De beschermde middleware ligt vast in Compose; de expliciete Raw Compose-generator wijzigt bij vrijgave precies één routerlabel. De probe eist de exacte productiechallenge voor alle routes en weigert onverwachte HTTP-redirectinhoud vóór toegang wordt gelezen. Lokaal 96/96 tests, typecheck, build en 2/2 productie-browserproeven groen. [Volledige CI](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50828106166) groen op de nieuwe head, inclusief 68 staging-, 6 analytics-, 2 productie- en 1 pakketproef. Staging en de host zijn ongemoeid. DKP-57 is open, DKD-46 en DKI-34 geadopteerd, nog niet geleverd.
 
 ## Opdracht
 
-1. Werk verder op `item-29-productiecompose` van [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26). Lees de review, [bouwbrief](briefs/item-29-productiecompose.md) en [productiedraaiboek](../reference/production-app.md) op die branch. Gebruik synthetische waarden. Laat staging en de host ongemoeid.
-2. Leg met falende tests de verwisseling van middleware en realm vast. Borg vóór activatie dat de router alleen de productievoorproef of de expliciet gekozen productievrijgave kan laden. Test ontbrekend, leeg, witruimte, vreemde namen, staging en lijsten. Vereis op elke route en elk adres de exacte productiechallenge vóór de probe toegang leest. Werk de instructies voor voorproef, vrijgave en terugrol bij.
-3. Reproduceer de HTTP 308 met juiste Location en onverwachte JSON-inhoud. Weiger die vóór de toegang wordt opgevraagd. Test ook geldige redirects, afwijkende Host en beide fasen. Houd querywaarden uit logs.
-4. Draai `npm run verify` met de lokale Postgres uit README en `E2E_DB_RUNTIME=1 E2E_PRODUCTION=1 npx playwright test`. Verifieer de effectieve Compose voor beide fasen. Push op dezelfde PR, vul de PR-body aan met bewijs per bevinding en controleer de volledige CI op de nieuwe head. Niet zelf mergen.
-5. Overschrijf deze handoff voor onafhankelijke review en merge op het flagship van de nieuwe SHA. Behoud het doorgeefblok, controleer de wachtende briefings en laat DKI-34 bij item 5.
+1. Review onafhankelijk op het flagship de huidige head van [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26) tegen de [bouwbrief](briefs/item-29-productiecompose.md), het [productiedraaiboek](../reference/production-app.md) op die branch en de twee eerdere bevindingen. Controleer ook de volledige diff tegen main en de Tier/CI-afspraken in README.
+2. Reproduceer de twee eerdere tegenproeven met synthetische waarden. Toets de vaste previewlabel, de expliciet gegenereerde beschermde en vrijgegeven Raw Compose, de effectieve scheiding en de onmogelijkheid om de oude middlewarevariabele te gebruiken voor omschakeling. Controleer verkeerde, ontbrekende en dubbele challenge vóór toegang op ieder adres en de HTTP-redirect met JSON op juiste en afwijkende Host in beide fasen. Controleer de instructies voor voorproef, vrijgave en terugrol, inclusief het moment waarop de effectieve Coolify-definitie vóór routeractivatie wordt gelezen. Laat staging en de productiehost ongemoeid.
+3. Verifieer zelf de acceptatiecriteria en de groene volledige CI op de exacte beoordeelde SHA. Leg het oordeel met SHA vast in de PR-review. Merge bij akkoord alleen die SHA en draai `merge-housekeeping`; bij bevindingen draag je gericht herstel over.
+4. Controleer de wachtende briefings, laat DKI-34 bij item 5 tot werkelijk capaciteitsbewijs, behoud het doorgeefblok en overschrijf deze handoff voor het passende vervolg.
 
 ## Doorgeefblok
 
