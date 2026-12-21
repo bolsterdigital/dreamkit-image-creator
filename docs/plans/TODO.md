@@ -4,11 +4,13 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
+- Item 29 - op mbp - `item-29-productiecompose` - klaar als: productie-Compose en probe klaar voor onafhankelijke flagship-review.
+
 ## Open werk
 
 ### 29. Er is nog geen afzonderlijke productie-Compose en probe [flagship-review]
 
-Wacht op: DKA-111.
+DKA-111 geleverd op 21 december.
 
 **Goed gedaan:** [bouwbrief](briefs/item-29-productiecompose.md). Productie krijgt eigen resources, credentials, projectregister en probe, zonder stagingdata of -routes. Neem de goedgekeurde versie met gebruiksmeting op in de productieproef.
 
