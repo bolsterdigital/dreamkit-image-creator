@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen claims.
+- Item 5: mbp, productievoorproef, 21 december 2026.
 
 ## Open werk
 
@@ -20,7 +20,7 @@ Wacht op: DKD-46. Docs heeft de [27 beelden en schermnamen](../reports/dki-9-han
 
 ### 5. De beeldmaker draait alleen op besloten staging [workhorse]
 
-Wacht op: DKP-57. [Item 29](done/item-29-productiecompose.md) is goedgekeurd op `bbd5a45`. Gebruiksmeting staat standaard uit.
+DKP-57 geleverd: [Portal-configuratie, proef en activeringsrecept](../reference/production-app.md#portal-dkp-57--dki-35). [Item 29](done/item-29-productiecompose.md) is goedgekeurd op `bbd5a45`. Gebruiksmeting staat standaard uit.
 
 **Goed gedaan:** volg het [productiedraaiboek](../reference/production-app.md) met de skill `livegang`. Herhaal de capaciteitsproef BA-164/DKI-34 (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`). De preflight gaf 67% schijfgebruik. Meet schijf, RAM, swap, overige services en rollbackruimte vóór, tijdens en na productiebuild, runtime en eerste back-up. Meld bytes, piek en uitkomst of blokkade aan Bolster. Vereis vóór vrijgave de beschermde proef, DINF-13, herstel- en meldingsproeven en Jaaps akkoord.
 

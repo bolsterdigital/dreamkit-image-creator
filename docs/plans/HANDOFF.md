@@ -1,11 +1,10 @@
 **Rol:** stuur
-Wacht op: DKP-57 (dreamkit-portal--from--dreamkit-image-creator--2026-12-21.md), vrij bij outcome delivered
 
 # Productie-uitrol item 5, tier workhorse
 
 ## Stand bij vertrek
 
-21 december 2026. Item 29 is gemerged in [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26) op `03fa65667bd81d7b23c7f1669edced5e5a6415d1`. De [onafhankelijk goedgekeurde SHA](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26#pullrequestreview-6443267784) is `bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad`. Alleen TODO en handoff verschillen tussen beide versies. [Volledige PR-verificatie](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50828106166), lokale tests en de twee lokale Docker-stacks zijn groen. Staging en de productiehost zijn niet gewijzigd. DKA-111 is geleverd. Portal moet de getoetste configuratie met SHA en activerings- en herstelrecept leveren.
+21 december 2026. Item 29 is gemerged in [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26) op `03fa65667bd81d7b23c7f1669edced5e5a6415d1`. De [onafhankelijk goedgekeurde SHA](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26#pullrequestreview-6443267784) is `bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad`. Alleen TODO en handoff verschillen tussen beide versies. [Volledige PR-verificatie](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50828106166), lokale tests en de twee lokale Docker-stacks zijn groen. Staging en de productiehost zijn niet gewijzigd. DKA-111 is geleverd. DKP-57 is geleverd met DKI-35. Zie de verwerkte terugmelding in het productiedraaiboek.
 
 ## Opdracht
 
