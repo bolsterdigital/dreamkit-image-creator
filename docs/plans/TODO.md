@@ -4,15 +4,15 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 5 - op mbp - `ops/item-5-protected-resume` - klaar als: beschermde productieprobe herhaald en DNS-publicatiebriefing met bewijs afgeleverd.
+Geen claims.
 
 ## Open werk
 
-### 5. De beschermde productievoorproef kan worden hervat [workhorse]
+### 5. De beschermde productievoorproef wacht op DNS en TLS [workhorse]
 
-[DKI-36](done/dki-36-probe-traefik-503.md) is geleverd. Gebruik probe `148e86d` met runtime `bbd5a45`. [Eerste productievoorproef](../reports/item-5-productievoorproef-2026-12-21.md) geslaagd tot de routercontrole. App gestopt, DB gezond, DNS nog afwezig. Herhaal init en kopie niet. [Portal is voorbereid](../reference/production-app.md#portal-dkp-57--dki-35). Gebruiksmeting staat standaard uit.
+Wacht op: DINF-19 (`dreamkit-infra--from--dreamkit-image-creator--2026-12-21--3.md`). De [herhaalde beschermde productievoorproef](../reports/item-5-productievoorproef-2026-12-21.md#hervatting-en-tweede-anonieme-buitenproef) is geslaagd. Gebruik probe `148e86d` met runtime `bbd5a45`. App en DB healthy, alle elf productiechallenges en twintig negatieve routes bevestigd. DNS-publicatie gevraagd. [Portal is voorbereid](../reference/production-app.md#portal-dkp-57--dki-35). Gebruiksmeting staat standaard uit.
 
-**Goed gedaan:** volg het [draaiboek](../reference/production-app.md) met `livegang`. Herhaal de anonieme proef vóór DNS. Controleer BA-174 voor de eerste back-up en meldingsproeven. Vereis herstel, DINF-13 en Jaaps akkoord vóór vrijgave.
+**Goed gedaan:** volg het [draaiboek](../reference/production-app.md) met `livegang`. Controleer na DINF-19 geldige TLS en herhaal de volledige beschermde probe. Toets Auth, Portal, echte PNG en Plausible. Controleer BA-174 voor de eerste back-up en meldingsproeven. Vereis herstel, DINF-13 en Jaaps akkoord vóór vrijgave.
 
 **Klaar als:** een redacteur via Portal inlogt en een beeld downloadt, de productieprobe slaagt, Plausible de meting ontvangt en BA-164 het bewijs van DKI-34 heeft, inclusief de eerste back-up (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`).
 
