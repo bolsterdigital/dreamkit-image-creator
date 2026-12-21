@@ -1,5 +1,4 @@
-// Postgres through Kysely. The server migrates before it listens (hooks.server.ts),
-// so a failed migration stops the start.
+// Postgres through Kysely. Startup checks the schema before the server listens.
 import { Kysely, PostgresDialect } from 'kysely';
 import { Migrator } from 'kysely/migration';
 import pg from 'pg';

@@ -33,4 +33,6 @@ jobs:
       - run: npm run verify
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npx playwright test
+        env:
+          E2E_DB_RUNTIME: 1
       - run: npm run test:package -- --project=chromium

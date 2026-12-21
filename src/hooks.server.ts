@@ -3,7 +3,7 @@ import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
 import { projectAccess, type Access } from '#lib/server/access.ts';
 import { registry, sessions, settings } from '#lib/server/auth.ts';
 import { database } from '#lib/server/database.ts';
-import { migrate } from '#lib/server/db/index.ts';
+import { initializeDatabase } from '#lib/server/db/production.ts';
 // Loaded here so that invalid destinations stop the app at the start.
 import '#lib/server/destinations.ts';
 import { reason } from '#lib/server/session.ts';
@@ -11,7 +11,7 @@ import { reason } from '#lib/server/session.ts';
 /** Runs before the server listens: no database or a failed migration stops the start. */
 export const init: ServerInit = async () => {
   if (!database) throw new Error('DATABASE_URL is missing');
-  await migrate(database);
+  await initializeDatabase(database);
 };
 
 async function readAccess({ cookies }: RequestEvent, projectKey: string): Promise<Access> {

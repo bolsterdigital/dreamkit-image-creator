@@ -1,4 +1,4 @@
-// The one database of this process. The server migrates it before it listens.
+// The one database of this process. The server checks its schema before it listens.
 import { error } from '@sveltejs/kit';
 import { createDatabase, type Db } from './db/index.ts';
 

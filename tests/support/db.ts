@@ -8,6 +8,7 @@ import pg from 'pg';
 import type { DraftBrandProfile } from '../../src/lib/brand/profile.ts';
 import { seedProfiles } from '../../src/lib/server/brands.ts';
 import { createDatabase, migrate, type Db } from '../../src/lib/server/db/index.ts';
+import { migrateProduction } from '../../src/lib/server/db/production.ts';
 
 export function adminUrl() {
   const url = process.env.DATABASE_URL;
@@ -44,6 +45,25 @@ export async function createFreshDatabase(
       await admin(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
     },
   };
+}
+
+/** A disposable, restricted login for the browser app; the harness keeps the
+ * owner connection for fixture resets. Drop the test database before the role. */
+export async function createRuntimeLogin(db: Db, databaseUrl: string) {
+  const name = 'image_creator_runtime_' + randomBytes(6).toString('hex');
+  const password = randomBytes(16).toString('hex');
+  const url = new URL(databaseUrl);
+  const database = sql.id(url.pathname.slice(1));
+  const role = sql.id(name);
+  await sql`CREATE ROLE ${role} LOGIN NOINHERIT PASSWORD ${sql.lit(password)}`.execute(db);
+  await sql`REVOKE ALL ON DATABASE ${database} FROM PUBLIC`.execute(db);
+  await sql`GRANT CONNECT ON DATABASE ${database} TO ${role}`.execute(db);
+  await sql`REVOKE ALL ON SCHEMA public FROM PUBLIC`.execute(db);
+  await sql`GRANT USAGE ON SCHEMA public TO ${role}`.execute(db);
+  await migrateProduction(db, name);
+  url.username = name;
+  url.password = password;
+  return { url: url.href, drop: () => admin(`DROP ROLE ${name}`) };
 }
 
 /** For a test file: one database for all its tests, dropped at the end. */
