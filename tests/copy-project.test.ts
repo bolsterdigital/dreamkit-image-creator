@@ -12,6 +12,7 @@ import {
   saveDraft,
   publishedProfiles,
   fontFile,
+  startingContent,
 } from '../src/lib/server/brands.ts';
 import { addLogo, normalizeLogo, logoFile } from '../src/lib/server/logos.ts';
 import { copyDreamkit, inspectDreamkit } from '../src/lib/server/db/copy-project.ts';
@@ -247,6 +248,53 @@ test('a write or verification fault rolls back the complete copy', async () => {
   await sql`DROP TRIGGER refuse ON brand_profile_revisions; DROP FUNCTION refuse_copy()`.execute(
     target.db,
   );
+});
+
+test('invalid catalogue keys, families and weights in drafts and revisions prevent copy and inspection', async () => {
+  const invalid = await createFreshDatabase('copy_invalid_fonts');
+  try {
+    const expected = await copyDreamkit(source.db, invalid.db);
+    const { content: archivedContent } = await invalid.db
+      .selectFrom('brand_profile_drafts')
+      .select('content')
+      .where('profile_id', '=', archived)
+      .executeTakeFirstOrThrow();
+    // Simulate malformed stored data in an offline, disposable catalogue only.
+    await sql`ALTER TABLE brand_profile_revisions DISABLE TRIGGER brand_profile_revisions_unchanging`.execute(
+      invalid.db,
+    );
+    for (const [table, column] of [
+      ['brand_profile_drafts', 'content'],
+      ['brand_profile_revisions', 'document'],
+    ] as const) {
+      for (const role of ['heading', 'body'] as const) {
+        const valid = startingContent.typography[role];
+        const invalidFonts = [
+          { ...valid, face: { kind: 'catalog', key: 'unknown-catalog-font' } },
+          { ...valid, family: 'Wrong family' },
+          { ...valid, weight: 450 },
+          { family: 'Poppins', weight: 900, face: { kind: 'catalog', key: 'poppins' } },
+        ];
+        for (const font of invalidFonts) {
+          await sql`UPDATE ${sql.id(table)} SET ${sql.id(column)} = jsonb_set(${sql.id(column)}, ARRAY['typography', ${role}], ${JSON.stringify(font)}::jsonb) WHERE profile_id = ${archived}`.execute(
+            invalid.db,
+          );
+          await assert.rejects(copyDreamkit(invalid.db, target.db), /Invalid catalogue font/);
+          await empty(target.db);
+          await assert.rejects(inspectDreamkit(invalid.db), /Invalid catalogue font/);
+        }
+        await sql`UPDATE ${sql.id(table)} SET ${sql.id(column)} = jsonb_set(${sql.id(column)}, ARRAY['typography', ${role}], ${JSON.stringify(archivedContent.typography[role])}::jsonb) WHERE profile_id = ${archived}`.execute(
+          invalid.db,
+        );
+      }
+    }
+    await sql`ALTER TABLE brand_profile_revisions ENABLE TRIGGER brand_profile_revisions_unchanging`.execute(
+      invalid.db,
+    );
+    assert.deepEqual(await inspectDreamkit(invalid.db), expected);
+  } finally {
+    await invalid.drop();
+  }
 });
 
 test('two concurrent copy attempts produce one complete, unmodified Dreamkit catalogue', async () => {

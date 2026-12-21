@@ -1,14 +1,28 @@
 -- Run once as the administrator of a dedicated, new Postgres cluster, connected
 -- to image_creator. Supply the two passwords through the psql environment.
 \set ON_ERROR_STOP on
+\set ECHO none
+\set VERBOSITY terse
+-- Disable query text logging for this connection before interpolating secrets.
+-- Set transaction sampling before BEGIN so the bootstrap is never sampled.
+SET log_transaction_sample_rate = 0;
+SET log_statement = 'none';
+SET log_min_duration_statement = -1;
+SET log_min_duration_sample = -1;
+SET log_min_error_statement = 'panic';
+SET log_error_verbosity = 'terse';
+SET debug_print_parse = off;
+SET debug_print_rewritten = off;
+SET debug_print_plan = off;
+\set owner_password ''
+\set runtime_password ''
 \getenv owner_password IMAGE_CREATOR_DB_OWNER_PASSWORD
 \getenv runtime_password IMAGE_CREATOR_DB_RUNTIME_PASSWORD
 SELECT length(:'owner_password') > 0 AND length(:'runtime_password') > 0
   AND :'owner_password' <> :'runtime_password' AS distinct_passwords \gset
 \if :distinct_passwords
 \else
-  \echo Supply two distinct non-empty database passwords.
-  SELECT 1 / 0;
+  DO $$ BEGIN RAISE EXCEPTION 'Supply two distinct non-empty database passwords'; END $$;
 \endif
 BEGIN;
 DO $$

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { sql } from 'kysely';
 import { draftBrandProfile } from '../../brand/profile.ts';
+import { FONTS, hasWeight, isFontKey } from '../../brand/fonts.ts';
 import { requireCurrentSchema } from './production.ts';
 import { migrations } from './migrations.ts';
 import type { Db } from './index.ts';
@@ -110,7 +111,14 @@ function validateCatalogue(snapshot: Snapshot) {
     }
     const { typography, logo } = parsed.data;
     for (const { family, weight, face } of [typography.heading, typography.body]) {
-      if (face.kind === 'asset') {
+      if (face.kind === 'catalog') {
+        if (
+          !isFontKey(face.key) ||
+          FONTS[face.key].family !== family ||
+          !hasWeight(face.key, weight)
+        )
+          throw new Error('Invalid catalogue font reference');
+      } else {
         const font = fonts.get(face.asset.id);
         if (
           !font ||
