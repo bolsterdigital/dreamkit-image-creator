@@ -4,9 +4,19 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 5: mbp, productievoorproef, 21 december 2026.
+Geen claims.
 
 ## Open werk
+
+### DKI-36. De productieprobe weigert Traefiks generieke 503 [flagship-review]
+
+Blokkeert hervatting item 5. [Brief](briefs/dki-36-probe-traefik-503.md), [werkelijk bewijs](../reports/item-5-productievoorproef-2026-12-21.md#eerste-anonieme-buitenproef-en-stop).
+
+**Wat is er aan de hand:** de bedoelde host is aantoonbaar beschermd, maar de negatieve hostproef weigert de generieke proxytekst `no available server` bij 503. De productie-app is gestopt.
+
+**Goed gedaan:** beperk de acceptatie van die tekst tot status 503 binnen de bestaande negatieve-routeringscontrole. Test tegenproeven op appheaders, vervuilde body, andere status en credentials.
+
+**Klaar als:** gerichte tests, CI en onafhankelijke flagship-review op de actuele SHA zijn groen en het herstel kan via item 5 worden beproefd.
 
 ### 9. De editor linkt nog niet naar de handleiding voor redacteuren [workhorse]
 
@@ -18,9 +28,9 @@ Wacht op: DKD-46. Docs heeft de [27 beelden en schermnamen](../reports/dki-9-han
 
 **Klaar als:** de link op staging staat en een browserproef bevestigt dat hij naar de gepubliceerde pagina leidt.
 
-### 5. De beeldmaker draait alleen op besloten staging [workhorse]
+### 5. De beschermde productievoorproef wacht op herstel [workhorse]
 
-DKP-57 geleverd: [Portal-configuratie, proef en activeringsrecept](../reference/production-app.md#portal-dkp-57--dki-35). [Item 29](done/item-29-productiecompose.md) is goedgekeurd op `bbd5a45`. Gebruiksmeting staat standaard uit.
+DKP-57 geleverd: [Portal-configuratie, proef en activeringsrecept](../reference/production-app.md#portal-dkp-57--dki-35). [Item 29](done/item-29-productiecompose.md) is goedgekeurd op `bbd5a45`. Gebruiksmeting staat standaard uit. Wacht op DKI-36 (onafhankelijke review en merge). [Eerste productievoorproef](../reports/item-5-productievoorproef-2026-12-21.md): build, bootstrap, gescheiden rollen, projectkopie en dump geslaagd; app gestopt, DB gezond, DNS nog afwezig. Herhaal init/kopie niet.
 
 **Goed gedaan:** volg het [productiedraaiboek](../reference/production-app.md) met de skill `livegang`. Herhaal de capaciteitsproef BA-164/DKI-34 (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`). De preflight gaf 67% schijfgebruik. Meet schijf, RAM, swap, overige services en rollbackruimte vóór, tijdens en na productiebuild, runtime en eerste back-up. Meld bytes, piek en uitkomst of blokkade aan Bolster. Vereis vóór vrijgave de beschermde proef, DINF-13, herstel- en meldingsproeven en Jaaps akkoord.
 

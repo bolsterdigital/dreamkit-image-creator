@@ -1,6 +1,6 @@
 # Beeldmaker naar productie
 
-Status 21 december 2026: voorbereiding van item 5. Dit is het uitvoeringsdraaiboek voor de eerste productiedienst. De uitvoering en vrijgave volgen na de afzonderlijk beoordeelde bouwbrieven. Staging draait besloten; [de laatste geslaagde proef](../plans/done/item-17-huisstijl.md) en [stagingdraaiboek](staging-app.md) blijven het referentiepunt voor herhaling.
+Status 21 december 2026: [eerste beschermde toepassing](../reports/item-5-productievoorproef-2026-12-21.md). Productieapp is gebouwd, database gevuld en geverifieerd; de app is gestopt na een negatieve routeringscontrole (DKI-36). DNS, acceptatie en vrijgave volgen na onafhankelijk beoordeeld herstel. Dit is het uitvoeringsdraaiboek voor de eerste productiedienst. Staging draait besloten; [de laatste geslaagde proef](../plans/done/item-17-huisstijl.md) en [stagingdraaiboek](staging-app.md) blijven het referentiepunt voor herhaling.
 
 ## 1. Doel en uitgangspunten
 
@@ -25,7 +25,7 @@ Status 21 december 2026: voorbereiding van item 5. Dit is het uitvoeringsdraaibo
 | DINF-12 (geleverd)     | Dreamkit Infra | Productienaam, DNS-publicatierecept, Plausible-site en monitorvoorbereiding         |
 | BA-163 (geleverd)      | Bolster admin  | Hostinventaris, repo-toegang en bewijs van bestaande backup-/restoreroute           |
 | DKA-111 (geleverd)     | Dreamkit Auth  | Gereviewde productieclient, grants en exacte openbare waarden                       |
-| DKP-57 (geleverd)     | Portal         | Gereviewd productieregister en activerings-/rollbackrecept                          |
+| DKP-57 (geleverd)      | Portal         | Gereviewd productieregister en activerings-/rollbackrecept                          |
 | BA-164                 | Bolster admin  | Capaciteit en ruimte voor daadwerkelijke productiebuild en rollback vóór toepassing |
 | DINF-13                | Dreamkit Infra | Onafhankelijke detectie van uitblijvende of falende backup, vóór publieke vrijgave  |
 

@@ -1,19 +1,20 @@
-**Rol:** stuur
+**Rol:** uitvoer
 
-# Productie-uitrol item 5, tier workhorse
+# DKI-36 productieprobe 503, tier flagship-review
 
 ## Stand bij vertrek
 
-21 december 2026. Item 29 is gemerged in [PR #26](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26) op `03fa65667bd81d7b23c7f1669edced5e5a6415d1`. De [onafhankelijk goedgekeurde SHA](https://github.com/bolsterdigital/dreamkit-image-creator/pull/26#pullrequestreview-6443267784) is `bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad`. Alleen TODO en handoff verschillen tussen beide versies. [Volledige PR-verificatie](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50828106166), lokale tests en de twee lokale Docker-stacks zijn groen. Staging en de productiehost zijn niet gewijzigd. DKA-111 is geleverd. DKP-57 is geleverd met DKI-35. Zie de verwerkte terugmelding in het productiedraaiboek.
+21 december 2026. [Eerste beschermde toepassing](../reports/item-5-productievoorproef-2026-12-21.md): productieapp op de gereviewde SHA `bbd5a45b5eff3a82984cc088cc6cbf7fa55bc3ad` gebouwd, eigen DB gezond en uitsluitend echte Dreamkit-project gekopieerd. Alle elf bedoelde HTTPS-routes gaven de juiste productie-Basic-challenge. De negatieve hostprobe kreeg een generieke Traefik-503 (`no available server`), die het exacte probecontract niet accepteert. App gestopt, DB en dumps behouden, DNS NXDOMAIN. Staging en Portal onaangetast.
 
 ## Opdracht
 
-1. Lees het leveringsbewijs van DKP-57, [item 5](TODO.md) en het [productiedraaiboek](../reference/production-app.md). Laad `livegang` en `ci-inrichting`. Controleer goedkeuring en CI van de toe te passen SHA en herhaal de capaciteitsmeting vóór de build. DKI-34 is geadopteerd met preflight 67%. Houd het bij item 5 tot echte metingen van build, runtime en eerste back-up met bytes en piek aan BA-164 zijn teruggeleverd.
-2. Voer de beschermde voorproef uit volgens § 3 en 4. Controleer de effectieve beschermde Raw Compose vóór routeractivatie, eigen credentials, database, projectkopie en terugweg. Vraag Infra pas met het beschermde routerbewijs om DNS-publicatie. Verifieer alle adressen, grant, Portal-route, Plausible-ontvangst op de juiste site en beide back-updoelen met herstelproef.
-3. Vereis voor vrijgave het bewijs van DINF-13, de werkelijke meldingsproeven en Jaaps akkoord volgens § 5. Pas daarna § 6 toe. Vraag na de vrijgaveprobe Infra om monitoractivatie en Portal om activering. Laat de eigenaren hun onderdeel uitvoeren. Bewijs de eerste echte download en de nachtelijke back-upcyclus. Volg bij afwijking de stop- en herstelroute.
-4. Werk de briefings met bewijs bij, behoud de wachtende punten en overschrijf deze handoff voor het passende vervolg.
+1. Claim DKI-36 en voer de [bouwbrief](briefs/dki-36-probe-traefik-503.md) uit op een branch. Laad de relevante verificatie-afspraken en bouw de kleinst mogelijke status-/body-aanpassing met de gerichte tegenproeven.
+2. Verifieer, open één PR voor onafhankelijke flagship-review. Houd de productieapp gestopt en behoud de bestaande DB.
+3. Overschrijf deze handoff voor die onafhankelijke PR-review en merge. Daarna item 5 hervatten volgens het doorgeefblok, met behoud van wachtende punten.
 
 ## Doorgeefblok
+
+- **Item 5, beschermde productievoorproef. Wacht op: DKI-36** (goedgekeurde en gemergde probe). Stuur, tier `workhorse`. Lees [bewijs en hervatting](../reports/item-5-productievoorproef-2026-12-21.md) en [productiedraaiboek](../reference/production-app.md). Controleer nieuwe probe-SHA/CI en ongewijzigde runtime-inputs van de goedgekeurde image, capaciteit, exacte effectieve Raw Compose, eigen htpasswd en DB/rollen nog intact. Hervat uitsluitend de beschermde app zonder bootstrap/kopie. Herhaal alle anonieme IP/SNI-routes en negatieve routing met de beoordeelde probe (TLS-uitzondering alleen vóór DNS voor anonieme aanvragen). Pas bij geslaagd resultaat Infra om DNS-publicatie vragen. Daarna valide TLS-probe, Auth/Portal A/B/C, intrekkingen en mailroutes, Plausible-ontvangst, beide off-host backupdoelen en restore, BA-164/DKI-34 nameting eerste backup. DINF-13 en daadwerkelijke meldingsproeven en Jaaps akkoord vóór vrijgave. Na geslaagde vrijgaveprobe afzonderlijke briefing aan Portal/Infra voor activering/monitor. Echte download en nachtelijke backup bewijzen. Zie § 3–6. Herhaal geen bootstrap of projectkopie. Bij afwijking stop productieapp en behoud database.
 
 - **Item 9, link in de editor. Wacht op: DKD-46** (`dreamkit-docs--from--dreamkit-image-creator--2026-12-17.md`, vrij bij `outcome: delivered`). De briefing is geadopteerd, op 21 december nog niet geleverd. Zodra Docs de pagina meldt, zie [TODO](TODO.md). Uitvoer, tier `workhorse`.
 
