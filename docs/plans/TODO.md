@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen actieve claims.
+- Item 27, mbp, sinds 2026-12-21. [PR #21](https://github.com/bolsterdigital/dreamkit-image-creator/pull/21) wacht op onafhankelijke workhorse-review, daarna patchpublicatie en besloten stagingproef.
 
 ## Open werk
 

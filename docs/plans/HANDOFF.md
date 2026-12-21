@@ -1,16 +1,17 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Bouw item 27, titelregelafstand, tier workhorse
+# Review-en-merge PR #21, tier workhorse
 
 ## Stand bij vertrek
 
-Jaap bevestigde de eerste echte Dreamkit-huisstijl op besloten staging (`3e83089`) en vond de grote titel optisch te ruim gezet. De algemene ontwerpregel voor meerregelige displaytekst staat in `ui-action-layout`, § Typografie van grote tekst. De productievoorbereiding voor item 5 is vastgelegd in het [draaiboek](../reference/production-app.md), in vier bouwbrieven en in de briefings DINF-12, BA-163, DKA-111 en DKP-57. Staging draait besloten; behoud de bestaande huisstijl en database.
+21 december 2026. [PR #21](https://github.com/bolsterdigital/dreamkit-image-creator/pull/21) op `f517e3212fad807b657bf0ee81ace317a82d08e6` levert item 27 en bevat 25 PNG's met [vergelijkingen en metingen](https://github.com/bolsterdigital/dreamkit-image-creator/blob/f517e3212fad807b657bf0ee81ace317a82d08e6/docs/reports/item-27/acceptatie.md). Bricolage Grotesque 800 op 134 px heeft regelafstand 142 px (was 161 px), afhankelijk van fontmetrics en werkelijke inktgrenzen. Lokaal geslaagd: verify (76/76), alle Chromium-proeven (67/67), pakketproef 0.1.1 in Chromium, Firefox en WebKit (3/3). Staging draait besloten op `3e83089` en bevat de door Jaap bevestigde Dreamkit-huisstijl. De openbare pakketversie is 0.1.0; 0.1.1 is voorbereid in de PR.
 
 ## Opdracht
 
-1. Claim [item 27](TODO.md#27-de-regels-van-een-grote-titel-staan-te-ver-uit-elkaar-workhorse) en lees de [bouwbrief](briefs/item-27-titelregelafstand.md) en `ui-action-layout`.
-2. Bouw en vergelijk de werkelijke renders, bewijs de bruikbare regelafstand en de overige gevallen uit de brief. Open één workhorse-PR, met de beelden in het bewijs. Na onafhankelijke review volgt de patchpublicatie en besloten stagingproef.
-3. Overschrijf deze handoff voor onafhankelijke review-en-merge en behoud het doorgeefblok en open punten.
+1. Review de actuele PR-head onafhankelijk tegen de [bouwbrief van item 27](briefs/item-27-titelregelafstand.md) en `ui-action-layout` (typografie van grote tekst). Bekijk de PNG's op werkelijke grootte en controleer de meet- en tekenlogica, letterextremen, éénregelige en lange titels, bijschrift, beide fotoformaten en logo. Controleer CI en pakketproef. Leg het oordeel met de volledige beoordeelde SHA vast in de PR. Merge bij akkoord uitsluitend die SHA met groene verplichte checks. Doe `merge-housekeeping`; item 27 blijft open tot publicatie en stagingproef zijn geleverd.
+2. Publiceer vanuit de goedgekeurde pakketbron `dreamkit-image-editor@0.1.1` volgens [DKI-23](../reports/dki-23/acceptatie.md#publicatie-19-december-2026), inclusief controle van archief tegen Git, registry-integriteit en schone openbare installatie. Verwachte integriteit uit de lokale proef staat in het PR-bewijs. Gebruik de bestaande npm-account. Publiceer een briefing aan `mycel` als aanvulling op MY-369 met de exacte nieuwe versie, SHA, integriteit en het beeldbewijs; noem MY-367. Volg het cross-repo-protocol.
+3. Rol de goedgekeurde patch op besloten staging uit volgens [het stagingdraaiboek](../reference/staging-app.md). Controleer de code en `deploy/` ten opzichte van de review, maak een nieuwe dump, behoud volume en bestaande runtime-instellingen, controleer `/health`, migraties, netwerk en probe. Toets in Beeld maken met de bestaande Dreamkit-huisstijl en synthetische titels in de tekstkaart en beide fotoformaten. Controleer de echte PNG op 100%, gelijkheid met preview, titel/bijschrift en de bestaande huisstijl zonder cataloguswijziging. Leg SHA, versie, PNG's en uitkomsten vast. Voor een noodzakelijke echte proef met Jaap gebruik de bestaande toetsprocedure. Sluit item 27 pas wanneer de acceptatie uit de brief is geleverd.
+4. Overschrijf deze handoff voor het volgende startbare werk of de wachtende vervolgstap en behoud het doorgeefblok en open punten.
 
 ## Doorgeefblok
 
