@@ -193,6 +193,68 @@ test('reject unexpected Host or HTTP forwarding to the app', async () => {
     );
 });
 
+test('Traefik generic 503 is accepted only as an exact negative routing response', async () => {
+  const unavailable: Answer = { status: 503, headers: {}, body: 'no available server\n' };
+  const negativeAnswers: Answer[] = [
+    { ...unavailable, status: 404 },
+    { ...unavailable, status: 200 },
+    { ...unavailable, body: 'no available server\n{"profiles":["unexpected"]}' },
+    { ...unavailable, body: 'no available server with unexpected content\n' },
+    { ...unavailable, headers: { 'cache-control': 'private, no-store' } },
+    { ...unavailable, headers: { 'x-robots-tag': 'noindex, nofollow' } },
+    { ...unavailable, headers: { 'www-authenticate': basic.headers['www-authenticate'] } },
+  ];
+  for (const phase of ['protected', 'released'] as const) {
+    const negativeRoutes = new Set<string>();
+    let reads = 0;
+    await probe(
+      ips,
+      sha,
+      phase,
+      () => {
+        reads++;
+        assert.equal(negativeRoutes.size, 16);
+        return 'synthetic:synthetic';
+      },
+      async (ip, route, auth) => {
+        if (route.host && !route.protocol) {
+          assert.equal(auth, undefined);
+          negativeRoutes.add(`${ip} ${route.host} ${route.path}`);
+          return unavailable;
+        }
+        if (route.protocol) return app(route);
+        return phase === 'protected' && !auth ? basic : app(route);
+      },
+    );
+    assert.equal(negativeRoutes.size, 16);
+    assert.equal(reads, phase === 'protected' ? 1 : 0);
+
+    for (const ip of ips) {
+      for (const foreignHost of ['probe.invalid', ip.includes(':') ? `[${ip}]` : ip]) {
+        for (const answer of negativeAnswers) {
+          await assert.rejects(
+            probe(
+              ips,
+              sha,
+              phase,
+              () => assert.fail('asked for access before verifying refusals'),
+              async (address, route, auth) => {
+                if (route.host && !route.protocol) {
+                  assert.equal(auth, undefined);
+                  return address === ip && route.host === foreignHost ? answer : unavailable;
+                }
+                if (route.protocol) return app(route);
+                return phase === 'protected' && !auth ? basic : app(route);
+              },
+            ),
+            /Onverwachte routing/,
+          );
+        }
+      }
+    }
+  }
+});
+
 test('protected rejects every incorrect or ambiguous Basic realm before reading access', async () => {
   const expected = basic.headers['www-authenticate'];
   for (const challenge of [

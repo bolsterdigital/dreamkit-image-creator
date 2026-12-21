@@ -164,6 +164,7 @@ function refusedRouting(answer: Answer, route: Route) {
     answer.headers['www-authenticate']
   )
     return false;
+  if (code === 503 && answer.body === 'no available server\n') return true;
   if ([400, 403, 404, 421, 503].includes(code)) {
     const body = answer.body.trim();
     return (
