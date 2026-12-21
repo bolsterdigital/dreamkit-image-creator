@@ -1,6 +1,6 @@
 # Item 28 · Productiedatabase met begrensde runtime-rechten
 
-Status: uitvoeringsklaar, 2026-12-21. Tier `flagship-review`. [Productiedraaiboek](../../reference/production-app.md). Onderdeel van item 5.
+Status: afgerond na [onafhankelijke review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/22#pullrequestreview-6439646769) en merge op `a85d2b9`, 2026-12-21. Tier `flagship-review`. [Productiedraaiboek](../../reference/production-app.md). Onderdeel van item 5.
 
 ## Doel en context
 
@@ -14,6 +14,6 @@ De stagingapp gebruikt dezelfde Postgres-superuser voor bootstrap, migraties en 
 
 ## Acceptatie
 
-- [ ] Verse database en upgrade vanaf migratie 002; applicatiegebruik met beperkte rol aantoonbaar geslaagd, verboden beheer/DDL en wijziging van gepubliceerde revisies/assets aantoonbaar geweigerd. Mislukte migratie stopt start zonder half resultaat.
-- [ ] Kopieerproef op twee synthetische databases, waaronder twee projecten. Doel bevat alleen Dreamkit-proefrijen met identieke revisie-, font- en logohashes. Rol- en exportproeven, `npm run verify` en bestaande browserproeven groen.
-- [ ] Onafhankelijke flagship-review van de exacte SHA, inclusief terugzetprocedure. Uitrol en echte catalogusoverdracht worden pas in item 5 uitgevoerd.
+- [x] Verse database en upgrade vanaf migratie 002; applicatiegebruik met beperkte rol aantoonbaar geslaagd, verboden beheer/DDL en wijziging van gepubliceerde revisies/assets aantoonbaar geweigerd. Mislukte migratie stopt start zonder half resultaat.
+- [x] Kopieerproef op twee synthetische databases, waaronder twee projecten. Doel bevat alleen Dreamkit-proefrijen met identieke revisie-, font- en logohashes. Rol- en exportproeven, `npm run verify` en bestaande browserproeven groen.
+- [x] Onafhankelijke flagship-review van de exacte SHA, inclusief terugzetprocedure. Uitrol en echte catalogusoverdracht worden pas in item 5 uitgevoerd.

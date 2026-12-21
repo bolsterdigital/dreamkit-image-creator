@@ -31,3 +31,4 @@
 - 2026-12-21 Item 27, [PR #21](https://github.com/bolsterdigital/dreamkit-image-creator/pull/21) · `a05f171`. Onafhankelijke review en lokale editorproef met Dreamkit revisie 1 geslaagd. Item blijft open voor npm-publicatie en uitrol/proef op besloten staging.
 
 - 2026-12-21 Item 27 afgerond. [0.1.1 op npm](https://www.npmjs.com/package/dreamkit-image-editor/v/0.1.1), schone installatie en besloten stagingproef met Dreamkit revisie 1 geslaagd op `a05f171`; MY-370 vult MY-369 en MY-367 aan. [Bouwbrief](item-27-titelregelafstand.md) en [acceptatiebewijs](../../reports/item-27/acceptatie.md).
+- 2026-12-21, item 28, [PR #22](https://github.com/bolsterdigital/dreamkit-image-creator/pull/22) · `a85d2b9`. [Beperkte runtime, projectkopie en herstel](item-28-productiedatabase.md) onafhankelijk getoetst. Uitrol bij item 5.

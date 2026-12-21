@@ -54,4 +54,6 @@ Het tweede uitvoermanifest was gelijk voor kopie, herkopie na lege restore, gevu
 
 De herhaalde `npm run verify` gaf 84 geslaagde tests, 0 typefouten of waarschuwingen en een geslaagde formatcontrole en build. `E2E_DB_RUNTIME=1 npx playwright test` 67 browserproeven geslaagd. `E2E_DB_RUNTIME=1 npm run test:package -- --project=chromium` 1 proef geslaagd met schone externe package-host, productie-CSP, twee talen, identieke PNG-bytes en pixels. De runtime-image is opnieuw gebouwd uit de getrackte bestanden met het herstelde kopiescript. De tijdelijke clusters en dumps zijn opgeruimd.
 
-De onafhankelijke flagship-review en merge van de nieuwe head-SHA zijn het resterende acceptatiecriterium. De echte overdracht, daadwerkelijke PNG-vergelijking van staging-/productiehuisstijl en off-host restore via de back-upketen volgen in item 5.
+## Onafhankelijke review en merge
+
+De [onafhankelijke flagship-review](https://github.com/bolsterdigital/dreamkit-image-creator/pull/22#pullrequestreview-6439646769) van `02366ba3f948c4dce15d380d09251d45f82ecc5e` bevestigde de vier herstelpunten. De reviewer gebruikte een eigen synthetische bron met ook een profiel dat alleen een concept had. Alle vijf tellingen en hashes kwamen na beide herstelroutes overeen. Lokaal slaagden 84 tests, 67 Chromium-proeven en de pakketproef. Beide CI-runs waren groen. De merge op `a85d2b9` sluit item 28 af. De echte overdracht, daadwerkelijke PNG-vergelijking van staging-/productiehuisstijl en off-host restore via de back-upketen volgen in item 5.
