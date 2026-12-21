@@ -99,3 +99,7 @@ Geen open signalen. [PR #4](https://github.com/bolsterdigital/dreamkit-image-cre
 ### 2026-12-21 - Merge-housekeeping PR #24 (CI-optimalisatie)
 
 [PR #24](https://github.com/bolsterdigital/dreamkit-image-creator/pull/24) geregistreerd. Ongepland werk op rechtstreeks verzoek van Jaap; de bestaande claim van item 30 blijft staan. Eén open signaal, geen conflict. Van twee naar drie merges sinds de audit, onder de auditdrempel.
+
+### 2026-12-21 - Merge-housekeeping PR #23 (item 30)
+
+[PR #23](https://github.com/bolsterdigital/dreamkit-image-creator/pull/23) geregistreerd. Item 30 gesloten en claim vrij. Item 29 wacht op DKA-111. Repo-root schoon. Van drie naar vier merges sinds de audit, één bestaand signaal en geen conflict. Onder de auditdrempel.
