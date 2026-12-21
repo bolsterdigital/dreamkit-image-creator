@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- Item 30 - op mbp - `item-30-gebruiksmeting` - klaar als: PR met getoetste vaste pageview en download klaar voor onafhankelijke flagship-review.
+- Item 30 - op mbp - `item-30-gebruiksmeting` - [PR #23](https://github.com/bolsterdigital/dreamkit-image-creator/pull/23), wacht op onafhankelijke flagship-review.
 
 ## Open werk
 

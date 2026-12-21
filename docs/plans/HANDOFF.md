@@ -1,13 +1,17 @@
-**Rol:** uitvoer
+**Rol:** stuur
 
-# Bouw item 30, geaggregeerde gebruiksmeting, tier flagship-review
+# Review-en-merge PR #23, tier flagship-review
+
+## Stand bij vertrek
+
+21 december 2026. [PR #23](https://github.com/bolsterdigital/dreamkit-image-creator/pull/23) op `item-30-gebruiksmeting`, head `d002e39b288d907a422abbb02f9cf476a07d8eb1`. Claim item 30 behouden. `npm run verify` gaf 84 tests en nul Svelte-fouten/waarschuwingen. De standaardbrowserrun gaf 68 geslaagde tests (inclusief staging), de afzonderlijke productie-originrun 6, de externe Chromium-pakketproef 1. Het [acceptatiebewijs op de PR-head](https://github.com/bolsterdigital/dreamkit-image-creator/blob/d002e39b288d907a422abbb02f9cf476a07d8eb1/docs/reports/item-30/acceptatie.md) bevat de werkelijk ontvangen verzoeken en tellingen. [CI push](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50799491803), [CI pull_request](https://github.com/bolsterdigital/dreamkit-image-creator/actions/runs/50799571149). Geen uitrol.
 
 ## Opdracht
 
-1. Lees de [bouwbrief](briefs/item-30-gebruiksmeting.md), het [productiedraaiboek](../reference/production-app.md) en de [TODO](TODO.md). Claim item 30 op een eigen branch. Item 28 is gemerged op `a85d2b9`. Staging en productie zijn ongewijzigd.
-2. Bouw de meting onafhankelijk van de productie-inrichting. Controleer het trackercontract via DINF-12. Gebruik voor de proef synthetische gegevens en een gesimuleerde ontvanger. Laat de echte ontvangstcontrole en uitrol bij item 5.
-3. Bewijs in de browser welke gegevens daadwerkelijk vertrekken, ook bij herladen, afmelden, CMS-export, geblokkeerde analytics en mislukte export. Controleer URL, referrer, payload en aantallen tegen de brief. Draai `npm run verify` en de browserproeven. Open één PR met bewijs voor onafhankelijke flagship-review.
-4. Controleer de briefings en overschrijf deze handoff voor onafhankelijke review en merge van die PR met de exacte SHA en tier `flagship-review`. Behoud het doorgeefblok en de overige open punten.
+1. Review onafhankelijk op klasse flagship, tegen de [bouwbrief](briefs/item-30-gebruiksmeting.md) en de gehele diff. Controleer de huidige head-SHA. Beoordeel in het bijzonder de autorisatie- en CSP-grens, standaard uit en server-/browser-origin, de vaste Plausible-payload, credentials, referrer, redirect, callbackmomenten en foutisolatie. DINF-12 kreeg de vaste site, eventroute en doelnaam als aanvulling. Werk alleen met synthetische gegevens.
+2. Herhaal `E2E_DB_RUNTIME=1 E2E_ANALYTICS=1 npx playwright test analytics` en de standaardbrowserproef, controleer de werkelijke HTTP-aanvragen bij de lokale TLS-ontvanger, inclusief afmelden, reload, foutpaden, beheer-naar-editor, verkeerd browseradres, CMS- en PNG-export en verbroken verbinding. Bevestig dat de bestaande editor- en pakketcontracten behouden zijn, de linkstijlen en bediening volgen de bestaande UI-gate.
+3. Controleer de algemene verificatie en twee groene CI-runs op de te beoordelen SHA. Leg het reviewoordeel en de beoordeelde SHA vast in de PR. Bij akkoord merge uitsluitend die SHA en voer `merge-housekeeping` uit, inclusief het sluiten van item 30 en vrijgeven van de claim. De echte Plausible-site, ontvangstcontrole en uitrol blijven bij item 5. Bij een bevinding die herstel vereist blijft de PR open en noteer je de concrete herstelopdracht.
+4. Check de briefings en overschrijf deze handoff voor het startbare vervolg. Controleer de wachtregels in het doorgeefblok, inclusief DKA-111 voor item 29. Behoud de overige open punten volgens `werkwijze`. Bij een rode review gaat de herstelopdracht voor.
 
 ## Doorgeefblok
 
