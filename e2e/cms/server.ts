@@ -1,4 +1,4 @@
-// A small CMS with two sites on one origin, as Mycel has them. It serves the
+// A small CMS with two sites on one origin, told apart by `site`. It serves the
 // example page and keeps uploads in memory. A real CMS also checks its session.
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -20,7 +20,7 @@ const script = readFileSync(new URL('media-page.js', import.meta.url));
 export function createCms(origin: string, imageCreator: string) {
   const token = randomUUID();
   const state = {
-    /** Cross-Origin-Opener-Policy of the page. Mycel sends one, WordPress does not. */
+    /** Cross-Origin-Opener-Policy of the page. WordPress sends none. */
     openerPolicy: undefined as string | undefined,
     projects: {} as Record<Site, string>,
     items: {} as Record<Site, Item[]>,

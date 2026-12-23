@@ -13,7 +13,7 @@ export interface Destination {
 
 const schema = 'dreamkit.image-export/draft-1';
 const handshakeTime = 3_000;
-// Mycel gives up after 120 seconds, so an answer still has time to arrive.
+// WordPress gives up after at most 135 seconds, so an answer still has time to arrive.
 const answerTime = 150_000;
 
 const envelope = { schema: z.literal(schema), project: z.string() };

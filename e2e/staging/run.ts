@@ -7,7 +7,7 @@
 //   ... run.ts --beelden                 the images of beelden.ts instead of the
 //                                         proof of steps.ts, in .scratch/dki-9
 //
-// Accounts work once in Mycel, so a failed step does not end the run. Fix the
+// The accounts live for one run, so a failed step does not end it. Fix the
 // steps and write a step name to .scratch/<dki-4|dki-9>/next, or "klaar" to stop.
 //
 // Exit: 0 when every step passed, a repaired one included; 3 when a step did
@@ -19,7 +19,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { redact as hide, signIn, type Account } from '../identity.ts';
-import { mycel, wordpress, type Cms } from './cms.ts';
+import { wordpress, type Cms } from './cms.ts';
 import { closeControl, revokeA, revokedA } from './control.ts';
 import { startEditor } from './editor.ts';
 
@@ -135,19 +135,12 @@ for (const [key, account] of [
 ] as const)
   projects.push({ key, account, context: await newContext(account.key) });
 
-// Only pilot-collectie has a WordPress site: beeldproef was temporary (item 16).
-const signInToMycel = (page: Page, account: Account, arrived: () => boolean) =>
-  signIn(page, account, async () => arrived(), rehearse);
+// Only pilot-collectie has a CMS site; pilot-atelier has no destination.
 const [user = '', password = ''] = lines('dk801-proef/wortelschot-redacteur.toegang');
 secrets.push(password);
 const sites: [Cms, Account][] = [
   [wordpress('wortelschot', 'pilot-collectie', 'Wortelschot', { user, password }), b],
 ];
-if (!rehearse)
-  sites.unshift(
-    [mycel('proefatelier', 'pilot-atelier', 'Proefatelier', signInToMycel, a), a],
-    [mycel('proefcollectie', 'pilot-collectie', 'Proefcollectie', signInToMycel, b), b],
-  );
 
 const desks: Desk[] = [];
 for (const [cms, account] of sites) {
@@ -219,7 +212,7 @@ async function attempt(name: string) {
 try {
   const { steps } = (await import(module)) as typeof import('./steps.ts');
   const chosen = process.argv.slice(2).filter((name) => !name.startsWith('--'));
-  const last = rehearse && !images ? ['rol-weg', 'geen-mediarecht', 'export-mycel'] : [];
+  const last = rehearse && !images ? ['rol-weg'] : [];
   const names = chosen.length ? chosen : Object.keys(steps).filter((x) => !last.includes(x));
   for (const name of names) {
     // After rol-weg, A cannot open the editor again to repair an earlier step.
