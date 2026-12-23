@@ -100,6 +100,22 @@ De app moet bij een leeg of achterlopend schema stoppen; de eerste build en DB-i
 
 Vraag Auth via een eigen briefing zodra de beschermde productieprobe slaagt om tijdelijke accounts A (beide productierollen, trapsgewijze intrekking van beheerrol en daarna redacteursrol), B (alleen staginggrant) en C (geen grant). Voer gezamenlijk login vanuit Portal, directe-routeweigering, beheer/POST, data/assetaanvragen, PNG, logout en gecontroleerde uitnodigings-, herstel- en eventuele MFA-/beveiligingsmails uit. Gebruik de [proefopzet van DKA-111](https://github.com/bolsterdigital/Dreamkit-Auth/blob/b88c140/docs/reference/dreamkit-image-creator.md). Lees de werkelijk ontvangen mails terug op eigen proefbestemming en controleer opruiming van tijdelijke accounts op ID en adres en het herstel van beide beginsituaties. Geen tijdelijke proefgrant of Basic Auth-account bij vrijgave.
 
+**Browserproef.** `e2e/productieproef/run.ts` doet het deel van A/B/C, de intrekkingen, de weigeringen, de PNG en de gebruiksmeting. Vanuit deze repo, op de beheer-Mac:
+
+1. Oefen met `npm run build` en `node e2e/productieproef/run.ts --rehearse`, en nog eens met `--meting`. Dat gebruikt de lokale productieopstelling met een nagemaakte Dreamkit ID, vraagt de lokale Postgres uit de README en raakt de echte dienst niet. Met `PROEF_PORT` kunnen twee repetities naast elkaar draaien.
+2. Draai de echte proef met één Touch-ID en een nieuw bewijsbestand:
+
+   ```sh
+   python3 ../dreamkit-auth/scripts/image-creator-productieproef.py run \
+     --evidence .scratch/dkp59-auth-readbacks.json -- node e2e/productieproef/run.ts --meting
+   ```
+
+   Gebruik `--meting` alleen als `IMAGE_CREATOR_ANALYTICS` op `1` staat; zonder die vlag keurt de proef elk verzoek aan Plausible af. Mislukt een stap, dan wacht het script en blijven de rollen staan: herstel `steps.ts` en schrijf de stapnaam, of `klaar`, naar `.scratch/item-5-productieproef/next`.
+
+3. Vergelijk `readbacks.json` uit de uitvoermap met het bewijsbestand van Auth en geef dat aan de kandidaatproef van Portal (DKP-59).
+
+De proef verstuurt alleen lege of ongeldige formulieren en publiceert dus niets. Bewijs de publicatie in de geïsoleerde herstelomgeving en vergelijk de catalogus op de host voor en na.
+
 Noteer per rij eigenaar, SHA/tijd, verwacht, waargenomen, geslaagd/mislukt/open en bewijs. Nog te verrichten vóór vrijgave:
 
 | Controle            | Verwacht                                                                                                                                                                                                                                                       | Eigenaar                        |

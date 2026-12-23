@@ -77,3 +77,25 @@ test('een antwoord zonder tijd is een fout, en de volgende poging vraagt opnieuw
   assert.equal(requests.length, 2);
   assert.deepEqual(out, ['fout: intrekken geweigerd: zonder reden', '2026-12-17T10:00:01.000Z']);
 });
+
+test('de productieproef leest de grants terug en trekt beide rollen apart in', async () => {
+  const { requests, out } = await run(
+    `out.push((await c.ask('readbacks')).readbacks);
+     out.push((await c.ask('revoke-brand a')).utc);
+     ${attempt}
+     await c.ask('revoke-brand a').catch((e) => out.push(e.message));`,
+    [
+      { ok: true, readbacks: { 'c-none': { result: [] } } },
+      { ok: true, revoked: 'a', utc: '2026-12-17T10:00:00.000Z' },
+      { ok: true, revoked: 'a', utc: '2026-12-17T10:00:01.000Z' },
+      { ok: false, error: 'verkeerde volgorde' },
+    ],
+  );
+  assert.deepEqual(requests, ['readbacks', 'revoke-brand a', 'revoke a', 'revoke-brand a']);
+  assert.deepEqual(out, [
+    { 'c-none': { result: [] } },
+    '2026-12-17T10:00:00.000Z',
+    '2026-12-17T10:00:01.000Z',
+    'intrekken geweigerd: verkeerde volgorde',
+  ]);
+});
