@@ -9,7 +9,7 @@ Zelfstandige beeldmaker voor organisaties, met een lichte WordPress-koppeling en
 
 ## Werkwijze
 
-- **Planning staat privé.** `docs/plans` is een symlink naar `../dreamkit-image-creator-planning`; planningcommits gaan in die repo. Deze repo is openbaar: bewijs met hostcapaciteit, resource-ID's, kluisverwijzingen of klantinformatie en nog open kwetsbaarheden horen in de planning. Op een verse checkout: `ln -s ../../dreamkit-image-creator-planning docs/plans`.
+- **Planning staat privé.** `docs/plans` is een symlink naar `../dreamkit-image-creator-planning`; planningcommits gaan in die repo. Deze repo is openbaar: bewijs met hostcapaciteit, resource-ID's, kluisverwijzingen of klantinformatie en nog open kwetsbaarheden horen in de planning. Op een verse checkout: `ln -s ../../dreamkit-image-creator-planning docs/plans`. Noem een briefing hier alleen bij haar sleutel, zonder link naar `_meta`.
 - **Licentie.** De app is AGPL-3.0-only, `packages/image-editor` is MIT. Neem code uit de app niet over in het pakket zonder die keuze bewust te maken.
 - **Nu** staat in `docs/plans/TODO.md`. Claimbord, top-down prioriteit en budget 300 regels.
 - **Briefs** staan in `docs/plans/briefs/`. Afgerond werk gaat naar `docs/plans/done/`.
