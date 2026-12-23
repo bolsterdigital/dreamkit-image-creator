@@ -1,6 +1,6 @@
 # Item 27 · Regelafstand op de kaart
 
-21 december 2026, uitvoersessie. [Bouwbrief](../../plans/done/item-27-titelregelafstand.md). De PNG's hieronder komen rechtstreeks uit `packages/image-editor/src/card.ts`, met de echte WOFF2-bestanden uit Fontsource in Chromium. Voor gebruikt de renderer uit `72ef990`, na de gewijzigde renderer. Beide gebruiken dezelfde fictieve kleuren, teksten en synthetische foto en logo. Open de PNG's op 100% (1080 px breed).
+21 december 2026, uitvoersessie. Bouwbrief (`docs/plans/done/item-27-titelregelafstand.md`). De PNG's hieronder komen rechtstreeks uit `packages/image-editor/src/card.ts`, met de echte WOFF2-bestanden uit Fontsource in Chromium. Voor gebruikt de renderer uit `72ef990`, na de gewijzigde renderer. Beide gebruiken dezelfde fictieve kleuren, teksten en synthetische foto en logo. Open de PNG's op 100% (1080 px breed).
 
 ## Keuze
 
