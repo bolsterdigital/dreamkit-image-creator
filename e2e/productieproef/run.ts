@@ -22,6 +22,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { keepAssets } from '../assets.ts';
 import { redact as hide, signIn, type Account } from '../identity.ts';
 import { ask, closeControl, type Answer } from '../staging/control.ts';
 import { once, production, staging, steps } from './steps.ts';
@@ -205,6 +206,7 @@ const run: Run = {
       ignoreHTTPSErrors: rehearse,
     });
     context.setDefaultTimeout(20_000);
+    await keepAssets(context, origin);
     watch(context);
     contexts.set(id, context);
     return context;

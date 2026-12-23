@@ -2,7 +2,7 @@
 // project, with their own revision numbers. Existing profiles stay as they are.
 //   npm run seed -- --project pilot-atelier fixtures/brands/pilot-atelier.json fixtures/brands/pilot-atelier-campagne.json
 // The order of the files is the order editors see. Reads DATABASE_URL (and PGPASSWORD).
-// In the staging container: node scripts/seed.ts --project <key> <files>.
+// On staging it runs as the schema owner, apart from the app (staging-app.md § 7).
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { seedProfiles } from '../src/lib/server/brands.ts';

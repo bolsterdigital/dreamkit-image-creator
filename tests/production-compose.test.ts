@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { burst } from '../scripts/brake.ts';
 import { readRegistry } from '../src/lib/server/projects.ts';
 import { readDestinations } from '../src/lib/server/destinations.ts';
 
@@ -12,10 +13,10 @@ const synthetic = {
   IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD: 'synthetic-bootstrap',
   IMAGE_CREATOR_DB_OWNER_PASSWORD: 'synthetic-owner',
   IMAGE_CREATOR_DB_RUNTIME_PASSWORD: 'synthetic-runtime',
-  IMAGE_CREATOR_DB_PASSWORD: 'synthetic-staging',
   IMAGE_CREATOR_PROXY_MIDDLEWARE: '',
   IMAGE_CREATOR_ANALYTICS: '',
 };
+const guarded = 'image-creator-production-brake@docker,image-creator-production-preview@docker';
 function render(
   target: 'production' | 'staging',
   changes: Record<string, string | undefined> = {},
@@ -79,7 +80,11 @@ test('production Compose registers only the delivered project and origin, withou
 
 test('production resources and runtime credentials are distinct from staging and migration', () => {
   const production = config('production');
-  const staging = config('staging', { IMAGE_CREATOR_OIDC_CLIENT_SECRET: 'synthetic-staging-oidc' });
+  const staging = config('staging', {
+    IMAGE_CREATOR_OIDC_CLIENT_SECRET: 'synthetic-staging-oidc',
+    IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD: 'synthetic-staging-bootstrap',
+    IMAGE_CREATOR_DB_RUNTIME_PASSWORD: 'synthetic-staging-runtime',
+  });
   assert.equal(
     staging.services.app.environment.IMAGE_CREATOR_OIDC_CLIENT_SECRET,
     'synthetic-staging-oidc',
@@ -126,13 +131,57 @@ test('production resources and runtime credentials are distinct from staging and
   for (const password of [
     synthetic.IMAGE_CREATOR_DB_OWNER_PASSWORD,
     synthetic.IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD,
-    synthetic.IMAGE_CREATOR_DB_PASSWORD,
+    'synthetic-staging-bootstrap',
+    'synthetic-staging-runtime',
     'synthetic-staging-oidc',
   ])
     assert.ok(!JSON.stringify(app).includes(password));
   assert.ok(!JSON.stringify(db).includes(synthetic.IMAGE_CREATOR_DB_RUNTIME_PASSWORD));
   assert.ok(!JSON.stringify(app.build).includes(synthetic.IMAGE_CREATOR_OIDC_CLIENT_SECRET));
   assert.ok(!JSON.stringify(app.build).includes(synthetic.IMAGE_CREATOR_DB_RUNTIME_PASSWORD));
+});
+
+test('staging runs on the same database contract as production', () => {
+  const [staging, production] = [config('staging'), config('production')].map(
+    ({ services: { app, db } }) => ({
+      app: [
+        app.environment.IMAGE_CREATOR_DB_MODE,
+        app.environment.DATABASE_URL,
+        app.environment.PGPASSWORD,
+      ],
+      db: [db.environment, db.healthcheck, db.networks, db.read_only, db.cap_drop],
+    }),
+  );
+  assert.deepEqual(staging, production);
+  for (const name of ['IMAGE_CREATOR_DB_RUNTIME_PASSWORD', 'IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD']) {
+    const result = render('staging', { [name]: '' });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, new RegExp(name));
+  }
+});
+
+test('on both apps the brake counts a guess before Basic refuses it, and a pause does not reset it', () => {
+  for (const [target, brake, basic] of [
+    ['production', 'image-creator-production-brake', 'image-creator-production-preview'],
+    ['staging', 'image-creator-staging-brake', 'image-creator-participants'],
+  ] as const) {
+    const labels: Record<string, string> = config(target).services.app.labels;
+    assert.equal(
+      labels[`traefik.http.routers.image-creator-${target}.middlewares`],
+      `${brake}@docker,${basic}@docker`,
+    );
+    const prefix = `traefik.http.middlewares.${brake}.`;
+    // Nothing else: a source from X-Forwarded-For would let a guesser pick an address.
+    assert.deepEqual(
+      Object.fromEntries(
+        Object.entries(labels)
+          .filter(([key]) => key.startsWith(prefix))
+          .map(([key, value]) => [key.slice(prefix.length), value]),
+      ),
+      { 'ratelimit.average': '1', 'ratelimit.period': '1m', 'ratelimit.burst': '300' },
+    );
+    assert.equal(burst(target), 300);
+  }
 });
 
 test('production fails rendering without its required settings and fixes protected router labels', () => {
@@ -149,7 +198,7 @@ test('production fails rendering without its required settings and fixes protect
   }
   const k = 'traefik.http.routers.image-creator-production.middlewares';
   const protectedLabels = config('production').services.app.labels;
-  assert.equal(protectedLabels[k], 'image-creator-production-preview@docker');
+  assert.equal(protectedLabels[k], guarded);
   assert.equal(
     protectedLabels['traefik.http.routers.image-creator-production.rule'],
     'Host(`beeldmaker.dreamkit.eu`)',
@@ -198,7 +247,7 @@ test('only the protected middleware is rendered from the base definition, regard
   ]) {
     assert.equal(
       config('production', { IMAGE_CREATOR_PROXY_MIDDLEWARE: value }).services.app.labels[key],
-      'image-creator-production-preview@docker',
+      guarded,
       JSON.stringify(value),
     );
   }
@@ -209,7 +258,7 @@ test('explicit raw release definition changes only the router middleware and ign
   const protectedSource = readFileSync('deploy/production/compose.yaml', 'utf8');
   const protectedConfig = config('production');
   const releasedSource = protectedSource.replace(
-    `${key}=image-creator-production-preview@docker`,
+    `${key}=${guarded}`,
     `${key}=image-creator-production-released@docker`,
   );
   const releasedConfig = structuredClone(protectedConfig);

@@ -100,8 +100,11 @@ test('een andere versie, client of generieke pagina bewijst de app niet', async 
 test('Compose-labels staan als lijst zodat Coolify er eigen labels aan kan toevoegen', () => {
   const compose = readFileSync(new URL('../deploy/staging/compose.yaml', import.meta.url), 'utf8');
   const block = compose.match(/^ {4}labels:\n((?: {6}.*\n)+)/m)?.[1] ?? '';
-  const labels = block.trimEnd().split('\n');
-  assert.equal(labels.length, 14);
+  const labels = block
+    .trimEnd()
+    .split('\n')
+    .filter((line) => !/^ {6}# /.test(line));
+  assert.equal(labels.length, 17);
   for (const label of labels) assert.match(label, /^ {6}- '[^=']+=[^']+'$/);
   assert.match(compose, /^ {6}IMAGE_CREATOR_OIDC_CLIENT_SECRET:$/m);
 });

@@ -18,6 +18,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
+import { keepAssets } from '../assets.ts';
 import { redact as hide, signIn, type Account } from '../identity.ts';
 import { wordpress, type Cms } from './cms.ts';
 import { closeControl, revokeA, revokedA } from './control.ts';
@@ -125,6 +126,7 @@ async function newContext(participant: string) {
     httpCredentials,
   });
   context.setDefaultTimeout(20_000);
+  await keepAssets(context, editorOrigin);
   return context;
 }
 

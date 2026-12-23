@@ -42,10 +42,12 @@ services:
         }
         }
         }
-      # De huisstijlcatalogus. Het wachtwoord komt als runtimevariabele uit
-      # Coolify (Build time uit); pg leest het uit PGPASSWORD.
-      DATABASE_URL: 'postgres://image_creator@db:5432/image_creator'
-      PGPASSWORD: ${IMAGE_CREATOR_DB_PASSWORD:?}
+      # De huisstijlcatalogus, met dezelfde beperkte rol als productie. De app
+      # migreert niet zelf. Het wachtwoord komt als runtimevariabele uit Coolify
+      # (Build time uit); pg leest het uit PGPASSWORD.
+      IMAGE_CREATOR_DB_MODE: runtime
+      DATABASE_URL: 'postgres://image_creator_runtime@db:5432/image_creator'
+      PGPASSWORD: ${IMAGE_CREATOR_DB_RUNTIME_PASSWORD:?}
       # Waar een beeld van een project heen mag. Een project zonder bestemming
       # houdt alleen de download over.
       IMAGE_CREATOR_DESTINATIONS: >-
@@ -69,9 +71,15 @@ services:
       - 'traefik.http.routers.image-creator-staging.tls=true'
       - 'traefik.http.routers.image-creator-staging.tls.certresolver=letsencrypt'
       - 'traefik.http.routers.image-creator-staging.service=image-creator-staging'
-      - 'traefik.http.routers.image-creator-staging.middlewares=image-creator-participants@docker'
+      - 'traefik.http.routers.image-creator-staging.middlewares=image-creator-staging-brake@docker,image-creator-participants@docker'
       - 'traefik.http.routers.image-creator-staging.observability.accesslogs=false'
       - 'traefik.http.routers.image-creator-staging.observability.tracing=false'
+      # Vóór Basic, want dat beantwoordt een fout wachtwoord zelf. Telt elke aanvraag
+      # per clientadres. Houd de snelheid onder 1 per seconde: vanaf daar vergeet
+      # Traefik een adres na twee stille seconden en geeft een pauze de hele burst terug.
+      - 'traefik.http.middlewares.image-creator-staging-brake.ratelimit.average=1'
+      - 'traefik.http.middlewares.image-creator-staging-brake.ratelimit.period=1m'
+      - 'traefik.http.middlewares.image-creator-staging-brake.ratelimit.burst=300'
       - 'traefik.http.middlewares.image-creator-participants.basicauth.realm=Dreamkit staging'
       - 'traefik.http.middlewares.image-creator-participants.basicauth.usersfile=/traefik/image-creator-staging.htpasswd'
       - 'traefik.http.middlewares.image-creator-participants.basicauth.removeheader=true'
@@ -85,23 +93,24 @@ services:
     security_opt: ['no-new-privileges:true']
     restart: unless-stopped
     environment:
-      POSTGRES_USER: image_creator
+      POSTGRES_USER: image_creator_bootstrap
       POSTGRES_DB: image_creator
-      POSTGRES_PASSWORD: ${IMAGE_CREATOR_DB_PASSWORD:?}
+      POSTGRES_PASSWORD: ${IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD:?}
     volumes:
-      - image-creator-db:/var/lib/postgresql/data
+      # Het volume image-creator-db is van vóór de rolscheiding (item 42).
+      - image-creator-staging-db:/var/lib/postgresql/data
     tmpfs:
       - /var/run/postgresql:uid=70,gid=70
       - /tmp:uid=70,gid=70
     healthcheck:
-      test: ['CMD', 'pg_isready', '-U', 'image_creator', '-d', 'image_creator']
+      test: ['CMD', 'pg_isready', '-U', 'image_creator_bootstrap', '-d', 'image_creator']
       interval: 5s
       timeout: 3s
       retries: 20
     networks:
       - db
 volumes:
-  image-creator-db:
+  image-creator-staging-db:
 networks:
   db:
     internal: true
