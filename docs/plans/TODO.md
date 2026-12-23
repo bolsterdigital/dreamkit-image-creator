@@ -4,7 +4,7 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen claims.
+- item 5 (alleen DKI-34): mbp, 2026-12-23, back-up- en capaciteitsmeting.
 
 ## Open werk
 
