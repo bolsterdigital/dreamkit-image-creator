@@ -389,9 +389,12 @@
           }}
         />
       {/if}
-      <p role="status" class="filename calm">
-        {loading ? messages.loading : (photo?.name ?? messages.noPhoto)}
-      </p>
+      <!-- A host's picker shows the photo itself; loading and a missing photo are in the status below. -->
+      {#if !photoPicker}
+        <p role="status" class="filename calm">
+          {loading ? messages.loading : (photo?.name ?? messages.noPhoto)}
+        </p>
+      {/if}
       {#if photoError}<p role="alert">{photoError}</p>{/if}
       {#if (photo || loading) && !photoPicker}
         <div class="actions">
@@ -469,16 +472,15 @@
       </fieldset>
     {/if}
     {#if saveAction || layout === 'photo'}
-      <label class="alt">
-        {messages.alt}
-        {#if layout === 'photo'}<span>
-            {messages.altHint}
-          </span>{/if}<textarea
-          rows="3"
-          maxlength="500"
-          disabled={busy}
-          bind:value={() => alt, (value) => (ownAlt = value)}></textarea>
-      </label>
+      <label class="alt" for={id + '-alt'}>{messages.alt}</label>
+      {#if layout === 'photo'}<p class="hint" id={id + '-alt-hint'}>{messages.altHint}</p>{/if}
+      <textarea
+        id={id + '-alt'}
+        rows="3"
+        maxlength="500"
+        disabled={busy}
+        aria-describedby={layout === 'photo' ? id + '-alt-hint' : undefined}
+        bind:value={() => alt, (value) => (ownAlt = value)}></textarea>
       {#if saveAction?.hint}<p id={id + '-public'}>{saveAction.hint}</p>{/if}
     {/if}
     <p role="status" class:calm={!error && (busy || stored)}>{status}</p>
@@ -610,6 +612,9 @@
   }
   .alt {
     margin-top: 1.4rem;
+  }
+  .hint {
+    margin: 0.2rem 0 0;
   }
   .actions {
     margin-top: 0;

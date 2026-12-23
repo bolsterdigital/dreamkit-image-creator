@@ -55,7 +55,7 @@
     "pg": "^8.23.1",
     "sharp": "^0.35.6",
     "zod": "^4.6.7",
-    "dreamkit-image-editor": "0.1.1"
+    "dreamkit-image-editor": "0.2.0"
   },
   "engines": {
     "node": ">=22.12.0"

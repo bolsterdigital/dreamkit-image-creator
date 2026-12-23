@@ -63,6 +63,7 @@
           {messages.remove}
         </button>{/if}
     </div>
+    {#if picker.name}<p>{picker.name}</p>{/if}
   {/snippet}
   {#snippet hostActions(actions: EditorActions)}
     <div class="picker-actions">

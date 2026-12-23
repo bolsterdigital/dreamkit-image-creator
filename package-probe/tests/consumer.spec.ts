@@ -124,6 +124,9 @@ test('clean host SSR and production CSP, two languages, same pixels and PNG byte
   await consumer.getByRole('button', { name: 'Kies uit Media' }).click();
   await expect(download(page)).toBeEnabled();
   await expect(download(consumer)).toBeEnabled();
+  // One name each: the editor's own with its file field, the host's with a host picker.
+  for (const site of [page, consumer])
+    await expect(site.getByText('photo.png', { exact: true })).toHaveCount(1);
   await equalPixels(page, consumer, 1080, 1080);
   for (const site of [page, consumer])
     await site.getByRole('radio', { name: 'Staand (4:5)' }).check();
@@ -204,7 +207,7 @@ test('clean host SSR and production CSP, two languages, same pixels and PNG byte
   await consumer.getByRole('button', { name: 'Change site' }).click();
   await consumer.getByRole('radio', { name: 'Photo with text' }).check();
   await consumer.waitForTimeout(1000);
-  await expect(consumer.getByText('No photo selected')).toBeVisible();
+  await expect(status(consumer)).toHaveText('Choose a photo.');
   await expect(download(consumer)).toBeDisabled();
   await consumer.getByRole('button', { name: 'Choose from media' }).click();
   await expect(download(consumer)).toBeEnabled();
