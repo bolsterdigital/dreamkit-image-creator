@@ -17,7 +17,7 @@
 
 ## Doorgeefblok
 
-- **Item 5, back-up en capaciteit. Wacht op: BA-174** (Bolster, meting tijdens een back-uprun om 08:00 UTC en de lokale meldingsproeven). Dumps, hashes, snapshots, herstel en rollbackimages zijn bewezen. Verwerk de meting en registreer daarna het bewijs op DKI-34 (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`, geadopteerd). Behoud de herstelpunten in `/root/dki-5-production/` tot de acceptatie. De PNG uit een herstelde database is nog niet beproefd.
+- **Item 5, back-up en capaciteit. Wacht op: BA-190 en BA-174** (Bolster, meting tijdens een back-uprun om 08:00 UTC en de lokale meldingsproeven). Dumps, hashes, snapshots, herstel en rollbackimages zijn bewezen. Verwerk de meting en registreer daarna het bewijs op DKI-34 (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`, geadopteerd). Behoud de herstelpunten in `/root/dki-5-production/` tot de acceptatie. De PNG uit een herstelde database is nog niet beproefd.
 - **Item 5, vrijgave.** Vereis BA-174, werkelijke meldingsproeven met ontvangen tekst en bestemming, alle controles uit § 5 en Jaaps akkoord. Na de geslaagde vrijgaveprobe afzonderlijke briefings aan Portal en Infra voor activering en monitor. Bewijs de echte download via Portal en de nachtelijke back-up volgens § 6.
 
 - **Item 9, link in de editor. Wacht op: DKD-46** (`dreamkit-docs--from--dreamkit-image-creator--2026-12-17.md`, vrij bij `outcome: delivered`). De briefing is geadopteerd, op 21 december nog niet geleverd. Zodra Docs de pagina meldt, zie [TODO](TODO.md). Uitvoer, tier `workhorse`.
