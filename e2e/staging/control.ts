@@ -31,21 +31,34 @@ function socket() {
   return control;
 }
 
-function ask(): Promise<string> {
-  return new Promise<string>((resolve, reject) => {
+export interface Answer {
+  ok?: boolean;
+  utc?: string;
+  error?: string;
+  /** Only from image-creator-productieproef.py (DKA-112). */
+  readback?: unknown;
+  readbacks?: Record<string, unknown>;
+}
+
+const refusal = (request: string, why = 'zonder reden') =>
+  new Error(`${request.startsWith('revoke') ? 'intrekken' : request} geweigerd: ${why}`);
+
+/** One request, one line back. Never send the next before this one is settled. */
+export function ask(request: string): Promise<Answer> {
+  return new Promise<Answer>((resolve, reject) => {
     waiting = (line) => {
       waiting = undefined;
       if (!line) return reject(new Error('controlesocket dicht zonder antwoord'));
       try {
-        const answer = JSON.parse(line) as { ok?: boolean; utc?: string; error?: string };
-        if (answer.ok && answer.utc) resolve(answer.utc);
-        else reject(new Error('intrekken geweigerd: ' + (answer.error ?? 'zonder reden')));
+        const answer = JSON.parse(line) as Answer;
+        if (answer.ok) resolve(answer);
+        else reject(refusal(request, answer.error));
       } catch {
         reject(new Error('onleesbaar antwoord op de controlesocket'));
       }
     };
     try {
-      socket().write('revoke a\n');
+      socket().write(request + '\n');
     } catch (error) {
       waiting = undefined;
       reject(error);
@@ -55,10 +68,15 @@ function ask(): Promise<string> {
 
 /** Resolves with the time the role of A was gone, as dreamkit-auth read it back. */
 export function revokeA(): Promise<string> {
-  revoked ??= ask().catch((error: unknown) => {
-    revoked = undefined;
-    throw error;
-  });
+  revoked ??= ask('revoke a')
+    .then(({ utc }) => {
+      if (!utc) throw refusal('revoke a');
+      return utc;
+    })
+    .catch((error: unknown) => {
+      revoked = undefined;
+      throw error;
+    });
   return revoked;
 }
 
