@@ -1,8 +1,8 @@
 // The rows of "Stagingproef" in docs/plans/done/dki-4-beeld-naar-cms.md. Each
 // step may run again: it opens its own windows and counts from what is there.
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import type { Desk, Run } from './run.ts';
+import type { Desk, Project, Run } from './run.ts';
 
 const signedOut = /^Je bent afgemeld in je CMS\./;
 const unknown = /^We weten niet of het beeld is opgeslagen\./;
@@ -11,6 +11,9 @@ const slow = { timeout: 60_000 };
 
 const button = (editor: Page, name: string) => editor.getByRole('button', { name });
 const status = (editor: Page) => editor.getByRole('status');
+type Arrived = (editor: Page) => Locator;
+const downloadButton: Arrived = (editor) => button(editor, 'Download PNG');
+const refusal: Arrived = (editor) => editor.getByRole('heading', { name: refused });
 const count = async ({ cms, page }: Desk) => (await cms.items(page)).length;
 
 async function openEditor(run: Run, desk: Desk) {
@@ -42,9 +45,9 @@ async function stored({ cms }: Desk, editor: Page) {
   await expect(status(editor)).toHaveText(`Het beeld staat in Media van ${cms.name}.`, slow);
 }
 
-/** Export and the way back, with the windows of every site of this kind open at once. */
-async function exportFrom(run: Run, kind: string) {
-  const desks = run.desks.filter(({ cms }) => cms.kind === kind);
+/** Export and the way back, with the windows of every site open at once. */
+async function exportAll(run: Run) {
+  const { desks } = run;
   const seen = [];
   const open = [];
   for (const desk of desks) open.push({ desk, ...(await openEditor(run, desk)) });
@@ -58,10 +61,8 @@ async function exportFrom(run: Run, kind: string) {
     const after = await Promise.all(desks.map(count));
     expect(after).toEqual(before.map((n, i) => n + (desks[i] === desk ? 1 : 0)));
     const item = (await cms.items(page)).find(({ id }) => !known.has(id))!;
-    if (cms.kind === 'wordpress') {
-      expect(item.alt).toBe(alt);
-      expect(item.title).toContain(title);
-    } else await expect(page.getByText(alt, { exact: true })).toBeVisible();
+    expect(item.alt).toBe(alt);
+    expect(item.title).toContain(title);
 
     const closed = editor.waitForEvent('close');
     await button(editor, 'Sluit en ga terug').click();
@@ -75,16 +76,25 @@ async function exportFrom(run: Run, kind: string) {
   return seen;
 }
 
+/** Opens a project on its own address, as from Portal, and signs in when asked. */
+async function openAlone(run: Run, { key, account, context }: Project, arrived: Arrived) {
+  const editor = await context.newPage();
+  await editor.goto(`${run.editor}/projects/${key}`);
+  await run.signIn(editor, account, () => arrived(editor));
+  await expect(arrived(editor)).toBeVisible();
+  return editor;
+}
+
 async function otherProject(run: Run) {
   const seen = [];
-  for (const desk of run.desks) {
-    const { editor } = await openEditor(run, desk);
-    const other = run.projects.find(({ key }) => key !== desk.cms.project)!.key;
+  for (const project of run.projects) {
+    const editor = await openAlone(run, project, downloadButton);
+    const other = run.projects.find(({ key }) => key !== project.key)!.key;
     const answer = await editor.goto(`${run.editor}/projects/${other}`);
     expect(answer!.status()).toBe(403);
-    await expect(editor.getByRole('heading', { name: refused })).toBeVisible();
+    await expect(refusal(editor)).toBeVisible();
     await editor.close();
-    seen.push({ site: desk.cms.site, project: other, status: 403 });
+    seen.push({ project: project.key, other, status: 403 });
   }
   return seen;
 }
@@ -128,14 +138,12 @@ async function answerLost(run: Run) {
     await expect(status(editor)).toHaveText(unknown, slow);
     await expect(editor.getByLabel('Titel')).toHaveValue(title);
     expect(await count(desk)).toBe(before + 1);
-    // Mycel has no export key on an item, so a repeat there may make a second one.
-    if (cms.kind === 'wordpress') {
-      await button(editor, 'Zet in Media').click();
-      await stored(desk, editor);
-      expect(await count(desk)).toBe(before + 1);
-    }
+    // The repeat keeps its export key, so the CMS does not store a second one.
+    await button(editor, 'Zet in Media').click();
+    await stored(desk, editor);
+    expect(await count(desk)).toBe(before + 1);
     await editor.close();
-    seen.push({ site: cms.site, before, after: before + 1, repeated: cms.kind === 'wordpress' });
+    seen.push({ site: cms.site, before, after: before + 1 });
   }
   return seen;
 }
@@ -143,11 +151,9 @@ async function answerLost(run: Run) {
 /** Without a CMS window, as from Portal: its link opens the same address. */
 async function downloadOnly(run: Run) {
   const seen = [];
-  for (const { key, account, context } of run.projects) {
-    const editor = await context.newPage();
-    await editor.goto(`${run.editor}/projects/${key}`);
-    await run.signIn(editor, account, () => button(editor, 'Download PNG'));
-    await expect(button(editor, 'Download PNG')).toBeEnabled();
+  for (const project of run.projects) {
+    const editor = await openAlone(run, project, downloadButton);
+    await expect(downloadButton(editor)).toBeEnabled();
     await editor.waitForTimeout(4000); // longer than the editor waits for a CMS page
     await expect(button(editor, 'Zet in Media')).toHaveCount(0);
     const download = editor.waitForEvent('download');
@@ -156,60 +162,72 @@ async function downloadOnly(run: Run) {
     const size = [png.readUInt32BE(16), png.readUInt32BE(20)];
     expect(size).toEqual([1080, 1080]);
     await editor.close();
-    seen.push({ project: key, size });
+    seen.push({ project: project.key, size });
   }
   return seen;
 }
 
-/** The right to make an image gives no right in the CMS of the other project. */
-async function noMediaRight(run: Run) {
-  const [a, b] = run.desks.filter(({ cms }) => cms.kind === 'mycel');
-  if (!a || !b) return 'alleen met Mycel';
-  if (!b.signedIn) await b.cms.signIn(b.page);
-  b.signedIn = true;
-  const answer = await b.page.goto(a.cms.createPage);
-  expect([403, 404]).toContain(answer!.status());
-  return { site: a.cms.site, status: answer!.status() };
-}
-
-/** Opens the editor from the CMS page once the role is gone: it lands on the refusal. */
-async function openRefused(run: Run, desk: Desk) {
-  const { cms, page, context } = desk;
-  if (!desk.signedIn) await cms.signIn(page);
-  desk.signedIn = true;
-  await page.goto(cms.createPage);
-  const opened = context.waitForEvent('page');
-  await cms.openButton(page).click();
-  const editor = await opened;
-  await run.signIn(editor, desk.account, () => editor.getByRole('heading', { name: refused }));
-  return editor;
+/**
+ * A destination belongs to one project. The opener is a page on the real origin
+ * of the CMS that answers for any project, as a wrong or hostile page would.
+ * Only the project that has this origin registered may offer to send there.
+ */
+async function otherDestination(run: Run) {
+  const { cms } = run.desks[0]!;
+  const seen = [];
+  for (const { key, account, context } of run.projects) {
+    const page = await context.newPage();
+    await page.goto(cms.origin);
+    const opened = context.waitForEvent('page');
+    await page.evaluate(
+      ({ address, project }) => {
+        const editor = window.open(address)!;
+        const answer = { schema: 'dreamkit.image-export/draft-1', kind: 'connected', project };
+        // Also unasked: a project without destinations never sends a ready.
+        setInterval(() => editor.postMessage(answer, new URL(address).origin), 250);
+      },
+      { address: `${run.editor}/projects/${key}`, project: key },
+    );
+    const editor = await opened;
+    await run.signIn(editor, account, () => downloadButton(editor));
+    await expect(downloadButton(editor)).toBeEnabled();
+    const own = key === cms.project;
+    if (own) await expect(button(editor, 'Zet in Media')).toBeVisible();
+    else {
+      // The window that opened the editor is still there, so only the registry refuses.
+      expect(await editor.evaluate(() => !!window.opener)).toBe(true);
+      await editor.waitForTimeout(4000); // longer than the editor waits for a CMS page
+      await expect(button(editor, 'Zet in Media')).toHaveCount(0);
+    }
+    await editor.close();
+    await page.close();
+    seen.push({ project: key, opener: cms.origin, offered: own });
+  }
+  return seen;
 }
 
 /**
- * Last: the role does not come back. Media stays open, the editor closes. Once
- * the role is gone, a repair checks the same without asking Auth again.
+ * Last: the role does not come back. Once the role is gone, a repair checks the
+ * same without asking Auth again.
  */
 async function roleGone(run: Run) {
-  const desk = run.desks[0]!;
-  const earlier = await run.revoked(desk.account);
-  const editor = earlier ? await openRefused(run, desk) : (await openEditor(run, desk)).editor;
-  const at = earlier ?? (await run.revoke(desk.account));
+  const project = run.projects[0]!;
+  const earlier = await run.revoked(project.account);
+  const editor = await openAlone(run, project, earlier ? refusal : downloadButton);
+  const at = earlier ?? (await run.revoke(project.account));
   const answer = await editor.reload();
   expect(answer!.status()).toBe(403);
-  await expect(editor.getByRole('heading', { name: refused })).toBeVisible();
-  expect((await desk.page.goto(desk.cms.createPage))!.status()).toBe(200);
-  await expect(desk.cms.openButton(desk.page)).toBeVisible();
+  await expect(refusal(editor)).toBeVisible();
   await editor.close();
-  return { site: desk.cms.site, revoked: at, editor: 403, media: 200 };
+  return { project: project.key, revoked: at, editor: 403 };
 }
 
 export const steps: Record<string, (run: Run) => Promise<unknown>> = {
-  'export-wordpress': (run) => exportFrom(run, 'wordpress'),
-  'export-mycel': (run) => exportFrom(run, 'mycel'),
+  'export-wordpress': exportAll,
   'ander-project': otherProject,
   'sessie-weg': expired,
   'antwoord-kwijt': answerLost,
   'alleen-download': downloadOnly,
-  'geen-mediarecht': noMediaRight,
+  'andere-bestemming': otherDestination,
   'rol-weg': roleGone,
 };

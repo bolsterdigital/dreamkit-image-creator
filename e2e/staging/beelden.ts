@@ -6,7 +6,6 @@
 import { expect, type Page } from '@playwright/test';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileName } from '../../src/lib/cms.ts';
 import type { Desk, Project, Run } from './run.ts';
 
 interface About {
@@ -291,23 +290,16 @@ async function openFromCms(run: Run, desk: Desk) {
   return editor;
 }
 
-/** Where an editor finds the image creator in each CMS, from the code of both. */
-const ways = {
-  wordpress: {
-    library: () => '/wp-admin/upload.php',
-    link: '#adminmenu a[href*="page=dreamkit-image-creator"]',
-    step: 'Media, met in het menu de weg naar de beeldmaker',
-  },
-  mycel: {
-    library: (site: string) => `/admin/${site}/media`,
-    link: 'a[href$="/media/create"]',
-    step: 'Media, met de knop naar de beeldmaker',
-  },
+/** Where an editor finds the image creator in WordPress, from the code of the plugin. */
+const way = {
+  library: '/wp-admin/upload.php',
+  link: '#adminmenu a[href*="page=dreamkit-image-creator"]',
+  step: 'Media, met in het menu de weg naar de beeldmaker',
 };
 
-const scopeOf = (desk: Desk) => (desk.cms.kind === 'wordpress' ? '#wpbody-content' : 'main');
+const scope = '#wpbody-content';
 /** On the item, only the part with the image and its texts. */
-const itemScopeOf = (desk: Desk) => (desk.cms.kind === 'wordpress' ? '#post-body-content' : 'main');
+const itemScope = '#post-body-content';
 
 /** Whether the text is on the page, as text or in a field. */
 const shows = (page: Page, text: string) =>
@@ -322,29 +314,21 @@ const shows = (page: Page, text: string) =>
 async function fromCms(run: Run, desk: Desk) {
   const { cms, page } = desk;
   const text = texts[cms.project]!;
-  const prefix = `${cms.kind}-${cms.site}`;
+  const prefix = `wordpress-${cms.site}`;
   if (!desk.signedIn) await cms.signIn(page);
   desk.signedIn = true;
   // The CMS shows its version on the page of the image creator only.
   await page.goto(cms.createPage);
   await expect(cms.openButton(page)).toBeVisible();
   const site = {
-    route: `${cms.kind === 'wordpress' ? 'WordPress' : 'Mycel'}, ${cms.name}, vanuit Media`,
+    route: `WordPress, ${cms.name}, vanuit Media`,
     rol: `${projectRole(cms.project)}; ${await cms.role(page)}`,
     versie: `${editorVersion(run)}; ${await cms.version(page)}`,
   };
   // The way in starts in the media library, as an editor would look for it.
-  const way = ways[cms.kind];
-  await page.goto(cms.origin + way.library(cms.site));
+  await page.goto(cms.origin + way.library);
   await expect(page.locator(way.link).first()).toBeVisible();
-  await shoot(
-    run,
-    page,
-    `${prefix}-0-bibliotheek`,
-    { ...site, stap: way.step },
-    scopeOf(desk),
-    false,
-  );
+  await shoot(run, page, `${prefix}-0-bibliotheek`, { ...site, stap: way.step }, scope, false);
   await page.locator(way.link).first().click();
   await page.waitForURL((url) => url.href.startsWith(cms.createPage));
   await expect(cms.openButton(page)).toBeVisible();
@@ -353,7 +337,7 @@ async function fromCms(run: Run, desk: Desk) {
     page,
     `${prefix}-1-media`,
     { ...site, stap: 'De pagina in Media met de knop' },
-    scopeOf(desk),
+    scope,
   );
 
   const editor = await openFromCms(run, desk);
@@ -377,16 +361,13 @@ async function fromCms(run: Run, desk: Desk) {
   await shoot(run, editor, `${prefix}-4-opgeslagen`, { ...site, stap: 'Na Zet in Media' });
   const item = (await cms.items(page)).find(({ id }) => !known.has(id));
   expect(item).toBeDefined();
-  if (cms.kind === 'wordpress') expect(item!.alt).toBe(text.alt);
+  expect(item!.alt).toBe(text.alt);
 
   const closed = editor.waitForEvent('close');
   await button(editor, 'Sluit en ga terug').click();
   await closed;
   const link = cms.links(page).last();
   await expect(link).toHaveText(`Bekijk “${text.title}” in Media`);
-  // Mycel shows the alt text with the link, to paste where the image is used.
-  if (cms.kind === 'mycel')
-    await expect(page.getByText(text.alt, { exact: true }).last()).toBeVisible();
   await shoot(
     run,
     page,
@@ -395,23 +376,18 @@ async function fromCms(run: Run, desk: Desk) {
       ...site,
       stap: 'Terug in het CMS na Sluit en ga terug',
     },
-    scopeOf(desk),
+    scope,
   );
   await link.click();
   await page.waitForURL((url) => url.href.includes(item!.id));
-  // WordPress shows the alt text in a field. Mycel names the item by its file,
-  // which the editor makes from the title.
-  const expected =
-    cms.kind === 'wordpress' ? [text.alt] : [text.title, fileName(text.title).slice(0, 20)];
-  await expect
-    .poll(async () => (await Promise.all(expected.map((x) => shows(page, x)))).some(Boolean), slow)
-    .toBe(true);
+  // WordPress shows the alt text in a field.
+  await expect.poll(() => shows(page, text.alt), slow).toBe(true);
   await shoot(
     run,
     page,
     `${prefix}-6-item`,
     { ...site, stap: 'Het opgeslagen beeld in Media, via de link' },
-    itemScopeOf(desk),
+    itemScope,
   );
   return { site: cms.site, item: item!.id };
 }
@@ -420,10 +396,10 @@ async function fromCms(run: Run, desk: Desk) {
 async function signedOut(run: Run, desk: Desk) {
   const { cms, page, context } = desk;
   const text = texts[cms.project]!;
-  const prefix = `${cms.kind}-${cms.site}`;
+  const prefix = `wordpress-${cms.site}`;
   const editor = await openFromCms(run, desk);
   const site = {
-    route: `${cms.kind === 'wordpress' ? 'WordPress' : 'Mycel'}, ${cms.name}, vanuit Media`,
+    route: `WordPress, ${cms.name}, vanuit Media`,
     rol: `${projectRole(cms.project)}; ${await cms.role(page)}`,
     versie: `${editorVersion(run)}; ${await cms.version(page)}`,
   };
@@ -441,7 +417,7 @@ async function signedOut(run: Run, desk: Desk) {
     page,
     `${prefix}-8-afgemeld-cms`,
     { ...site, stap: 'De pagina in het CMS bij diezelfde melding' },
-    scopeOf(desk),
+    scope,
   );
   const tab = await context.newPage();
   await cms.signIn(tab);
@@ -455,13 +431,12 @@ async function signedOut(run: Run, desk: Desk) {
   return { site: cms.site };
 }
 
-/** Every site of a kind; in a rehearsal only WordPress has one. */
-function each(kind: string, step: (run: Run, desk: Desk) => Promise<unknown>, once = false) {
+/** Every CMS site of the run. */
+function each(step: (run: Run, desk: Desk) => Promise<unknown>) {
   return async (run: Run) => {
-    const desks = run.desks.filter(({ cms }) => cms.kind === kind).slice(0, once ? 1 : undefined);
     const seen = [];
-    for (const desk of desks) seen.push(await step(run, desk));
-    return seen.length ? seen : 'geen site van deze soort in deze run';
+    for (const desk of run.desks) seen.push(await step(run, desk));
+    return seen;
   };
 }
 
@@ -470,8 +445,6 @@ export const steps: Record<string, (run: Run) => Promise<unknown>> = {
   'zelfstandig-a': (run) => standalone(run, run.projects[0]!, '02'),
   'zelfstandig-b': (run) => standalone(run, run.projects[1]!, '03'),
   'geen-toegang': refused,
-  'cms-wordpress': each('wordpress', fromCms),
-  'cms-mycel': each('mycel', fromCms),
-  'afgemeld-wordpress': each('wordpress', signedOut, true),
-  'afgemeld-mycel': each('mycel', signedOut, true),
+  'cms-wordpress': each(fromCms),
+  'afgemeld-wordpress': each(signedOut),
 };

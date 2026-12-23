@@ -1,4 +1,4 @@
-// Example of the CMS side of docs/reference/cms-export.md, for Mycel and WordPress.
+// Example of the CMS side of docs/reference/cms-export.md.
 // @ts-check
 
 /** Settings of this site, written by the server. Never take them from the address or a message. */

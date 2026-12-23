@@ -14,13 +14,11 @@ test('Compose on staging carries the registry of the tests and destinations that
   };
   assert.deepEqual(JSON.parse(env.IMAGE_CREATOR_PROJECTS), JSON.parse(projectsJson));
   const destinations = readDestinations(env, readRegistry(env)!.projects);
-  assert.deepEqual([...destinations.keys()], ['pilot-atelier', 'pilot-collectie']);
-  // The WordPress site the rehearsal sends an image to (e2e/staging/run.ts).
-  assert.ok(
-    destinations
-      .get('pilot-collectie')!
-      .some(({ origin }) => origin === 'https://wortelschot.staging.dreamkit.eu'),
-  );
+  // Every address staging may send an image to: one WordPress site, which the
+  // staging proof also uses (e2e/staging/run.ts).
+  assert.deepEqual(Object.fromEntries(destinations), {
+    'pilot-collectie': [{ name: 'Wortelschot', origin: 'https://wortelschot.staging.dreamkit.eu' }],
+  });
 });
 
 test('a setting ends at whatever key follows it, and a missing one stops', () => {

@@ -1,6 +1,6 @@
 # Een beeld overdragen aan het CMS
 
-Contract voor DKI-4, vastgesteld op 16 december 2026. De kant van de beeldmaker is gebouwd in `src/lib/cms.ts`. De CMS-pagina's van Mycel ([PR #658](https://github.com/bolsterdigital/mycel/pull/658)) en WordPress ([PR #774](https://github.com/bolsterdigital/dreamkit/pull/774)) zijn gebouwd en staan op proefsites klaar voor de stagingproef (`docs/plans/done/dki-4-beeld-naar-cms.md`). [`e2e/cms/media-page.js`](../../e2e/cms/media-page.js) is een werkend voorbeeld van zo'n pagina, zie [§ Voorbeeld](#voorbeeld). Het contract geldt voor elke CMS-pagina die de beeldmaker opent. De bronnen zijn het [Mycel-contract](https://github.com/bolsterdigital/mycel-planning/blob/5bee4add2f93c18608b81358816e24fc5a61ad5a/reference/beeldmaker-contract.md) (MY-342) en het [WordPress-contract](https://github.com/bolsterdigital/dreamkit/blob/a452d8c2c0da4ee1abe8908e8db66046d166a348/docs/reference/image-creator-wordpress-media.md) (DK-765). Waar dit document afwijkt, staat de reden erbij.
+Contract voor DKI-4, vastgesteld op 16 december 2026. De kant van de beeldmaker is gebouwd in `src/lib/cms.ts`. De CMS-pagina van WordPress ([PR #774](https://github.com/bolsterdigital/dreamkit/pull/774)) gebruikt het. Mycel gebruikte het ook ([PR #658](https://github.com/bolsterdigital/mycel/pull/658)), tot het op 23 december 2026 overstapte op de ingebouwde editor ([PR #682](https://github.com/bolsterdigital/mycel/pull/682)). De stagingproef (`docs/plans/done/dki-4-beeld-naar-cms.md`) slaagde op 17 december met beide. [`e2e/cms/media-page.js`](../../e2e/cms/media-page.js) is een werkend voorbeeld van zo'n pagina, zie [§ Voorbeeld](#voorbeeld). Het contract geldt voor elke CMS-pagina die de beeldmaker opent. De bronnen zijn het [Mycel-contract](https://github.com/bolsterdigital/mycel-planning/blob/5bee4add2f93c18608b81358816e24fc5a61ad5a/reference/beeldmaker-contract.md) (MY-342) en het [WordPress-contract](https://github.com/bolsterdigital/dreamkit/blob/a452d8c2c0da4ee1abe8908e8db66046d166a348/docs/reference/image-creator-wordpress-media.md) (DK-765). Waar dit document afwijkt, staat de reden erbij.
 
 ## Kern
 
@@ -12,10 +12,10 @@ Contract voor DKI-4, vastgesteld op 16 december 2026. De kant van de beeldmaker 
 
 | Kant       | Instelling                                                                 | Herkomst                                                                                |
 | ---------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Beeldmaker | Per project nul of meer bestemmingen: `name`, `origin` en bij Mycel `site` | Serverinstelling, meegestuurd via `requireProject`. Nooit uit het adres of een bericht. |
+| Beeldmaker | Per project nul of meer bestemmingen: `name`, `origin` en eventueel `site` | Serverinstelling, meegestuurd via `requireProject`. Nooit uit het adres of een bericht. |
 | CMS-pagina | De origin van de beeldmaker en de eigen projectsleutel                     | Instelling van de site of installatie. Nooit uit het adres of een bericht.              |
 
-`site` is nodig omdat alle Mycel-sites hetzelfde beheeradres delen. De origin zegt daar dus niet welke site het is. Een WordPress-site heeft een eigen origin en laat `site` weg.
+`site` is voor een CMS waarvan meer sites hetzelfde beheeradres delen. De origin zegt daar dus niet welke site het is. Een WordPress-site heeft een eigen origin en laat `site` weg. Sinds Mycel het venster niet meer gebruikt, stuurt geen ontvanger `site` mee; de voorbeeldsites in `e2e/cms/` doen dat nog wel.
 
 ## Berichten
 
@@ -24,7 +24,7 @@ Elk bericht is een object met `schema: 'dreamkit.image-export/draft-1'`, een `ki
 | `kind`      | Van        | Overige velden                                   | Betekenis                                                                                    |
 | ----------- | ---------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------- |
 | `ready`     | Beeldmaker | geen                                             | De editor staat open voor dit project. Gaat naar elke geregistreerde origin van het project. |
-| `connected` | CMS        | `site` bij Mycel                                 | Deze pagina hoort bij het project en kan nu een beeld ontvangen.                             |
+| `connected` | CMS        | `site` als die geregistreerd is                  | Deze pagina hoort bij het project en kan nu een beeld ontvangen.                             |
 | `export`    | Beeldmaker | `exportKey`, `file` (een `File`), `title`, `alt` | Sla dit beeld op.                                                                            |
 | `stored`    | CMS        | `exportKey`                                      | Het staat in Media, nieuw of al eerder opgeslagen onder dezelfde sleutel.                    |
 | `refused`   | CMS        | `exportKey`, `reason`, eventueel `message`       | Niet opgeslagen. `message` is gewone tekst voor de redacteur, hooguit 300 tekens.            |
@@ -40,7 +40,7 @@ Elk bericht is een object met `schema: 'dreamkit.image-export/draft-1'`, een `ki
 1. Stuur altijd naar een geregistreerde origin, nooit naar `*`. De browser levert het bericht dan alleen af als het openende venster die origin heeft.
 2. Neem een bericht alleen aan als `event.source` het openende venster is, `event.origin` geregistreerd staat bij dit project, `project` klopt en `site` gelijk is aan de registratie.
 3. Begin elke export met een nieuwe `ready` en wacht hooguit drie seconden op `connected`. Alleen de bestemming die de redacteur op het scherm ziet, telt. Blijft dat uit, dan is de CMS-pagina gesloten, herladen of verlaten. Stuur het bestand dan niet en bied de download aan.
-4. Wacht na `export` hooguit 150 seconden. Mycel stopt zelf na 120 seconden. Daarna is de uitkomst onbekend.
+4. Wacht na `export` hooguit 150 seconden. WordPress stopt zelf na hooguit 135 seconden. Daarna is de uitkomst onbekend.
 5. Stuur op geen enkele pagina `Cross-Origin-Opener-Policy`, ook niet op fouten en de callback. Ook `same-origin-allow-popups` verbreekt aan deze kant de koppeling.
 
 ## Regels voor de CMS-pagina
@@ -56,12 +56,10 @@ Elk bericht is een object met `schema: 'dreamkit.image-export/draft-1'`, een `ki
 
 `npm run dev` start naast de beeldmaker een klein CMS met twee sites op één origin. Open <http://localhost:5175/sites/site-1/media/create> en kies **Maak een beeld**. Neem de controles uit `media-page.js` over, en vervang de upload door de eigen route met sessie en rechten. Het voorbeeld heeft geen aanmelding en bewaart beelden alleen in het geheugen.
 
-## Waarom een venster, ook voor Mycel
+## Waarom een venster voor WordPress, en niet voor Mycel
 
 - **WordPress** heeft deze route nodig: een iframe kan niet langs Dreamkit ID en uploaden vanaf de beeldmaker vraagt een sleutel per site.
-- **Mycel** kan met dezelfde route toe. Er komt een eigen pagina onder Media met de bestaande sessie en uploadroute, en de beeldmaker hoeft maar één overdracht te onderhouden.
-- **Een ingebouwde editor in Mycel** blijft het einddoel uit het [productplan](https://dash-links.jaapstronks.nl/open/document/dreamkit-image-creation-kit). Die vraagt nu een gedeeld pakket met een licentie die bij AGPL past, dertien lettertypen en werken binnen het strengere beveiligingsbeleid van het beheer. Dat is veel voor een editor met één layout zonder foto. Zie item 13 op de werklijst (`docs/plans/TODO.md`).
-- **De prijs:** een Mycel-redacteur werkt in een tweede venster en heeft de rol voor de beeldmaker in Dreamkit ID nodig.
+- **Mycel** heeft de editor zelf in het beheer, uit het MIT-pakket [`dreamkit-image-editor`](../../packages/image-editor/README.md) (DKI-13, DKI-39). Een redacteur heeft daar geen tweede venster en geen rol voor de beeldmaker in Dreamkit ID nodig, en het beeld gaat door de gewone upload van Mycel.
 
 ## Wat is gemeten
 
@@ -70,7 +68,7 @@ Op 16 december 2026, met drie lokale origins (CMS, beeldmaker, login), een omlei
 | Header op de CMS-pagina    | Openend venster na aanmelden | Bestand ontvangen |
 | -------------------------- | ---------------------------- | ----------------- |
 | geen                       | beschikbaar                  | ja                |
-| `same-origin` (Mycel nu)   | weg                          | nee               |
+| `same-origin`              | weg                          | nee               |
 | `same-origin-allow-popups` | beschikbaar                  | ja                |
 
 Met `same-origin-allow-popups` op de CMS-pagina en dezelfde header of `same-origin` op de beeldmaker was het openende venster in alle drie weg. Het venster sluiten met `window.close()` werkte overal, ook na de omleiding.

@@ -40,12 +40,7 @@ Plugin `wings-image-creator` 0.1.1 in `dreamkit`, Nederlandse vertaling `languag
 
 ## Mycel
 
-`apps/web/src/i18n/nl/media.ts` en `routes/(admin)/admin/[tenant]/media/` in `mycel`, gelijk aan `main` op `ea474967`. Mycel heeft geen versieadres.
-
-- **Ingang:** op **Media** de knop **Beeld maken**.
-- **Pagina:** kop **Beeld maken**, met "Maak een beeld in de huisstijl van deze site. De beeldmaker opent in een eigen venster, en wat je daar exporteert komt in Media te staan." Knop **Beeldmaker openen** en "Laat deze pagina open zolang je werkt: zij slaat het beeld op."
-- **Na opslaan:** "Het beeld staat in Media.", onder **Opgeslagen beelden** de link "Bekijk “<titel>” in Media" met de **Alt-tekst** en "Plak de alt-tekst bij het beeld zodra je het in een pagina of artikel zet."
-- **Meldingen:** pop-up tegengehouden, uitgelogd met de knop **Inloggen (opent een nieuw tabblad)**, geen recht, te groot, niet opgeslagen en uitkomst onbekend.
+Mycel opent de beeldmaker niet meer in een venster. De editor uit het pakket `dreamkit-image-editor` staat in Mycel zelf, op **Media** achter **Beeld maken** (`/admin/<site>/media/create`). De labels rond de editor beheert Mycel, in `apps/web/src/i18n/nl/media.ts` onder `admin.imageEditor`. De beelden van 17 december bij DKI-9 tonen nog het oude venster.
 
 ## Huisstijlbeheer
 
