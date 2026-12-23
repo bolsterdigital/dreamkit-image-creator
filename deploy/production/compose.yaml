@@ -46,9 +46,15 @@ services:
       - 'traefik.http.routers.image-creator-production.tls.certresolver=letsencrypt'
       - 'traefik.http.routers.image-creator-production.service=image-creator-production'
       # Protected by default. Generate the explicit release definition with scripts/production-compose.ts.
-      - 'traefik.http.routers.image-creator-production.middlewares=image-creator-production-preview@docker'
+      - 'traefik.http.routers.image-creator-production.middlewares=image-creator-production-brake@docker,image-creator-production-preview@docker'
       - 'traefik.http.routers.image-creator-production.observability.accesslogs=false'
       - 'traefik.http.routers.image-creator-production.observability.tracing=false'
+      # Before Basic, which answers a wrong password itself. Counts every request per
+      # client address. Keep the rate below 1 a second: from there on Traefik forgets
+      # an address after two silent seconds, and a pause gives the whole burst back.
+      - 'traefik.http.middlewares.image-creator-production-brake.ratelimit.average=1'
+      - 'traefik.http.middlewares.image-creator-production-brake.ratelimit.period=1m'
+      - 'traefik.http.middlewares.image-creator-production-brake.ratelimit.burst=300'
       - 'traefik.http.middlewares.image-creator-production-preview.basicauth.realm=Dreamkit productievoorproef'
       - 'traefik.http.middlewares.image-creator-production-preview.basicauth.usersfile=/traefik/image-creator-production.htpasswd'
       - 'traefik.http.middlewares.image-creator-production-preview.basicauth.removeheader=true'

@@ -16,10 +16,22 @@ De eerste start was op 15 december op `5c316fd`. De [uitkomsten van de start](ht
 - **Lopende aanmelding.** De gegevens van een aanmeldpoging staan versleuteld in een eigen cookie van de browser die haar begon, hooguit tien minuten en tien pogingen per browser. De server bewaart er niets van, dus anonieme bezoekers kunnen elkaar niet wegdrukken. De sleutel ontstaat bij elke start in het geheugen en vraagt geen instelling of beheer. Na aanmelding gaat de bezoeker alleen naar een adres in de vorm `/projects/<projectKey>`, met hooguit 64 kleine letters, cijfers en streepjes, of naar een beheeradres daaronder (`/huisstijl`, een profiel, `publiceren` of `archiveren`). Elk ander adres wordt `/`.
 - **Project.** Elke aanvraag met een projectsleutel leest de eigen toekenningen van de gebruiker opnieuw (`src/hooks.server.ts`, `src/lib/server/access.ts`). Organisatie, ZITADEL-project, rol en actieve status moeten uit één toekenning komen. Een route krijgt projectgegevens alleen via `requireProject`. Welke organisatie, welk ZITADEL-project en welke rollen een project openen staat in `IMAGE_CREATOR_PROJECTS` in Compose: publieke waarden, gelijk aan `fixtures/projects.json`. Een ongeldige waarde stopt de start.
 - **Huisstijlbeheer.** De beheerpagina's onder `/projects/<projectKey>/huisstijl` vragen naast de redacteursrol de beheerrol `image-creator-brand:<projectKey>`, in dezelfde actieve toekenning (`requireBrandAdmin`). Zonder beheerrol geeft elk beheeradres 403, ook bij POST; de editor blijft werken. De app vraagt de scope `profile`, zodat bij een revisie of lettertype de naam uit Dreamkit ID staat (claim `name`), nooit een e-mailadres.
-- **Database.** De huisstijlcatalogus staat in een eigen Postgres naast de app, op een intern netwerk zonder poort en zonder uitgaand verkeer. Elke query draait op de projectsleutel uit de toegangscontrole. Revisies en eigen lettertypen kunnen niet veranderen of verdwijnen: een trigger weigert `UPDATE` en `DELETE`. De app migreert bij de start; een mislukte migratie of een ontbrekende `DATABASE_URL` stopt de start.
+- **Database.** De huisstijlcatalogus staat in een eigen Postgres naast de app, op een intern netwerk zonder poort en zonder uitgaand verkeer. Elke query draait op de projectsleutel uit de toegangscontrole. Revisies en eigen lettertypen kunnen niet veranderen of verdwijnen: een trigger weigert `UPDATE` en `DELETE`. De app draait met dezelfde beperkte rol als productie, volgens [het databasecontract](production-database.md#1-initialisatie-migratie-en-runtime). Hij migreert niet zelf: bij een leeg, achterlopend of nieuwer schema stopt de start.
 - **Bestemmingen.** `IMAGE_CREATOR_DESTINATIONS` zegt per project naar welke CMS-pagina's een beeld mag, als JSON: `{"<projectsleutel>":[{"name":"…","origin":"https://…","site":"…"}]}`. `site` is voor sites die één origin delen; staging gebruikt het niet. De waarden zijn niet geheim en horen in Compose, zodat de review ze ziet. Een ongeldige waarde stopt de start met een logregel die de plek noemt. Zonder de variabele blijft alleen de download over. Alleen `pilot-collectie` heeft een bestemming: de WordPress-site `wortelschot` (DKI-15). `pilot-atelier` en `dreamkit` hebben alleen de download. De twee Mycel-bestemmingen (DKI-14) zijn weg (item 43), want Mycel gebruikt de ingebouwde editor uit het pakket. Een andere bestemming vraagt een PR met flagship-review en een nieuwe uitrol. Zie het [exportcontract](cms-export.md).
+- **Rem op raden.** De proxy weigert een adres met `429` na 300 aanvragen zonder een volle minuut stilte. Zie [de rem op raden](#de-rem-op-raden).
 - **Weigering.** Geen toekenning of een onbekende sleutel geeft 403. Een storing of onvolledig antwoord geeft 503 met **Probeer opnieuw**. Zonder sessie gaat een pagina naar Dreamkit ID en krijgt een andere aanvraag 401. Geen van deze antwoorden bevat projectgegevens.
 - **Logregels.** De app logt bij een fout een korte reden met `[auth]`, zonder tokens, codes of geheimen. `unexpected audience` noemt de publieke ID's uit het token. Vergelijk die bij de eerste aanmelding met het routecontract.
+
+### De rem op raden
+
+Staging en de beschermde productie hebben dezelfde rem: de ingebouwde `rateLimit` van Traefik, vóór Basic. Hij telt elke aanvraag per clientadres, ook de geslaagde, want Traefik kan niet op uitkomst tellen. Na 300 aanvragen krijgt het adres `429`, ook met de juiste toegang, tot het een minuut niets vraagt. Wie blijft raden krijgt één poging per minuut. Andere adressen merken er niets van.
+
+- Laat de rem vóór Basic staan. Basic beantwoordt een fout wachtwoord zelf, dus een rem erachter telt niets.
+- Houd de snelheid onder 1 per seconde. Vanaf daar vergeet Traefik een adres na twee stille seconden, en dan geeft elke korte pauze weer de volle 300 pogingen.
+- Een gewone browser bewaart scripts en lettertypen en blijft er ruim onder. Playwright bewaart ze niet zodra er proxytoegang is ingesteld. De proeven in `e2e/` houden daarom zelf een kopie bij (`e2e/assets.ts`).
+- De toegangslog blijft uit. Die is een instelling van de hele gedeelde proxy en zou de code uit de callback bevatten.
+
+`node e2e/proxy/run.ts` beproeft beide Compose-definities lokaal achter dezelfde Traefik-versie als de host, met de probes, de rem en de databaserechten. Draai hem bij elke wijziging in `deploy/`, of als Bolster de proxy bijwerkt; pas dan ook de versie in het script aan.
 
 ## 2. Voorbereiden
 
@@ -28,7 +40,7 @@ De eerste start was op 15 december op `5c316fd`. De [uitkomsten van de start](ht
 3. Zet in Coolify de goedgekeurde SHA. Houd Raw Compose aan en automatische deployments, previews en het vooraf ingestelde netwerk uit. Coolify leest de Compose bij elke deploy opnieuw uit de repo. Controleer daarom vooraf dat `deploy/` op `main` gelijk is aan de goedgekeurde SHA, en vergelijk na de start `docker-compose.yaml` in de appmap op de host.
 4. Zet **Include Source Commit in Build** aan. Coolify 4.7.10 maakt uit `${SOURCE_COMMIT:-unknown}` zelf een lege variabele aan, en die verdringt de eigen commitwaarde. Zonder deze instelling meldt `/health` de versie `unknown` en stopt de probe.
 5. Zet `IMAGE_CREATOR_OIDC_CLIENT_SECRET` uit de kluis als runtimevariabele, met Build time uit. Coolify maakt er een tweede variabele voor previews bij, met dezelfde waarde. Vergelijk de `client id` in de kluis met de waarde in Compose. De overige instellingen staan in Compose.
-6. Zet `IMAGE_CREATOR_DB_PASSWORD` als runtimevariabele, met Build time uit. Maak het wachtwoord bij de eerste uitrol aan als 1Password-item in `Dreamkit-Infra` en meld dat in dezelfde sessie aan `dreamkit-infra` (`--topic sleutelregister-image-creator-db --size S`). Sinds 20 december staat het in `Dreamkit-Infra/Dreamkit Image Creator staging - Postgres` ([stagingregistratie DK-845](https://github.com/bolsterdigital/dreamkit-infra/blob/main/docs/reference/sleutels.md#postgres-dreamkit-image-creator)). Neem bij rotatie ook de automatisch aangemaakte previewkopie mee. Postgres neemt het wachtwoord alleen over bij een leeg volume. Wijzig daarna ook de databaserol met `ALTER ROLE`. Zonder de variabele weigert Compose te starten.
+6. Zet `IMAGE_CREATOR_DB_BOOTSTRAP_PASSWORD` en `IMAGE_CREATOR_DB_RUNTIME_PASSWORD` als runtimevariabelen, met Build time uit. Het eigenaarswachtwoord staat alleen in de kluis en gaat alleen mee met de bootstrap, een migratie of de eerste vulling. Het zijn eigen waarden voor staging, los van productie. Maak ze volgens [§ 8](#8-overstap-op-de-gescheiden-rollen) en meld ze in dezelfde sessie aan `dreamkit-infra` (`--topic sleutelregister-image-creator-db --size S`). Het oude `IMAGE_CREATOR_DB_PASSWORD` staat sinds 20 december in `Dreamkit-Infra/Dreamkit Image Creator staging - Postgres` ([stagingregistratie DK-845](https://github.com/bolsterdigital/dreamkit-infra/blob/main/docs/reference/sleutels.md#postgres-dreamkit-image-creator)). Neem bij rotatie ook de automatisch aangemaakte previewkopie mee. Postgres neemt het bootstrapwachtwoord alleen over bij een leeg volume. Wijzig een wachtwoord daarna ook met `ALTER ROLE`. Zonder een van beide variabelen weigert Compose te starten.
 7. Laat Auth de beheerrollen `image-creator-brand:pilot-atelier` en `image-creator-brand:pilot-collectie` aanmaken in het ZITADEL-project en ze toekennen aan wie de huisstijl beheert (DKA-108). Zonder die rollen werkt de editor, maar opent niemand het beheer.
 
 ## 3. Starten en controleren
@@ -44,7 +56,9 @@ node scripts/staging.ts <goedgekeurde sha>
 
 De probe controleert per IP eerst de weigering zonder toegang op alle zeven paden. Met toegang moet `/health` exact deze SHA noemen, `/` `200` geven, de kale callback `400`, en de drie projectroutes en het beheeradres van Dreamkit moeten naar Dreamkit ID gaan met de juiste client en callback. Exitcode 1 betekent stoppen en herstellen volgens § 5.
 
-5. Controleer bij de eerste start in de log van de app dat `001_brand_catalogue` en `002_brand_logos` allebei `Success` melden. Bij een herstart hoort er `[db] schema current (2 migrations)` te staan. Controleer dat de databasecontainer alleen op het interne netwerk zit en geen hostpoort heeft. Vul bij de eerste start de catalogus volgens § 7; zonder gepubliceerd profiel toont de editor "Er is nog geen huisstijl voor dit project."
+Draai na de probe de tegenproef `node scripts/brake.ts staging`. Die raadt met willekeurige wachtwoorden tot de proxy `429` geeft, en nog eens na een korte pauze. Exitcode 1 betekent dat raden niet wordt afgeremd. Je eigen adres krijgt daarna pas weer toegang na een minuut zonder aanvragen.
+
+5. Brengt een versie een nieuwe migratie mee, dan stopt de app bij de start tot die is uitgevoerd. Stop de app, maak een dump (§ 7), draai de migratie als eigenaar (§ 8, stap 5) en start de app. Controleer dat de databasecontainer alleen op het interne netwerk zit en geen hostpoort heeft. Vul bij de eerste start de catalogus volgens § 7; zonder gepubliceerd profiel toont de editor "Er is nog geen huisstijl voor dit project."
 
 ## 4. Gezamenlijke proef
 
@@ -70,7 +84,7 @@ Leg per proef SHA, tijd en uitkomst vast in de PR, zonder persoonsgegevens, toke
 
 Eén toegang intrekken kan zonder stop: Auth trekt de toekenning in en de eerstvolgende aanvraag wordt geweigerd. Een al gedownloade PNG valt daarbuiten. Dat geldt ook voor de beheerrol alleen: de volgende aanvraag op een beheeradres geeft 403.
 
-Het volume `image-creator-db` blijft bij een stop staan. Maak vóór het verwijderen van de app of het volume een dump volgens § 7.
+Het volume `image-creator-staging-db` blijft bij een stop staan. Maak vóór het verwijderen van de app of het volume een dump volgens § 7.
 
 ## 6. Beelden voor de handleiding
 
@@ -87,11 +101,11 @@ Het volume `image-creator-db` blijft bij een stop staan. Maak vóór het verwijd
 
 Coolify noemt de containers naar app-UUID en dienst: `<app>` is `9yetlddfnze4ewi8hf65yggw-app-1`, `<db>` is `9yetlddfnze4ewi8hf65yggw-db-1`. Controleer ze met `docker ps --filter name=9yetlddfnze4ewi8hf65yggw`.
 
-**Eerste vulling.** Na de eerste start is de catalogus leeg. Het image bevat de huisstijlen die tot item 17 in de code stonden (`fixtures/brands/`). Het script migreert eerst en zet dan elk bestand als gepubliceerde revisie, met het revisienummer uit het bestand, in de volgorde van de argumenten; het eerste profiel wordt de standaard in de editor. Een profiel dat al bestaat slaat het over, dus nog een keer draaien verandert niets.
+**Eerste vulling.** In een nieuwe database is de catalogus leeg. Het image bevat de huisstijlen die tot item 17 in de code stonden (`fixtures/brands/`). Draai het script als eigenaar, met dezelfde omgeving en hetzelfde netwerk als de migratie in § 8. De app-rol mag dit niet, want het script controleert eerst de migraties. Het zet elk bestand als gepubliceerde revisie, met het revisienummer uit het bestand, in de volgorde van de argumenten; het eerste profiel wordt de standaard in de editor. Een profiel dat al bestaat slaat het over, dus nog een keer draaien verandert niets.
 
 ```bash
-docker exec <app> node scripts/seed.ts --project pilot-atelier fixtures/brands/pilot-atelier.json fixtures/brands/pilot-atelier-campagne.json
-docker exec <app> node scripts/seed.ts --project pilot-collectie fixtures/brands/pilot-collectie.json
+docker run --rm --network <app-uuid>_db -e DATABASE_URL -e PGPASSWORD <image> node scripts/seed.ts --project pilot-atelier fixtures/brands/pilot-atelier.json fixtures/brands/pilot-atelier-campagne.json
+docker run --rm --network <app-uuid>_db -e DATABASE_URL -e PGPASSWORD <image> node scripts/seed.ts --project pilot-collectie fixtures/brands/pilot-collectie.json
 ```
 
 Controleer daarna in de editor van beide proefprojecten dat de huisstijlen er zijn zoals vóór de uitrol. Dreamkit is handmatig ingericht en krijgt geen proefvulling.
@@ -99,13 +113,45 @@ Controleer daarna in de editor van beide proefprojecten dat de huisstijlen er zi
 **Back-up.** Een dump bevat de profielen, alle revisies, de namen van wie publiceerde en de eigen lettertypen met hun licentietekst. Bewaar hem alleen op de beheer-Mac, buiten git, en verwijder hem als hij niet meer nodig is.
 
 ```bash
-docker exec <db> pg_dump -U image_creator -d image_creator --format=custom > image-creator-$(date -u +%Y%m%dT%H%MZ).dump
+docker exec <db> pg_dump -U image_creator_bootstrap -d image_creator --format=custom > image-creator-$(date -u +%Y%m%dT%H%MZ).dump
 ```
 
-**Terugzetten.** Stop de app, zet de dump terug in een lege database en start de app weer. De app ziet een schema dat al bij is en migreert niets.
+**Terugzetten.** Stop de app en zet de dump terug als eigenaar. Draai daarna de migratiestap uit § 8, want die geeft de app-rol haar rechten terug. Start dan de app.
 
 ```bash
-docker exec -i <db> pg_restore -U image_creator -d image_creator --clean --if-exists --no-owner < image-creator-<tijd>.dump
+docker exec -i <db> pg_restore -U image_creator_owner -d image_creator --clean --if-exists --no-owner --no-acl --exit-on-error --single-transaction < image-creator-<tijd>.dump
 ```
 
 `--clean` haalt eerst de tabellen weg; de triggers die `UPDATE` en `DELETE` weigeren houden dat niet tegen, want `DROP` valt erbuiten. Gebruik dit alleen voor een volledige terugzet, nooit om één profiel te herstellen: zet dan een eerdere revisie terug met **Gebruik als concept**.
+
+## 8. Overstap op de gescheiden rollen
+
+Eenmalig, bij de eerste uitrol van een versie met item 42. De oude opzet had één databasegebruiker, `image_creator`. De nieuwe Compose gebruikt een nieuw, leeg volume (`image-creator-staging-db`), zodat het oude (`image-creator-db`) ongewijzigd blijft als terugweg. De stappen zijn lokaal gerepeteerd met een gevulde catalogus, inclusief de weg terug.
+
+1. **Wachtwoorden.** Maak drie verschillende waarden (bootstrap, eigenaar, runtime) als velden in het bestaande kluisitem uit § 2. Zet bootstrap en runtime in Coolify volgens § 2. Laat `IMAGE_CREATOR_DB_PASSWORD` staan tot stap 7.
+2. **Dump.** Stop de app en maak een dump met de oude gebruiker: `docker exec <db> pg_dump -U image_creator -d image_creator --format=custom > voor-item-42.dump`. Leg per tabel het aantal rijen en een hash vast:
+
+   ```bash
+   for t in brand_profiles brand_profile_drafts brand_profile_revisions brand_fonts brand_logos kysely_migration; do
+     docker exec <db> psql -X -At -U image_creator -d image_creator \
+       -c "SELECT '$t', count(*), md5(coalesce(string_agg(t::text, E'\n' ORDER BY t::text), '')) FROM $t t"
+   done
+   ```
+
+3. **Uitrol.** Zet de goedgekeurde SHA en deploy. De database start leeg. De app hoort nu te weigeren, want haar rol bestaat nog niet. Stop de appcontainer.
+4. **Rollen en gegevens.** Voer [bootstrap.sql](../../deploy/database/bootstrap.sql) één keer uit, zoals in [§ 3.2 van het productiedraaiboek](production-app.md#32-eerste-gecontroleerde-start), stap 2. Zet daarna de dump terug als eigenaar:
+
+   ```bash
+   docker exec -i <db> pg_restore -U image_creator_owner -d image_creator --no-owner --no-acl --exit-on-error --single-transaction < voor-item-42.dump
+   ```
+
+5. **Migratie en rechten.** Zet `DATABASE_URL=postgres://image_creator_owner@db:5432/image_creator` en het eigenaarswachtwoord als `PGPASSWORD` in de omgeving. `<image>` is het image van de nieuwe appcontainer.
+
+   ```bash
+   docker run --rm --network <app-uuid>_db --read-only --cap-drop ALL --security-opt no-new-privileges:true -e DATABASE_URL -e PGPASSWORD <image> node scripts/migrate.ts
+   ```
+
+6. **Controle.** Herhaal de tellingen uit stap 2 met `-U image_creator_bootstrap`; ze moeten gelijk zijn. Draai de rechtenqueries uit [het databasecontract](production-database.md#1-initialisatie-migratie-en-runtime) als `image_creator_runtime`. Start de app, draai de probe en de tegenproef uit § 3, en open een huisstijl in de editor.
+7. **Afronden.** De boxback-up leest de gebruiker uit de container en neemt de nieuwe database vanzelf mee; controleer dat na de eerstvolgende run. Haal daarna, met akkoord van Jaap, het oude volume en `IMAGE_CREATOR_DB_PASSWORD` met zijn previewkopie weg.
+
+**Terug.** Zet de vorige SHA terug en deploy. Die gebruikt het oude volume met de oude gebruiker. Wat na stap 2 is opgeslagen, staat dan alleen in het nieuwe volume.

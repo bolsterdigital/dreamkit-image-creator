@@ -49,7 +49,7 @@ export async function migrateProduction(db: Db, runtimeRole = 'image_creator_run
   });
 }
 
-/** Local development and staging retain their automatic migration workflow. */
+/** Only local development migrates on start; staging and production run as `runtime`. */
 export async function initializeDatabase(db: Db, mode = process.env.IMAGE_CREATOR_DB_MODE) {
   switch (mode ?? 'migrate') {
     case 'migrate':

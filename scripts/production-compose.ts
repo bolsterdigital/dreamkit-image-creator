@@ -10,7 +10,7 @@ if (process.argv.length !== 3 || (phase !== 'protected' && phase !== 'released')
 
 const source = readFileSync(new URL('../deploy/production/compose.yaml', import.meta.url), 'utf8');
 const preview =
-  "      - 'traefik.http.routers.image-creator-production.middlewares=image-creator-production-preview@docker'";
+  "      - 'traefik.http.routers.image-creator-production.middlewares=image-creator-production-brake@docker,image-creator-production-preview@docker'";
 const released =
   "      - 'traefik.http.routers.image-creator-production.middlewares=image-creator-production-released@docker'";
 if (source.split('\n').filter((line) => line === preview).length !== 1) {
