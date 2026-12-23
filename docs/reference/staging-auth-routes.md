@@ -1,6 +1,6 @@
 # Stagingroutes voor de beeldmaker
 
-DKI-6 legt de routes en het beheer voor de besloten Auth-voorproef en de latere stagingproef met Portal vast. Dreamkit Auth beheert de stagingregistratie en levert de gemeten client- en grantwaarden terug via [DKA-87](https://github.com/CIIICnl/_meta/blob/main/briefings/open/dreamkit-auth--from--dreamkit-image-creator--2026-12-15.md).
+DKI-6 legt de routes en het beheer voor de besloten Auth-voorproef en de latere stagingproef met Portal vast. Dreamkit Auth beheert de stagingregistratie en levert de gemeten client- en grantwaarden terug via DKA-87.
 
 | Onderdeel               | Afspraak                                                                                                                                                                           |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

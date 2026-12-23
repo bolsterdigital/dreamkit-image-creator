@@ -16,7 +16,7 @@ Deze paragraaf beschrijft de situatie vóór toepassing. De bereikte stand staat
 | Dreamkit ID                                               | Auth beheert DKA-87. De voorproef draait zonder OIDC-variabelen of uitgaande login. De bestaande clients zijn voor hun eigen apps.                                                                                                                                                                                                     |
 | Deelnemers                                                | Aparte tijdelijke Basic Auth-combinatie per deelnemer. De beheerder verstrekt die via de bestaande beveiligde route en trekt ze na de proef in.                                                                                                                                                                                        |
 
-Bronnen voor beheer: [Bolster-sleutelregister](https://github.com/bolsterdigital/bolster-admin/blob/main/docs/reference/sleutels.md#coolify-bolster-coolifybureaubolsternl), [Dreamkit-sleutelregister](https://github.com/bolsterdigital/dreamkit-infra/blob/main/docs/reference/sleutels.md) en [DKA-87](https://github.com/CIIICnl/_meta/blob/main/briefings/open/dreamkit-auth--from--dreamkit-image-creator--2026-12-15.md).
+Bronnen voor beheer: [Bolster-sleutelregister](https://github.com/bolsterdigital/bolster-admin/blob/main/docs/reference/sleutels.md#coolify-bolster-coolifybureaubolsternl), [Dreamkit-sleutelregister](https://github.com/bolsterdigital/dreamkit-infra/blob/main/docs/reference/sleutels.md) en DKA-87.
 
 ## 2. Beveilig de route vóór DNS
 
