@@ -4,17 +4,22 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-- item 5 (alleen DKI-34): mbp, 2026-12-23, back-up- en capaciteitsmeting.
+Geen claims.
 
 ## Open werk
 
 ### 5. De beschermde productievoorproef wacht op gezamenlijke toegangsacceptatie [workhorse]
 
-Wacht op: DKA-112 en DKP-59. DINF-19 geleverd. De [beschermde TLS-probe met werkelijke toegang](../reports/item-5-productievoorproef-2026-12-21.md#dns-en-volledige-beschermde-tls-probe) is geslaagd, alle elf routes en twintig negatieve controles. Gebruik probe `148e86d` met runtime `bbd5a45`. App en DB healthy, correcte productieclient/callback/scopes. [Portal is voorbereid](../reference/production-app.md#portal-dkp-57--dki-35). DKA-112 levert een gecontroleerd proefaccountrecept met A/B/C, intrekkingen en mailbewijs. DKP-59 levert een geïsoleerde Portal-kandidaatproef met de echte Auth-readbacks. Gebruiksmeting staat uit tot de gecontroleerde proef.
+DKA-112, DKP-59 en DINF-13 zijn geleverd, de gezamenlijke proef kan beginnen. De [beschermde TLS-probe met werkelijke toegang](../reports/item-5-productievoorproef-2026-12-21.md#dns-en-volledige-beschermde-tls-probe) is geslaagd. Gebruik probe `148e86d` met runtime `bbd5a45`. App en DB healthy. Gebruiksmeting staat uit tot de gecontroleerde proef.
 
-**Goed gedaan:** volg het [draaiboek](../reference/production-app.md) met `livegang`. Toets Auth, Portal, echte PNG en Plausible in de gezamenlijke gecontroleerde run. Controleer BA-174 voor de eerste back-up en meldingsproeven. Vereis herstel, DINF-13 en Jaaps akkoord vóór vrijgave.
+- **Toegang (DKA-112):** [Auth-recept](https://github.com/bolsterdigital/Dreamkit-Auth/blob/f9d4379/docs/reference/dreamkit-image-creator.md#begeleide-productieproef-dka-112) met A/B/C en intrekkingen.
+- **Portal (DKI-37):** gebruik Portal-SHA `5caac5091905675deb4e871c038926ee43dbe4a1` met het [gecorrigeerde kandidaatrecept](https://github.com/bolsterdigital/Dreamkit-Dashboard/blob/5caac5091905675deb4e871c038926ee43dbe4a1/docs/reference/image-creator.md#uitvoerbare-ge%C3%AFsoleerde-kandidaatproef-dkp-59). De echte Auth-readbacks uit de gezamenlijke run zijn vereist vóór vrijgave; fixtures tellen niet.
+- **Back-up (DKI-34):** [dumps op beide doelen en herstel bewezen](../reports/item-5-productievoorproef-2026-12-21.md#eerste-geplande-back-ups-en-herstel-dki-34). Alleen de capaciteit tijdens een back-uprun is nog niet gemeten, zie BA-174.
+- **Back-upbewaking (DKI-38, DINF-13):** [bewijs en herhaalrecept](https://github.com/bolsterdigital/dreamkit-infra/blob/7e3dc14a27b7d5a7881a4d193e16bea69d528f3f/docs/reports/dinf-13-backupstatus-2026-12-22.md).
 
-**Klaar als:** een redacteur via Portal inlogt en een beeld downloadt, de productieprobe slaagt, Plausible de meting ontvangt en BA-164 het bewijs van DKI-34 heeft, inclusief de eerste back-up (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`).
+**Goed gedaan:** volg het [draaiboek](../reference/production-app.md) met `livegang`. Toets Auth, Portal, echte PNG en Plausible in de gezamenlijke gecontroleerde run. Controleer BA-174 voor de meting tijdens een back-uprun en de meldingsproeven. Vereis die en Jaaps akkoord vóór vrijgave.
+
+**Klaar als:** een redacteur via Portal inlogt en een beeld downloadt, de productieprobe slaagt, Plausible de meting ontvangt en BA-164 het volledige bewijs van DKI-34 heeft, inclusief de meting tijdens een back-uprun (`dreamkit-image-creator--from--bolster-admin--2026-12-21--3.md`).
 
 ### 9. De editor linkt nog niet naar de handleiding voor redacteuren [workhorse]
 

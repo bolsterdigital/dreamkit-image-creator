@@ -1,6 +1,8 @@
 # Item 5 - beschermde productievoorproef, 21 december 2026
 
-**Stand 19:49 UTC.** De beschermde productieapp en database zijn gezond. DINF-19 is geleverd en de [volledige beschermde TLS-probe](#dns-en-volledige-beschermde-tls-probe) is geslaagd. Staging is gezond en beschermd. De gezamenlijke login-, intrekkings-, Portal-, download-, gebruiksmeting- en backupacceptatie en vrijgave staan nog open.
+**Actualisatie 23 december.** Beide eerste off-host back-ups en het geïsoleerde herstel zijn [bewezen](#eerste-geplande-back-ups-en-herstel-dki-34). De capaciteit tijdens de back-uprun zelf is nog niet bemonsterd.
+
+**Stand 21 december, 19:49 UTC.** De beschermde productieapp en database zijn gezond. DINF-19 is geleverd en de [volledige beschermde TLS-probe](#dns-en-volledige-beschermde-tls-probe) is geslaagd. Staging is gezond en beschermd. De gezamenlijke login-, intrekkings-, Portal-, download-, gebruiksmeting- en backupacceptatie en vrijgave staan nog open.
 
 ## Bron en effectieve toepassing
 
@@ -111,7 +113,39 @@ Om 19:47:00–06 UTC draaide `node scripts/production.ts bbd5a45b5eff3a82984cc08
 - Coolify read-only (19:49 UTC), productie-app behoort tot team 0. SMTP en Resend staan instancebreed uit. Team 0 heeft SMTP, Resend, Discord, Pushover, Slack, Telegram en webhook allemaal uit, en `use_instance_email_settings=false`. De gebeurtenisvlaggen voor deploysuccess en statuswijzigingen staan uit; deployfailures staan op alle zes kanalen aan, maar zonder actief kanaal. Geen Coolify-afleverproef van toepassing zolang deze stand geldt. De onafhankelijke backup-/disk- en uptime-meldingen blijven afzonderlijke vrijgavecriteria. Geen notificatie-instelling gewijzigd.
 - Plausible: via de bestaande beheer-SSH naar `dreamkit-plausible` is site 27 in `plausible_events_db.events_v2` om 19:48:42 UTC gelezen: 0 events. De productie-runtimevlag is 0. Voor de gezamenlijke proef kan de beheerder dezelfde read-only query uitvoeren vóór en na exact de browseracties, zonder nieuwe API-key. `SELECT name, count(), min(timestamp), max(timestamp), countIf(pathname != '/editor') AS unexpected_path FROM plausible_events_db.events_v2 WHERE site_id=27 GROUP BY name ORDER BY name`. Vergelijk met de browserpayload en ontvangststatus, reken alleen de proefperiode. De vlag wordt pas tijdens de gecontroleerde browserproef aangezet en bij afwijking uitgezet.
 
+## Eerste geplande back-ups en herstel (DKI-34)
+
+Gemeten op 23 december 2026, 14:43–14:46 UTC, met [BA-163 § 2](https://github.com/bolsterdigital/bolster-admin/blob/8ee9026/docs/reports/ba163-beeldmaker-host-backup-2026-12-21.md#herhaalrecept-bij-productie-item-5). Alleen gelezen op de host, plus één tijdelijke herstelcontainer.
+
+**Dumps.** Beide geplande runs eindigden met `backup done` zonder fout (22 december 08:00:01–08:01:08, 23 december 08:00:02–08:01:12). Dumpnaam `kmoc0lpcccgxdyyzsgth7hb3-db-1.sql.gz`, `gzip -t` geslaagd, per dag byte-gelijk op beide doelen.
+
+| Run    | Doel        | Snapshot   | Tijd UTC | Bytes | Uitlezen | SHA-256                                                            |
+| ------ | ----------- | ---------- | -------- | ----: | -------: | ------------------------------------------------------------------ |
+| 22 dec | Scaleway    | `83b94ab0` | 08:00:15 | 3.776 |   1,45 s | `69fe90449392f06b32788b7e2d4f85bce7dcb82e0d2cbaf0030d99cd44fa96f2` |
+| 22 dec | Storage Box | `fd86e9e0` | 08:00:18 | 3.776 |   2,68 s | idem                                                               |
+| 23 dec | Scaleway    | `b63bba1d` | 08:00:17 | 3.775 |   1,63 s | `a9943d05206e70a2eebe70e632d2e9c23a913bb95a647bb41329e91a5a3aa967` |
+| 23 dec | Storage Box | `c5c61845` | 08:00:20 | 3.775 |   2,83 s | idem                                                               |
+
+**Herstel.** De Scaleway-dump van 23 december is hersteld in een tijdelijke Postgres 16.15 zonder netwerk of live mounts, met `ON_ERROR_STOP=1`. Exit 0, 2,94 s inclusief init. `copy-project.ts --verify` als beperkte runtime gaf hetzelfde manifest als live én als de vijf hashes van [21 december](#database-en-terugweg). Migraties 001 en 002, de drie rollen en alle tabelrechten zijn gelijk aan live. Laatste teruggezette conceptwijziging: 20 december 23:31:11 UTC. Eén verwacht verschil: runtime heeft in het herstel formeel CONNECT op `template0`; live niet. `pg_dumpall` neemt die regel niet mee en `template0` laat geen verbindingen toe. De herstelcontainer en tijdelijke bestanden zijn weg. De werkelijke PNG uit een herstelde database is niet beproefd.
+
+**Capaciteit.** Schijf uit de Sentinel-historie (elke 5 minuten), RAM en swap uit `sar` (elke 10 minuten).
+
+| UTC                  |   Vrij (bytes) | Gebruik | RAM beschikbaar (bytes) | Swap gebruikt (bytes) |
+| -------------------- | -------------: | ------: | ----------------------: | --------------------: |
+| 22 dec 07:57 / 08:00 | 14.637.473.792 |     63% |           1.587.871.744 |         1.094.709.248 |
+| 22 dec 08:02 / 08:10 | 14.637.019.136 |     63% |           1.462.235.136 |         1.003.716.608 |
+| 23 dec 07:57 / 08:00 |  6.010.646.528 |     85% |           1.200.291.840 |         1.179.041.792 |
+| 23 dec 08:02 / 08:10 |  6.010.572.800 |     85% |           1.299.632.128 |         1.118.900.224 |
+| 23 dec 14:45 (nu)    | 10.174.259.200 |     74% |           1.578.110.976 |         1.444.462.592 |
+
+- **Piek tijdens de run: niet gemeten.** De runs duren 67 en 70 seconden en vallen tussen de meetpunten. Het back-uplog telt 115.937.943 en 116.469.833 bytes aan tijdelijke dumps en SQLite-kopieën. Dat is een berekende ondergrens voor de extra schijfruimte; restic gebruikt daarnaast eigen tijdelijke bestanden. Voor RAM tijdens de run bestaat geen meting.
+- **De tweede back-up liep boven de grens van 80%.** De schijf stond van 22 december rond 20:00 tot 23 december rond 14:22 UTC op 81–85% gebruik, met minimaal 5.951.610.880 bytes vrij. De productieapp was toen niet opnieuw gebouwd. Bolster ruimde op tot 62% (BA-183), maar om 14:43 UTC was het door nieuwe uitrollen weer 74%. Meet daarom vlak vóór elke build opnieuw.
+- **Rollback en andere services.** Productie-image `733085a2` en staging-image `0f841f89` zijn aanwezig. 34 containers draaien, 0 ongezond, 15 volumes. Productie-health geeft de goedgekeurde runtime-SHA.
+
+DINF-13 is geleverd: onafhankelijke bewaking van beide doelen en de job, met [twee negatieve proeven en herhaalrecept](https://github.com/bolsterdigital/dreamkit-infra/blob/7e3dc14a27b7d5a7881a4d193e16bea69d528f3f/docs/reports/dinf-13-backupstatus-2026-12-22.md). De bemonstering tijdens een back-uprun en de lokale meldingsproeven liggen bij BA-174. DKI-34 blijft open tot die bemonstering er is.
+
 ## Nog open
 
-- DKA-112 en DKP-59, gepubliceerd op 21 december. Auth levert het productieproefaccountrecept en de mailproeven, Portal de geïsoleerde kandidaatproef met de werkelijke minimale grant-readbacks. De gezamenlijke browserproef kan beginnen zodra beide zijn geleverd. De publieke Portal-health gaf `status: ok`, maar SSH-herlezing mislukte door agent-signing; DKP-59 herleest de live beginstand via de eigen beheerroute. De bestaande Plausible-site wacht op de echte browserproef.
-- A/B/C, intrekkingen, Portal-kandidaatregister, echte PNG en mails, Plausible-ontvangst op site 27, eerste off-host backup en herstel, DINF-13 en daadwerkelijke meldingsproeven. Jaaps akkoord, vrijgaveprobe, Portal-activering en monitor pas daarna.
+- De gezamenlijke browserproef. DKA-112 en DKP-59 zijn geleverd, dus die kan beginnen: A/B/C, intrekkingen, Portal-kandidaatregister, echte PNG en Plausible-ontvangst op site 27.
+- BA-174: bemonstering tijdens een back-uprun en de lokale meldingsproeven.
+- Jaaps akkoord, daarna pas de vrijgaveprobe, Portal-activering en monitor.
