@@ -4,9 +4,17 @@ Claim werk vóór uitvoering. Top-down prioriteit. Budget 300 regels. Afgerond g
 
 ## Claimbord
 
-Geen claims.
+- **DKI-40, repo openbaar maken.** Gebouwd op branch `dki-40-open-source`, wacht op flagship-review. Tot de merge geen planning in `docs/plans` wijzigen zonder de verhuizing bij te werken, zie item 40.
 
 ## Open werk
+
+### 40. De repo is privé en verbruikt betaalde Actions-minuten [flagship-review]
+
+**Wat is er aan de hand:** de repo verbruikte in december 574 betaalde minuten en het Actions-budget van Bolster is vrijwel op. Jaap gaf op 23 december akkoord om de beeldmaker openbaar te maken (briefing `dreamkit-image-creator--from--bolster-admin--2026-12-23.md`).
+
+**Goed gedaan:** de bestaande repo wordt openbaar met behoud van historie, de app onder AGPL-3.0 en het editorpakket onder MIT. Planning en operationeel bewijs staan in het privé `dreamkit-image-creator-planning`. De beoordeling van historie, afbeeldingen, PR's en logs staat in de PR.
+
+**Klaar als:** de repo publiek is, de forkinstellingen zijn teruggelezen, een run daarna netto $0 kost in het billingrapport en een uitrol daarna is geslaagd.
 
 ### 5. De beschermde productievoorproef wacht op gezamenlijke toegangsacceptatie [workhorse]
 
