@@ -611,9 +611,12 @@ test('fotokaart naar beide CMS-bestemmingen met formaat en gewijzigde uitsnede',
       .getByLabel('Foto kiezen')
       .setInputFiles({ name: 'foto.png', mimeType: 'image/png', buffer: bytes });
     await editor.getByRole('radio', { name: 'Staand (4:5)' }).check();
-    await editor
-      .getByLabel('Alt-tekst', { exact: false })
-      .fill('Een zandkleurige synthetische foto');
+    // The label is only the name of the field; the hint describes it.
+    const altField = editor.getByRole('textbox', { name: 'Alt-tekst', exact: true });
+    await expect(altField).toHaveAccessibleDescription(
+      'Beschrijf ook de relevante inhoud van de foto.',
+    );
+    await altField.fill('Een zandkleurige synthetische foto');
     let refusedKey: string | undefined;
     if (site === 'site-1') {
       await editor.setViewportSize({ width: 320, height: 900 });
