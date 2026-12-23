@@ -1,6 +1,6 @@
 # DKI-23 · Acceptatie gedeelde editor
 
-18 december 2026, uitvoersessie. De [bouwbrief, stap A](../../plans/done/item-13-mycel-editor.md#a-gedeeld-pakket-dki-23-image-creator) bepaalt de oplevering. De proeven gebruiken fictieve profielen en gegenereerde foto's en logo's.
+18 december 2026, uitvoersessie. De bouwbrief, stap A (`docs/plans/done/item-13-mycel-editor.md`) bepaalt de oplevering. De proeven gebruiken fictieve profielen en gegenereerde foto's en logo's.
 
 ## Uitkomst per criterium
 
